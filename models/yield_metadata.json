@@ -1,0 +1,214 @@
+{
+  "module": "yield_prediction",
+  "crop": "wheat",
+  "target_mode": "delta (yield - lag1, reconstructed via lag1 + pred_delta)",
+  "trained_at_utc": "2026-12-06T07:55:33.926295+00:00",
+  "is_synthetic": false,
+  "source_type": "real",
+  "dataset_path": "A:\\Ai\\data\\raw\\yield_data\\yield dataset.csv",
+  "dataset_description_en": "Real yield CSV (925 rows) at A:\\Ai\\data\\raw\\yield_data\\yield dataset.csv",
+  "dataset_description_ur": "\u062d\u0642\u06cc\u0642\u06cc \u067e\u06cc\u062f\u0627\u0648\u0627\u0631 CSV \u0688\u06cc\u0679\u0627 (925 \u0642\u0637\u0627\u0631\u06cc\u06ba)",
+  "synthetic_warning_en": null,
+  "synthetic_warning_ur": null,
+  "unit_conversion": "Yield(tonnes_per_acre) * 2.47105 = tonnes/ha; tonnes/ha * 10.1171 = maunds/acre",
+  "preprocessing": {
+    "raw_rows": 925,
+    "excluded_districts": [
+      "Islamabad"
+    ],
+    "excluded_territory_rows": 25,
+    "excluded_missing_or_invalid_rows": 14,
+    "initial_rows_dropped_for_lag2": 72,
+    "modeling_rows": 814,
+    "district_count": 36,
+    "year_min": 2002,
+    "year_max": 2024
+  },
+  "time_split": {
+    "sub_train_years": "2002\u20132016",
+    "val_tuning_years": "2017\u20132019",
+    "full_train_years": "2002\u20132019",
+    "test_years": "2020\u20132024",
+    "sub_train_rows": 526,
+    "val_rows": 108,
+    "train_rows": 634,
+    "test_rows": 180,
+    "val_cutoff_year_start": 2017,
+    "test_cutoff_year_start": 2020
+  },
+  "validation_tuning": {
+    "random_forest_delta": {
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 5,
+        "min_samples_leaf": 4
+      },
+      "val_metrics": {
+        "rmse_t_ha": 0.3432,
+        "mae_t_ha": 0.284,
+        "rmse_maunds_acre": 3.4726,
+        "mae_maunds_acre": 2.8731,
+        "r2": 0.7146
+      }
+    },
+    "xgboost_delta": {
+      "params": {
+        "n_estimators": 120,
+        "max_depth": 3,
+        "learning_rate": 0.03,
+        "reg_lambda": 5.0
+      },
+      "val_metrics": {
+        "rmse_t_ha": 0.3265,
+        "mae_t_ha": 0.2672,
+        "rmse_maunds_acre": 3.3036,
+        "mae_maunds_acre": 2.7036,
+        "r2": 0.7417
+      }
+    },
+    "ridge_delta": {
+      "params": {
+        "alpha": 10.0
+      },
+      "val_metrics": {
+        "rmse_t_ha": 0.2491,
+        "mae_t_ha": 0.1965,
+        "rmse_maunds_acre": 2.5205,
+        "mae_maunds_acre": 1.9877,
+        "r2": 0.8497
+      }
+    }
+  },
+  "baselines": {
+    "previous_year_district_yield": {
+      "rmse_t_ha": 0.255,
+      "mae_t_ha": 0.1978,
+      "rmse_maunds_acre": 2.5795,
+      "mae_maunds_acre": 2.0016,
+      "r2": 0.8489
+    },
+    "historical_mean_up_to_prior_year": {
+      "rmse_t_ha": 0.581,
+      "mae_t_ha": 0.5349,
+      "rmse_maunds_acre": 5.8779,
+      "mae_maunds_acre": 5.4116,
+      "r2": 0.2157
+    }
+  },
+  "model_comparison": {
+    "random_forest_delta": {
+      "rmse_t_ha": 0.2275,
+      "mae_t_ha": 0.1767,
+      "rmse_maunds_acre": 2.3017,
+      "mae_maunds_acre": 1.7873,
+      "r2": 0.8797
+    },
+    "xgboost_delta": {
+      "rmse_t_ha": 0.2243,
+      "mae_t_ha": 0.1724,
+      "rmse_maunds_acre": 2.2689,
+      "mae_maunds_acre": 1.7445,
+      "r2": 0.8831
+    },
+    "ridge_delta": {
+      "rmse_t_ha": 0.2773,
+      "mae_t_ha": 0.2355,
+      "rmse_maunds_acre": 2.8058,
+      "mae_maunds_acre": 2.3823,
+      "r2": 0.8213
+    }
+  },
+  "best_model": "ridge_delta",
+  "best_metrics": {
+    "rmse_t_ha": 0.2773,
+    "mae_t_ha": 0.2355,
+    "rmse_maunds_acre": 2.8058,
+    "mae_maunds_acre": 2.3823,
+    "r2": 0.8213
+  },
+  "beats_previous_year_baseline": false,
+  "top_features": [
+    {
+      "feature": "num__lag1_yield_t_ha",
+      "importance": 0.3362
+    },
+    {
+      "feature": "num__district_mean_yield_t_ha",
+      "importance": 0.2298
+    },
+    {
+      "feature": "num__lag2_yield_t_ha",
+      "importance": 0.1634
+    },
+    {
+      "feature": "num__rolling3_yield_t_ha",
+      "importance": 0.1337
+    },
+    {
+      "feature": "cat__district_Lodhran",
+      "importance": 0.0756
+    },
+    {
+      "feature": "cat__district_Rawalpindi",
+      "importance": 0.062
+    },
+    {
+      "feature": "cat__district_Toba Tek Singh",
+      "importance": 0.062
+    },
+    {
+      "feature": "cat__district_Attock",
+      "importance": 0.0618
+    },
+    {
+      "feature": "cat__district_Gujrat",
+      "importance": 0.0617
+    },
+    {
+      "feature": "cat__district_Sargodha",
+      "importance": 0.0613
+    }
+  ],
+  "districts": [
+    "Attock",
+    "Bahawalnagar",
+    "Bahawalpur",
+    "Bhakkar",
+    "Chakwal",
+    "Chiniot",
+    "Dera Ghazi Khan",
+    "Faisalabad",
+    "Gujranwala",
+    "Gujrat",
+    "Hafizabad",
+    "Jhang",
+    "Jhelum",
+    "Kasur",
+    "Khanewal",
+    "Khushab",
+    "Lahore",
+    "Layyah",
+    "Lodhran",
+    "Mandi Bahauddin",
+    "Mianwali",
+    "Multan",
+    "Muzaffargarh",
+    "Nankana Sahib",
+    "Narowal",
+    "Okara",
+    "Pakpattan",
+    "Rahim Yar Khan",
+    "Rajanpur",
+    "Rawalpindi",
+    "Sahiwal",
+    "Sargodha",
+    "Sheikhupura",
+    "Sialkot",
+    "Toba Tek Singh",
+    "Vehari"
+  ],
+  "artifacts": {
+    "model_path": "A:\\Ai\\models\\yield_model.joblib",
+    "district_stats_path": "A:\\Ai\\models\\yield_district_stats.json"
+  }
+}

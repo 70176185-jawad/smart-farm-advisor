@@ -1,0 +1,143 @@
+{
+  "metadata": {
+    "crop": "Winter/Rabi Wheat (Punjab, Pakistan)",
+    "method": "FAO-56 Single Crop Coefficient + Hargreaves-Samani ET0",
+    "typical_season_days": 140
+  },
+  "growth_stages": [
+    {
+      "id": "initial",
+      "name": {
+        "en": "Initial / Emergence",
+        "ur": "ابتدائی مرحلہ / اُگاؤ"
+      },
+      "start_day": 0,
+      "end_day": 20,
+      "kc_start": 0.35,
+      "kc_end": 0.35,
+      "root_depth_start_m": 0.20,
+      "root_depth_end_m": 0.35,
+      "depletion_fraction_p": 0.55
+    },
+    {
+      "id": "development",
+      "name": {
+        "en": "Crop Development (CRI & Tillering)",
+        "ur": "بڑھوتری کا مرحلہ (تاجی جڑ اور شگوفے)"
+      },
+      "start_day": 21,
+      "end_day": 55,
+      "kc_start": 0.35,
+      "kc_end": 1.15,
+      "root_depth_start_m": 0.35,
+      "root_depth_end_m": 0.90,
+      "depletion_fraction_p": 0.55
+    },
+    {
+      "id": "mid_season",
+      "name": {
+        "en": "Mid-Season (Booting, Heading & Flowering)",
+        "ur": "درمیانی مرحلہ (گوبھ، سٹہ اور زردانہ)"
+      },
+      "start_day": 56,
+      "end_day": 105,
+      "kc_start": 1.15,
+      "kc_end": 1.15,
+      "root_depth_start_m": 0.90,
+      "root_depth_end_m": 1.20,
+      "depletion_fraction_p": 0.55
+    },
+    {
+      "id": "late_season",
+      "name": {
+        "en": "Late Season (Grain Filling & Ripening)",
+        "ur": "آخری مرحلہ (دانہ بھرنا اور پکنا)"
+      },
+      "start_day": 106,
+      "end_day": 145,
+      "kc_start": 1.15,
+      "kc_end": 0.30,
+      "root_depth_start_m": 1.20,
+      "root_depth_end_m": 1.20,
+      "depletion_fraction_p": 0.65
+    }
+  ],
+  "soil_textures": {
+    "sandy_loam": {
+      "display_name": {
+        "en": "Sandy Loam (Halki Maira)",
+        "ur": "ریتلی میرا زمین (ہلکی میرا)"
+      },
+      "taw_mm_per_m": 110.0,
+      "default_irrigation_depth_mm": 60.0
+    },
+    "loam": {
+      "display_name": {
+        "en": "Loam (Maira)",
+        "ur": "میرا زمین"
+      },
+      "taw_mm_per_m": 150.0,
+      "default_irrigation_depth_mm": 75.0
+    },
+    "clay_loam": {
+      "display_name": {
+        "en": "Clay Loam (Bhari Maira)",
+        "ur": "چکنی میرا زمین (بھاری میرا)"
+      },
+      "taw_mm_per_m": 180.0,
+      "default_irrigation_depth_mm": 80.0
+    }
+  },
+  "critical_stages_punjab": [
+    {
+      "id": "cri",
+      "das_min": 18,
+      "das_max": 26,
+      "priority": "critical",
+      "message": {
+        "en": "Crown Root Initiation (CRI, ~21 DAS) is the most critical irrigation stage for wheat in Punjab. Moisture stress now sharply reduces tiller count.",
+        "ur": "تاجی جڑ نکلنے کا مرحلہ (بوائی کے تقریباً 21 دن بعد) گندم کی آبپاشی کے لیے سب سے اہم وقت ہے۔ اس وقت پانی کی کمی سے شگوفے کم بنتے ہیں۔"
+      }
+    },
+    {
+      "id": "tillering_jointing",
+      "das_min": 40,
+      "das_max": 55,
+      "priority": "high",
+      "message": {
+        "en": "Active tillering / jointing stage: adequate moisture supports vigorous stem development and ear size.",
+        "ur": "شگوفے اور گانٹھ بننے کا مرحلہ: مناسب نمی مضبوط تنے اور بڑے سٹے کی تشکیل میں مدد دیتی ہے۔"
+      }
+    },
+    {
+      "id": "booting_flowering",
+      "das_min": 75,
+      "das_max": 95,
+      "priority": "critical",
+      "message": {
+        "en": "Booting to flowering stage: avoid water stress during pollination, as it directly lowers grain set.",
+        "ur": "گوبھ اور پھول آنے کا مرحلہ: اس وقت پانی کی کمی دانوں کی تعداد کو براہ راست کم کر دیتی ہے۔"
+      }
+    },
+    {
+      "id": "milking_dough",
+      "das_min": 105,
+      "das_max": 122,
+      "priority": "high",
+      "message": {
+        "en": "Milking / soft dough stage: ensure moisture only if soil is depleted and winds are calm to prevent lodging.",
+        "ur": "دودھیا اور نرم دانے کا مرحلہ: فصل گرنے سے بچانے کے لیے صرف ضرورت کے مطابق اور تیز ہوا نہ ہونے پر پانی دیں۔"
+      }
+    },
+    {
+      "id": "maturity_cutoff",
+      "das_min": 128,
+      "das_max": 160,
+      "priority": "advisory",
+      "message": {
+        "en": "Near physiological maturity: stop irrigation so grain dries evenly and harvesting is not delayed.",
+        "ur": "فصل پکنے کے قریب ہے: اب آبپاشی بند کر دیں تاکہ دانہ یکساں خشک ہو اور کٹائی میں تاخیر نہ ہو۔"
+      }
+    }
+  ]
+}

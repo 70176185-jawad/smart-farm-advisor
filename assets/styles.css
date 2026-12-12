@@ -1,0 +1,183 @@
+/* Smart Farm Advisor — Restrained Agricultural Theme */
+
+:root {
+  --sfa-green: #1F5130;
+  --sfa-gold: #C9A227;
+  --sfa-bg: #FAF7F0;
+  --sfa-card: #FFFFFF;
+  --sfa-card-tint: #F2EDE1;
+  --sfa-text: #1E2A22;
+  --sfa-muted: #556159;
+  --sfa-border: #D8D4C8;
+  --sfa-warn: #A63A3A;
+  --sfa-warn-bg: #FDF3F2;
+}
+
+/* Hide Streamlit default menu, footer, and badge while keeping sidebar control */
+#MainMenu { visibility: hidden; }
+footer { visibility: hidden; }
+[data-testid="stStatusWidget"] { visibility: hidden; }
+[data-testid="stDecoration"] { display: none; }
+.stDeployButton { display: none; }
+
+html, body, [data-testid="stAppViewContainer"] {
+  background-color: var(--sfa-bg);
+  color: var(--sfa-text);
+}
+
+.block-container {
+  max-width: 1120px;
+  padding-top: 1.5rem;
+  padding-bottom: 2.5rem;
+}
+
+/* Brand Header */
+.sfa-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.sfa-header-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--sfa-green);
+  margin: 0;
+  line-height: 1.25;
+}
+
+.sfa-header-sub {
+  font-size: 0.95rem;
+  color: var(--sfa-muted);
+  margin: 0.2rem 0 0 0;
+}
+
+/* Typography Scale */
+h1, .sfa-page-title {
+  font-size: 1.65rem !important;
+  font-weight: 700 !important;
+  color: var(--sfa-green) !important;
+  margin-bottom: 0.35rem !important;
+}
+
+h2, h3, .sfa-section-heading {
+  font-size: 1.18rem !important;
+  font-weight: 600 !important;
+  color: var(--sfa-text) !important;
+  margin-top: 1rem !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.sfa-caption {
+  font-size: 0.85rem;
+  color: var(--sfa-muted);
+}
+
+/* Cards */
+.sfa-card {
+  background-color: var(--sfa-card);
+  border: 1px solid var(--sfa-border);
+  border-radius: 8px;
+  padding: 1.1rem 1.2rem;
+  margin-bottom: 0.9rem;
+}
+
+.sfa-card-accent {
+  background-color: var(--sfa-card);
+  border: 1px solid var(--sfa-border);
+  border-radius: 8px;
+  padding: 1.1rem 1.2rem;
+  margin-bottom: 0.9rem;
+  min-height: 138px;
+  box-shadow: 0 1px 2px rgba(30, 42, 34, 0.04);
+}
+
+.sfa-card-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--sfa-green);
+  margin: 0 0 0.35rem 0;
+}
+
+.sfa-card-desc {
+  font-size: 0.92rem;
+  color: var(--sfa-text);
+  margin: 0 0 0.55rem 0;
+}
+
+.sfa-card-status {
+  font-size: 0.82rem;
+  color: var(--sfa-muted);
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--sfa-border);
+}
+
+/* Synthetic Data & Warning Banners (Muted Red) */
+.sfa-synthetic-banner {
+  background-color: var(--sfa-warn-bg);
+  border: 2px solid var(--sfa-warn);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  color: var(--sfa-warn);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.sfa-warning-box {
+  background-color: var(--sfa-warn-bg);
+  border: 1px solid var(--sfa-warn);
+  border-left: 4px solid var(--sfa-warn);
+  border-radius: 6px;
+  padding: 0.8rem 1rem;
+  color: var(--sfa-text);
+  margin: 0.65rem 0;
+}
+
+.sfa-info-box {
+  background-color: var(--sfa-card-tint);
+  border: 1px solid var(--sfa-border);
+  border-left: 4px solid var(--sfa-gold);
+  border-radius: 6px;
+  padding: 0.8rem 1rem;
+  color: var(--sfa-text);
+  margin: 0.65rem 0;
+}
+
+.sfa-disclaimer {
+  margin-top: 1.5rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--sfa-border);
+  background-color: var(--sfa-card-tint);
+  border-radius: 6px;
+  font-size: 0.84rem;
+  color: var(--sfa-muted);
+}
+
+/* Buttons */
+.stButton > button[kind="primary"] {
+  background-color: var(--sfa-green);
+  border-color: var(--sfa-green);
+  color: #FFFFFF;
+}
+
+.stButton > button {
+  border-radius: 6px;
+  border: 1px solid var(--sfa-border);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .block-container {
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
+    padding-top: 3.6rem;
+  }
+  .sfa-header-title {
+    font-size: 1.28rem;
+  }
+  .sfa-card-accent {
+    min-height: auto;
+  }
+}

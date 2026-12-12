@@ -1,0 +1,511 @@
+{
+  "metadata": {
+    "crop": "Wheat (Triticum aestivum)",
+    "region": "Punjab, Pakistan",
+    "version": "1.0.0",
+    "disclaimer": {
+      "en": "For educational and preliminary decision-support only. Always confirm field diagnosis and locally registered fungicide dosages with a certified Punjab Agriculture Extension officer before spraying.",
+      "ur": "یہ معلومات صرف تعلیمی اور ابتدائی رہنمائی کے لیے ہیں۔ اسپرے کرنے سے پہلے محکمہ زراعت پنجاب کے تصدیق شدہ زرعی افسر سے بیماری کی تصدیق اور منظور شدہ مقدار ضرور معلوم کریں۔"
+    }
+  },
+  "aliases": {
+    "healthy": "Healthy",
+    "normal": "Healthy",
+    "yellow_rust": "Yellow_Rust",
+    "stripe_rust": "Yellow_Rust",
+    "yellow rust": "Yellow_Rust",
+    "stripe rust": "Yellow_Rust",
+    "brown_rust": "Brown_Rust",
+    "leaf_rust": "Brown_Rust",
+    "brown rust": "Brown_Rust",
+    "leaf rust": "Brown_Rust",
+    "stem_rust": "Stem_Rust",
+    "black_rust": "Stem_Rust",
+    "septoria": "Septoria_Leaf_Blotch",
+    "septoria_leaf_blotch": "Septoria_Leaf_Blotch",
+    "powdery_mildew": "Powdery_Mildew",
+    "mildew": "Powdery_Mildew",
+    "loose_smut": "Loose_Smut",
+    "smut": "Loose_Smut",
+    "aphid": "Aphid",
+    "blast": "Wheat_Blast",
+    "wheat_blast": "Wheat_Blast",
+    "common_root_rot": "Common_Root_Rot",
+    "fusarium_head_blight": "Fusarium_Head_Blight",
+    "leaf_blight": "Leaf_Blight",
+    "mite": "Mite",
+    "stem_fly": "Stem_Fly",
+    "tan_spot": "Tan_Spot"
+  },
+  "diseases": {
+    "Healthy": {
+      "display_name": {
+        "en": "Healthy Wheat Leaf",
+        "ur": "صحت مند گندم کا پتہ"
+      },
+      "pathogen": "None",
+      "severity_risk": {
+        "en": "Low (No disease detected)",
+        "ur": "کم (کوئی بیماری ظاہر نہیں ہوئی)"
+      },
+      "symptoms": {
+        "en": "Uniform green leaf blade with no rust pustules, chlorotic stripes, lesions, or powdery fungal growth.",
+        "ur": "پتہ یکساں سبز ہے اور اس پر زنگ کے دھبے، پیلی دھاریاں یا سفوف جیسی پھپھوندی موجود نہیں ہے۔"
+      },
+      "cultural_and_preventive": {
+        "en": [
+          "Continue weekly field scouting, especially during cool humid weather (Feb–Mar).",
+          "Maintain balanced N-P-K nutrition and avoid excessive nitrogen that encourages lush, susceptible foliage.",
+          "Keep field borders free of volunteer wheat and grassy weeds."
+        ],
+        "ur": [
+          "خاص طور پر فروری تا مارچ کے ٹھنڈے اور مرطوب موسم میں ہفتہ وار کھیت کا معائنہ جاری رکھیں۔",
+          "متوازن کھاد (نائٹروجن، فاسفورس، پوٹاش) کا استعمال کریں اور زیادہ نائٹروجن سے گریز کریں۔",
+          "کھیت کی منڈیروں سے خود رو گندم اور جڑی بوٹیاں صاف رکھیں۔"
+        ]
+      },
+      "treatment_guidance": {
+        "en": "No fungicide or chemical treatment is required.",
+        "ur": "کسی پھپھوندی کش اسپرے یا کیمیائی علاج کی ضرورت نہیں ہے۔"
+      }
+    },
+    "Yellow_Rust": {
+      "display_name": {
+        "en": "Yellow Rust (Stripe Rust)",
+        "ur": "پیلا زنگ (دھاری دار زنگ)"
+      },
+      "pathogen": "Puccinia striiformis f. sp. tritici",
+      "severity_risk": {
+        "en": "High (Can cause severe yield loss in Punjab during cool/humid Feb–Mar)",
+        "ur": "زیادہ (پنجاب میں فروری تا مارچ کے ٹھنڈے اور مرطوب موسم میں شدید نقصان کا باعث بن سکتا ہے)"
+      },
+      "symptoms": {
+        "en": "Bright yellow-orange pustules arranged in narrow linear stripes parallel to leaf veins, leaving yellow powdery spores on fingers when rubbed.",
+        "ur": "پتوں کی رگوں کے متوازی لمبی دھاریوں میں چمکدار پیلے نارنجی دانے بنتے ہیں جو ہاتھ لگانے پر زرد سفوف چھوڑتے ہیں۔"
+      },
+      "cultural_and_preventive": {
+        "en": [
+          "Plant rust-resistant Punjab wheat varieties recommended by PARC/AARI (e.g., Akbar-2019, Dilkash-2020, Arooj-2022, or current approved cultivars).",
+          "Avoid late sowing and excessive urea top-dressing.",
+          "Inspect shaded/moist patches early in the morning for initial hotspots."
+        ],
+        "ur": [
+          "محکمہ زراعت / آری (AARI) کی سفارش کردہ قوتِ مدافعت رکھنے والی اقسام کاشت کریں۔",
+          "تاخیر سے کاشت اور ضرورت سے زیادہ یوریا کھاد کے استعمال سے گریز کریں۔",
+          "کھیت کے نمی والے حصوں کا صبح سویرے معائنہ کریں تاکہ ابتدائی حملے کا پتہ چل سکے۔"
+        ]
+      },
+      "treatment_guidance": {
+        "en": "If infection exceeds threshold at early/flag-leaf stages, consult an agronomist regarding registered triazole/strobilurin fungicides (e.g., Tebuconazole, Propiconazole, or Azoxystrobin mixtures) applied promptly on hotspots or the whole field.",
+        "ur": "اگر جھنڈا پتہ (فلیگ لیف) یا ابتدائی مرحلے پر حملہ پھیل رہا ہو تو زرعی ماہر کے مشورے سے منظور شدہ پھپھوندی کش ادویات (مثلاً ٹیبوکونازول یا پروپیکونازول گروپ) کا فوری اسپرے کریں۔"
+      }
+    },
+    "Brown_Rust": {
+      "display_name": {
+        "en": "Brown Rust (Leaf Rust)",
+        "ur": "بھورا زنگ (پتوں کا زنگ)"
+      },
+      "pathogen": "Puccinia triticina",
+      "severity_risk": {
+        "en": "Moderate to High (Common in warm/humid spring conditions)",
+        "ur": "درمیانہ تا زیادہ (بہار کے گرم اور مرطوب موسم میں عام ہے)"
+      },
+      "symptoms": {
+        "en": "Small, round to oval reddish-brown pustules scattered irregularly across the upper leaf surface (not in neat stripes like Yellow Rust).",
+        "ur": "پتے کی اوپری سطح پر چھوٹے گول یا بیضوی سرخی مائل بھورے دانے بکھرے ہوئے نظر آتے ہیں (دھاریوں میں نہیں ہوتے)۔"
+      },
+      "cultural_and_preventive": {
+        "en": [
+          "Use certified, rust-tolerant wheat varieties.",
+          "Sow within the optimal Punjab window (Nov 1–20) so grain filling completes before peak warm rust pressure.",
+          "Ensure balanced potassium nutrition to improve leaf tissue strength."
+        ],
+        "ur": [
+          "تصدیق شدہ اور زنگ کے خلاف مزاحم گندم کی اقسام کاشت کریں۔",
+          "پنجاب میں بروقت کاشت (یکم تا 20 نومبر) کریں تاکہ دانہ بننے کا عمل گرم موسم میں بیماری پھیلنے سے پہلے مکمل ہو۔",
+          "پودے کی مضبوطی کے لیے متوازن پوٹاش کھاد کا استعمال کریں۔"
+        ]
+      },
+      "treatment_guidance": {
+        "en": "Monitor flag leaf protection. If pustules appear on upper leaves before grain dough stage, seek local extension advice for registered foliar fungicides (triazole or strobilurin combinations).",
+        "ur": "فلیگ لیف کی حفاظت پر نظر رکھیں۔ اگر دانہ بھرنے سے پہلے اوپر والے پتوں پر بھورے دانے ظاہر ہوں تو زرعی ماہر کے مشورے سے منظور شدہ پھپھوندی کش اسپرے کریں۔"
+      }
+    },
+    "Stem_Rust": {
+      "display_name": {
+        "en": "Stem Rust (Black Rust)",
+        "ur": "تنے کا زنگ (کالا زنگ)"
+      },
+      "pathogen": "Puccinia graminis f. sp. tritici",
+      "severity_risk": {
+        "en": "High (Can cause lodging and shriveled grain if uncontrolled)",
+        "ur": "زیادہ (کنٹرول نہ ہونے پر فصل گر سکتی ہے اور دانہ سکڑ سکتا ہے)"
+      },
+      "symptoms": {
+        "en": "Dark reddish-brown to black elongated pustules with torn epidermal edges on stems, leaf sheaths, and leaves.",
+        "ur": "تنوں، پتوں کے غلاف اور پتوں پر گہرے سرخی مائل بھورے سے سیاہ لمبوترے ابھرے ہوئے دانے جن کے کنارے پھٹے ہوئے ہوتے ہیں۔"
+      },
+      "cultural_and_preventive": {
+        "en": [
+          "Grow resistant cultivars and avoid late-maturing susceptible varieties.",
+          "Destroy alternate hosts and volunteer wheat crops after harvest."
+        ],
+        "ur": [
+          "مزاحم اقسام کاشت کریں اور تاخیر سے پکنے والی حساس اقسام سے پرہیز کریں۔",
+          "کٹائی کے بعد خود رو گندم اور متبادل میزبان پودوں کو تلف کریں۔"
+        ]
+      },
+      "treatment_guidance": {
+        "en": "Report suspected stem rust immediately to local Punjab Agriculture Extension / AARI field staff and apply recommended systemic fungicide if caught before late dough stage.",
+        "ur": "تنے کے زنگ کے شبے کی صورت میں فوری طور پر مقامی محکمہ زراعت پنجاب / آری عملے کو مطلع کریں اور بروقت سسٹمک پھپھوندی کش اسپرے کریں۔"
+      }
+    },
+    "Septoria_Leaf_Blotch": {
+      "display_name": {
+        "en": "Septoria Leaf Blotch",
+        "ur": "سیپٹوریا پتوں کا جھلساؤ"
+      },
+      "pathogen": "Zymoseptoria tritici",
+      "severity_risk": {
+        "en": "Moderate (Favored by frequent winter rains and splash dispersal)",
+        "ur": "درمیانہ (سردیوں کی بارشوں اور نمی سے پھیلتا ہے)"
+      },
+      "symptoms": {
+        "en": "Irregular tan-brown necrotic blotches bounded by leaf veins, often containing tiny black fruiting bodies (pycnidia) visible under close inspection.",
+        "ur": "پتوں پر بھورے رنگ کے بے ترتیب خشک دھبے جن کے اندر غور سے دیکھنے پر باریک سیاہ نقطے (پائکنیڈیا) نظر آتے ہیں۔"
+      },
+      "cultural_and_preventive": {
+        "en": [
+          "Rotate crops (avoid continuous wheat-on-wheat where residue persists).",
+          "Incorporate or manage heavy infected crop residue cleanly.",
+          "Avoid excessive plant density that traps leaf wetness."
+        ],
+        "ur": [
+          "فصلوں کا ادل بدل (کراپ روٹیشن) اختیار کریں۔",
+          "متاثرہ فصل کی باقیات کو مناسب طریقے سے تلف یا زمین میں دبائیں۔",
+          "بیج کی ضرورت سے زیادہ مقدار استعمال نہ کریں تاکہ ہوا کا گزر برقرار رہے۔"
+        ]
+      },
+      "treatment_guidance": {
+        "en": "Consult an agronomist for registered broad-spectrum azole/SDHI foliar fungicides only if upper leaves (flag leaf -1 and flag leaf) show advancing lesions.",
+        "ur": "اگر اوپر والے پتوں پر دھبے تیزی سے بڑھ رہے ہوں تو زرعی ماہر کے مشورے سے منظور شدہ پھپھوندی کش دوا کا اسپرے کریں۔"
+      }
+    },
+    "Powdery_Mildew": {
+      "display_name": {
+        "en": "Powdery Mildew",
+        "ur": "سفید سفوف کی بیماری (پاؤڈری ملڈیو)"
+      },
+      "pathogen": "Blumeria graminis f. sp. tritici",
+      "severity_risk": {
+        "en": "Low to Moderate (Favored by dense canopy, high nitrogen, and cool shade)",
+        "ur": "کم تا درمیانہ (گھنی فصل، زیادہ نائٹروجن اور سایہ دار نمی میں بڑھتی ہے)"
+      },
+      "symptoms": {
+        "en": "White to gray powdery fungal patches on upper leaf surfaces and sheaths, later turning dull gray-brown with tiny dark specks.",
+        "ur": "پتوں کی اوپری سطح پر سفید یا سرمئی آٹے جیسی تہہ جم جاتی ہے جو بعد میں بھوری ہو جاتی ہے۔"
+      },
+      "cultural_and_preventive": {
+        "en": [
+          "Avoid over-application of nitrogen fertilizers and overly dense seeding.",
+          "Choose tolerant cultivars and ensure good field airflow."
+        ],
+        "ur": [
+          "نائٹروجن کھاد کا بے جا استعمال نہ کریں اور بیج کی مناسب شرح رکھیں۔",
+          "قوتِ مدافعت والی اقسام کاشت کریں۔"
+        ]
+      },
+      "treatment_guidance": {
+        "en": "Often subsides when warm dry weather arrives. For severe outbreaks on flag leaves, consult an agricultural advisor regarding sulfur or triazole-based fungicides.",
+        "ur": "گرم اور خشک موسم شروع ہونے پر یہ بیماری عموماً خود کم ہو جاتی ہے۔ شدید حملے کی صورت میں زرعی ماہر کے مشورے سے سلفر یا منظور شدہ پھپھوندی کش اسپرے کریں۔"
+      }
+    },
+    "Loose_Smut": {
+      "display_name": {
+        "en": "Loose Smut",
+        "ur": "کانگیاری (لوز اسمٹ)"
+      },
+      "pathogen": "Ustilago tritici",
+      "severity_risk": {
+        "en": "Moderate (Seed-borne; destroys the entire wheat ear)",
+        "ur": "درمیانہ (بیج کے ذریعے پھیلتی ہے اور پورا سٹہ تباہ کر دیتی ہے)"
+      },
+      "symptoms": {
+        "en": "Emerging wheat heads are replaced by masses of black powdery spores instead of grain; spores blow away leaving a bare rachis.",
+        "ur": "گندم کے سٹے میں دانوں کی جگہ سیاہ سفوف بن جاتا ہے جو ہوا سے اڑ کر صرف خالی ڈنڈی باقی چھوڑ دیتا ہے۔"
+      },
+      "cultural_and_preventive": {
+        "en": [
+          "Do not save seed from smut-infected fields.",
+          "Always use certified seed treated with a recommended systemic seed-dressing fungicide before next sowing.",
+          "Carefully rogue (pull and bag) infected heads before spores disperse."
+        ],
+        "ur": [
+          "متاثرہ کھیت سے اگلی فصل کے لیے بیج محفوظ نہ کریں۔",
+          "ہمیشہ تصدیق شدہ بیج اور بوائی سے پہلے منظور شدہ زہر آلود بیج ٹریٹمنٹ استعمال کریں۔",
+          "سیاہ سفوف اڑنے سے پہلے متاثرہ سٹوں کو تھیلی میں بند کر کے کھیت سے نکال دیں۔"
+        ]
+      },
+      "treatment_guidance": {
+        "en": "Foliar sprays are ineffective once heads emerge because the fungus is seed-borne inside the embryo. Prevention relies on systemic seed treatment prior to planting.",
+        "ur": "سٹے نکلنے کے بعد پتوں پر اسپرے فائدہ مند نہیں ہوتا کیونکہ یہ بیج کے اندر موجود بیماری ہے۔ آئندہ فصل کے لیے بوائی سے قبل بیج کو زہر لگانا ضروری ہے۔"
+      }
+    },
+    "Aphid": {
+      "needs_expert_review": true,
+      "display_name": {
+        "en": "Wheat Aphid (Pest)",
+        "ur": "گندم کا سست تیلا (کیڑا)"
+      },
+      "pathogen": "Sitobion avenae / Rhopalosiphum padi / Schizaphis graminum (Insect Pest)",
+      "severity_risk": {
+        "en": "Moderate (Needs expert review — yield impact depends on growth stage and natural predators)",
+        "ur": "درمیانہ (ماہر کے جائزے کی ضرورت ہے — نقصان کا انحصار فصل کے مرحلے اور دوست کیڑوں کی موجودگی پر ہے)"
+      },
+      "symptoms": {
+        "en": "Clusters of small soft-bodied green or dark aphids on leaves, stems, or emerging wheat heads, sometimes accompanied by sticky honeydew and leaf yellowing.",
+        "ur": "پتوں، تنوں یا نکلتے ہوئے سٹوں پر چھوٹے نرم جسم والے سبز یا گہرے کیڑوں کے جھنڈ، بعض اوقات چپچپا مادہ اور پتوں کا پیلا پن نظر آتا ہے۔"
+      },
+      "cultural_and_preventive": {
+        "en": [
+          "Conserve natural beneficial predators such as ladybird beetles and lacewings before considering intervention.",
+          "Scout multiple points across the field, especially near field margins and during warming late-winter weather.",
+          "Avoid unnecessary broad-spectrum sprays that destroy beneficial insects."
+        ],
+        "ur": [
+          "کسی بھی کارروائی سے پہلے دوست کیڑوں (مثلاً لیڈی برڈ بیٹل اور لیس ونگ) کا تحفظ کریں۔",
+          "کھیت کے مختلف حصوں اور کناروں کا باقاعدہ معائنہ کریں، خصوصاً سردیوں کے آخر میں جب موسم گرم ہونے لگے۔",
+          "بغیر ضرورت تیز کیڑے مار زہروں کے اسپرے سے گریز کریں تاکہ فائدہ مند کیڑے محفوظ رہیں۔"
+        ]
+      },
+      "treatment_guidance": {
+        "en": "Needs expert review (general guidance only — no chemical dosage provided): Consult a Punjab Agriculture Extension officer to check whether infestation exceeds local economic threshold levels before taking control action.",
+        "ur": "ماہر کے جائزے کی ضرورت ہے (صرف عمومی رہنمائی — کوئی دوا کی مقدار شامل نہیں): کسی بھی اقدام سے پہلے محکمہ زراعت پنجاب کے افسر سے مشورہ کریں تاکہ معلوم ہو سکے کہ حملہ معاشی نقصان کی حد سے زیادہ ہے یا نہیں۔"
+      }
+    },
+    "Wheat_Blast": {
+      "needs_expert_review": true,
+      "display_name": {
+        "en": "Wheat Blast",
+        "ur": "گندم کا بلاسٹ (جھلساؤ)"
+      },
+      "pathogen": "Magnaporthe oryzae pathotype Triticum",
+      "severity_risk": {
+        "en": "High (Needs expert review — quarantine/high-concern ear disease)",
+        "ur": "زیادہ (ماہر کے جائزے کی ضرورت ہے — سٹے کی سنگین بیماری)"
+      },
+      "symptoms": {
+        "en": "Partial or complete bleaching of the wheat spike above a dark necrotic lesion on the rachis, with elliptical gray-green leaf lesions under humid warm conditions.",
+        "ur": "سٹے کی ڈنڈی پر سیاہ دھبے کے اوپر والا پورا یا جزوی سٹہ سفید ہو جاتا ہے، اور گرم مرطوب موسم میں پتوں پر بیضوی سرمئی سبز دھبے بن سکتے ہیں۔"
+      },
+      "cultural_and_preventive": {
+        "en": [
+          "Use certified disease-free seed from reputable sources and avoid moving seed from affected areas.",
+          "Observe recommended regional planting windows to avoid warm humid weather during heading.",
+          "Manage grassy weed hosts around field borders."
+        ],
+        "ur": [
+          "مستند ذرائع سے تصدیق شدہ اور بیماری سے پاک بیج استعمال کریں۔",
+          "علاقائی سفارش کردہ وقت پر کاشت کریں تاکہ سٹہ نکلنے کے وقت گرم مرطوب موسم سے بچا جا سکے۔",
+          "کھیت کے اطراف سے گھاس نما جڑی بوٹیاں صاف رکھیں۔"
+        ]
+      },
+      "treatment_guidance": {
+        "en": "Needs expert review (general guidance only — no chemical dosage provided): Report suspected wheat blast immediately to a Punjab Agriculture Extension or AARI officer for lab confirmation and official management guidance.",
+        "ur": "ماہر کے جائزے کی ضرورت ہے (صرف عمومی رہنمائی — کوئی دوا کی مقدار شامل نہیں): گندم کے بلاسٹ کے شبے کی صورت میں فوری طور پر محکمہ زراعت پنجاب یا آری (AARI) کے افسر سے تصدیق اور سرکاری رہنمائی حاصل کریں۔"
+      }
+    },
+    "Common_Root_Rot": {
+      "needs_expert_review": true,
+      "display_name": {
+        "en": "Common Root Rot",
+        "ur": "جڑ کا عام سڑن (کامن روٹ راٹ)"
+      },
+      "pathogen": "Bipolaris sorokiniana / Fusarium spp.",
+      "severity_risk": {
+        "en": "Moderate (Needs expert review — soil/seed-borne complex)",
+        "ur": "درمیانہ (ماہر کے جائزے کی ضرورت ہے — زمین اور بیج سے جڑی بیماری)"
+      },
+      "symptoms": {
+        "en": "Stunted plants with yellowing lower leaves, dark brown discoloration on crown, sub-crown internode, and roots, and reduced tillering.",
+        "ur": "پودوں کی بڑھوتری رک جانا، نچلے پتوں کا پیلا پڑنا، جڑ اور تنے کے نچلے حصے کا گہرا بھورا ہونا اور شگوفوں کی کمی۔"
+      },
+      "cultural_and_preventive": {
+        "en": [
+          "Practice crop rotation with non-cereal crops where possible.",
+          "Avoid deep planting in poorly drained soils and maintain balanced soil fertility.",
+          "Use clean, certified seed and avoid moisture stress during early establishment."
+        ],
+        "ur": [
+          "ممکن ہو تو غیر اناج والی فصلوں کے ساتھ ادل بدل (کراپ روٹیشن) کریں۔",
+          "کم نکاس والی زمین میں بہت گہری بوائی سے گریز کریں اور متوازن کھاد استعمال کریں۔",
+          "صاف اور تصدیق شدہ بیج استعمال کریں۔"
+        ]
+      },
+      "treatment_guidance": {
+        "en": "Needs expert review (general guidance only — no chemical dosage provided): Soil-borne root rots cannot be cured mid-season by foliar sprays; consult an extension officer for accurate root inspection and future seed-bed/seed-treatment planning.",
+        "ur": "ماہر کے جائزے کی ضرورت ہے (صرف عمومی رہنمائی — کوئی دوا کی مقدار شامل نہیں): جڑ کی بیماریاں کھڑی فصل پر اسپرے سے ٹھیک نہیں ہوتیں؛ جڑوں کے معائنے اور آئندہ بوائی کی منصوبہ بندی کے لیے زرعی افسر سے مشورہ کریں۔"
+      }
+    },
+    "Fusarium_Head_Blight": {
+      "needs_expert_review": true,
+      "display_name": {
+        "en": "Fusarium Head Blight (Scab)",
+        "ur": "سٹے کا فیوزیریم جھلساؤ (اسکیب)"
+      },
+      "pathogen": "Fusarium graminearum",
+      "severity_risk": {
+        "en": "High (Needs expert review — affects grain quality and mycotoxin risk)",
+        "ur": "زیادہ (ماہر کے جائزے کی ضرورت ہے — دانے کے معیار کو متاثر کرتی ہے)"
+      },
+      "symptoms": {
+        "en": "Prematurely bleached spikelets on part or all of the wheat head, often with pinkish-orange fungal growth at the glume base under humid conditions and shriveled chalky kernels.",
+        "ur": "سٹے کے کچھ یا تمام دانے وقت سے پہلے سفید یا خشک ہو جاتے ہیں، مرطوب موسم میں گلابی نارنجی پھپھوندی نظر آ سکتی ہے اور دانے سکڑ جاتے ہیں۔"
+      },
+      "cultural_and_preventive": {
+        "en": [
+          "Avoid planting wheat directly after maize or heavy infected crop residue without proper residue management.",
+          "Use clean, plump, certified seed and avoid overhead moisture/excessive late irrigation during flowering.",
+          "Segregate heavily affected grain lots and seek quality testing before storage or consumption."
+        ],
+        "ur": [
+          "مکئی یا متاثرہ فصل کی باقیات پر مناسب صفائی کے بغیر براہ راست گندم کاشت کرنے سے گریز کریں۔",
+          "صاف اور صحت مند تصدیق شدہ بیج استعمال کریں اور پھول آنے کے وقت غیر ضروری آبپاشی سے بچیں۔",
+          "شدید متاثرہ گندم کو الگ رکھیں اور ذخیرہ کرنے سے پہلے معائنہ کروائیں۔"
+        ]
+      },
+      "treatment_guidance": {
+        "en": "Needs expert review (general guidance only — no chemical dosage provided): Consult a Punjab Agriculture Extension officer for field confirmation and grain-safety advice; foliar control is only preventive around early flowering.",
+        "ur": "ماہر کے جائزے کی ضرورت ہے (صرف عمومی رہنمائی — کوئی دوا کی مقدار شامل نہیں): کھیت میں تصدیق اور دانے کے محفوظ استعمال کے لیے محکمہ زراعت پنجاب کے افسر سے مشورہ کریں۔"
+      }
+    },
+    "Leaf_Blight": {
+      "needs_expert_review": true,
+      "display_name": {
+        "en": "Leaf Blight (Spot Blotch / Alternaria)",
+        "ur": "پتوں کا جھلساؤ (لیف بلائٹ)"
+      },
+      "pathogen": "Bipolaris sorokiniana / Alternaria triticina",
+      "severity_risk": {
+        "en": "Moderate (Needs expert review — favored by warm humid weather and nutrient stress)",
+        "ur": "درمیانہ (ماہر کے جائزے کی ضرورت ہے — گرم مرطوب موسم اور غذائی کمی میں بڑھتی ہے)"
+      },
+      "symptoms": {
+        "en": "Dark brown to necrotic oval or elongated lesions with yellow chlorotic halos that merge and blight large areas of lower and middle leaves.",
+        "ur": "پتوں پر گہرے بھورے بیضوی یا لمبوترے دھبے جن کے گرد پیلا ہالہ ہوتا ہے اور جو مل کر پتوں کو جھلسا دیتے ہیں۔"
+      },
+      "cultural_and_preventive": {
+        "en": [
+          "Ensure balanced N-P-K fertilization, especially avoiding nitrogen/potassium deficiency stress.",
+          "Use tolerant wheat cultivars and clean seed.",
+          "Rotate crops and manage infected stubble."
+        ],
+        "ur": [
+          "متوازن کھاد (نائٹروجن، فاسفورس، پوٹاش) استعمال کریں تاکہ پودے غذائی دباؤ کا شکار نہ ہوں۔",
+          "مزاحم اقسام اور صاف بیج کاشت کریں۔",
+          "فصلوں کا ادل بدل کریں اور متاثرہ باقیات کو ٹھکانے لگائیں۔"
+        ]
+      },
+      "treatment_guidance": {
+        "en": "Needs expert review (general guidance only — no chemical dosage provided): Consult a local agriculture officer to distinguish foliar blight from nutrient deficiency or rust before deciding on any treatment.",
+        "ur": "ماہر کے جائزے کی ضرورت ہے (صرف عمومی رہنمائی — کوئی دوا کی مقدار شامل نہیں): کسی بھی علاج سے پہلے مقامی زرعی افسر سے تصدیق کروائیں کہ یہ بیماری ہے یا غذائی کمی۔"
+      }
+    },
+    "Mite": {
+      "needs_expert_review": true,
+      "display_name": {
+        "en": "Wheat Mite (Pest)",
+        "ur": "گندم کی جوں / مائٹ (کیڑا)"
+      },
+      "pathogen": "Aceria tosichella / Petrobia latens (Mite Pest)",
+      "severity_risk": {
+        "en": "Moderate (Needs expert review — microscopic pest; requires hand-lens verification)",
+        "ur": "درمیانہ (ماہر کے جائزے کی ضرورت ہے — باریک کیڑا جو خوردبین یا عدسے سے نظر آتا ہے)"
+      },
+      "symptoms": {
+        "en": "Curled, rolled, or mottled yellow-streaked leaves (sometimes mimicking viral or drought stress) caused by tiny sap-feeding mites.",
+        "ur": "رس چوسنے والے باریک کیڑوں کی وجہ سے پتے مڑ جاتے ہیں یا ان پر پیلی دھاریاں اور دھبے بن جاتے ہیں (جو خشکی یا وائرس جیسے لگ سکتے ہیں)۔"
+      },
+      "cultural_and_preventive": {
+        "en": [
+          "Eliminate volunteer wheat and grassy weeds along bunds before sowing.",
+          "Maintain adequate crop moisture where irrigated, as dry conditions favor mite buildup.",
+          "Avoid planting immediately adjacent to maturing infested cereal fields."
+        ],
+        "ur": [
+          "بوائی سے پہلے کھیت کی منڈیروں سے خود رو گندم اور گھاس نما جڑی بوٹیاں ختم کریں۔",
+          "آبپاش علاقوں میں فصل کو مناسب نمی فراہم رکھیں کیونکہ خشک موسم میں مائٹ بڑھتی ہے۔",
+          "متاثرہ کھیتوں کے بالکل ساتھ تاخیر سے کاشت سے گریز کریں۔"
+        ]
+      },
+      "treatment_guidance": {
+        "en": "Needs expert review (general guidance only — no chemical dosage provided): Because mite symptoms resemble viral streaks and nutrient stress, have a Punjab Agriculture Extension officer confirm presence with magnification before any intervention.",
+        "ur": "ماہر کے جائزے کی ضرورت ہے (صرف عمومی رہنمائی — کوئی دوا کی مقدار شامل نہیں): چونکہ مائٹ کی علامات وائرس یا غذائی کمی جیسی ہوتی ہیں، اس لیے کسی بھی کارروائی سے پہلے محکمہ زراعت کے افسر سے عدسے کے ذریعے تصدیق کروائیں۔"
+      }
+    },
+    "Stem_Fly": {
+      "needs_expert_review": true,
+      "display_name": {
+        "en": "Wheat Stem Fly (Shoot Fly)",
+        "ur": "گندم کے تنے کی مکھی (اسٹیم فلائی)"
+      },
+      "pathogen": "Atherigona spp. / Meromyza spp. (Insect Pest)",
+      "severity_risk": {
+        "en": "Low to Moderate (Needs expert review — early-stage seedling/tiller pest)",
+        "ur": "کم تا درمیانہ (ماہر کے جائزے کی ضرورت ہے — ابتدائی مرحلے کا کیڑا)"
+      },
+      "symptoms": {
+        "en": "Withering and drying of the central shoot ('dead heart') in young wheat tillers or white empty heads when stems are bored later.",
+        "ur": "نئے پودوں یا شگوفوں کی درمیانی کونپل سوکھ جاتی ہے ('ڈیڈ ہارٹ') یا بعد میں تنے میں سوراخ سے خالی سفید سٹہ نکلتا ہے۔"
+      },
+      "cultural_and_preventive": {
+        "en": [
+          "Sow within the recommended planting window and avoid very early/very late sowing.",
+          "Maintain good seedling vigor through balanced basal nutrition and timely first irrigation.",
+          "Remove and destroy badly infested dead-heart shoots where practical on small plots."
+        ],
+        "ur": [
+          "سفارش کردہ وقت پر بوائی کریں اور بہت اگیتی یا پچھیتی کاشت سے بچیں۔",
+          "متوازن بنیادی کھاد اور بروقت پہلے پانی سے پودے کو مضبوط بنائیں۔",
+          "چھوٹے پیمانے پر شدید متاثرہ سوکھے شگوفے نکال کر تلف کریں۔"
+        ]
+      },
+      "treatment_guidance": {
+        "en": "Needs expert review (general guidance only — no chemical dosage provided): Consult a local agriculture extension officer to inspect split stems for larvae and advise on regional integrated pest management.",
+        "ur": "ماہر کے جائزے کی ضرورت ہے (صرف عمومی رہنمائی — کوئی دوا کی مقدار شامل نہیں): تنے کو چیر کر سنڈی کی تصدیق اور علاقائی انسدادی رہنمائی کے لیے مقامی زرعی افسر سے رابطہ کریں۔"
+      }
+    },
+    "Tan_Spot": {
+      "needs_expert_review": true,
+      "display_name": {
+        "en": "Tan Spot (Yellow Leaf Spot)",
+        "ur": "بھورا دھبہ (ٹین اسپاٹ)"
+      },
+      "pathogen": "Pyrenophora tritici-repentis",
+      "severity_risk": {
+        "en": "Moderate (Needs expert review — residue-borne foliar disease)",
+        "ur": "درمیانہ (ماہر کے جائزے کی ضرورت ہے — فصل کی باقیات سے پھیلنے والی بیماری)"
+      },
+      "symptoms": {
+        "en": "Lens-shaped tan-brown necrotic spots surrounded by a distinct yellow halo, often with a small dark brown pinpoint at the center of older lesions.",
+        "ur": "پتوں پر بھورے رنگ کے بیضوی دھبے جن کے گرد واضح پیلا ہالہ ہوتا ہے اور پرانے دھبوں کے درمیان چھوٹا گہرا نقطہ بن جاتا ہے۔"
+      },
+      "cultural_and_preventive": {
+        "en": [
+          "Rotate wheat with non-host crops (such as legumes, oilseeds, or cotton) to break residue carryover.",
+          "Manage or incorporate infected wheat straw cleanly before next sowing.",
+          "Select cultivars with improved foliar spot tolerance."
+        ],
+        "ur": [
+          "پھلی دار، تیل دار یا کپاس جیسی فصلوں کے ساتھ ادل بدل کریں تاکہ باقیات سے بیماری آگے نہ بڑھے۔",
+          "اگلی بوائی سے پہلے متاثرہ پرالی/باقیات کو مناسب طریقے سے تلف یا زمین میں ملا دیں۔",
+          "پتوں کے دھبوں کے خلاف بہتر قوتِ مدافعت والی اقسام کا انتخاب کریں۔"
+        ]
+      },
+      "treatment_guidance": {
+        "en": "Needs expert review (general guidance only — no chemical dosage provided): Consult a Punjab Agriculture Extension officer for accurate differentiation from Septoria or Spot Blotch and official management guidance.",
+        "ur": "ماہر کے جائزے کی ضرورت ہے (صرف عمومی رہنمائی — کوئی دوا کی مقدار شامل نہیں): سیپٹوریا یا دیگر جھلساؤ سے فرق جاننے اور سرکاری رہنمائی کے لیے محکمہ زراعت پنجاب کے افسر سے مشورہ کریں۔"
+      }
+    }
+  }
+}

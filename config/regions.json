@@ -1,0 +1,136 @@
+{
+  "_template_documentation": {
+    "description": "Template and schema guide for adding any crop & region without changing Python code.",
+    "template_entry": {
+      "<region_id>": {
+        "region_id": "<region_id>",
+        "display_name": {
+          "en": "<Region Name — Crop>",
+          "ur": "<علاقہ — فصل>"
+        },
+        "crop": "<crop_name>",
+        "country": "<Country Name>",
+        "country_iso3": "<ISO3_CODE>",
+        "admin_level": 2,
+        "admin1_name": "<Province/State Name or null for whole country>",
+        "sowing_month": 11,
+        "harvest_month": 4,
+        "crosses_calendar_year": true,
+        "season_window_months": [11, 12, 1, 2, 3, 4],
+        "heat_stress": {
+          "tmax_threshold_c": 32.0,
+          "months": [3, 4]
+        },
+        "satellite": {
+          "ndvi_collection": "MODIS/061/MOD13Q1",
+          "cropland_mask_asset": "ESA/WorldCover/v200",
+          "cropland_class_value": 40,
+          "rain_collection": "UCSB-CHG/CHIRPS/DAILY",
+          "weather_collection": "ECMWF/ERA5_LAND/MONTHLY_AGGR",
+          "default_season_start": "2000-01",
+          "default_season_end": "2024-25"
+        },
+        "yield_csv": {
+          "path": "data/raw/yield_data/<your_yield_file>.csv",
+          "columns": {
+            "district": "<DistrictColumn>",
+            "season": "<SeasonOrYearColumn>",
+            "area": "<AreaColumn>",
+            "production": "<ProductionColumn>",
+            "yield": "<YieldColumn>"
+          },
+          "yield_to_t_ha_factor": 1.0,
+          "excluded_districts": [],
+          "require_non_null_columns": [],
+          "district_aliases": {
+            "<BoundaryNameInEarthEngine>": "<NameInYieldCSV>"
+          }
+        }
+      }
+    }
+  },
+  "regions": {
+    "punjab_pakistan_wheat": {
+      "region_id": "punjab_pakistan_wheat",
+      "display_name": {
+        "en": "Punjab, Pakistan — Rabi Wheat",
+        "ur": "پنجاب، پاکستان — ربیع گندم"
+      },
+      "crop": "wheat",
+      "country": "Pakistan",
+      "country_iso3": "PAK",
+      "admin_level": 2,
+      "admin1_name": "Punjab",
+      "sowing_month": 11,
+      "harvest_month": 4,
+      "crosses_calendar_year": true,
+      "season_window_months": [11, 12, 1, 2, 3, 4],
+      "heat_stress": {
+        "tmax_threshold_c": 32.0,
+        "months": [3, 4]
+      },
+      "satellite": {
+        "ndvi_collection": "MODIS/061/MOD13Q1",
+        "cropland_mask_asset": "ESA/WorldCover/v200",
+        "cropland_class_value": 40,
+        "rain_collection": "UCSB-CHG/CHIRPS/DAILY",
+        "weather_collection": "ECMWF/ERA5_LAND/MONTHLY_AGGR",
+        "default_season_start": "2000-01",
+        "default_season_end": "2024-25"
+      },
+      "yield_csv": {
+        "path": "data/raw/yield_data/yield dataset.csv",
+        "columns": {
+          "district": "District",
+          "season": "Year",
+          "area": "Area('000 acres)",
+          "production": "Production('000 tonns)",
+          "yield": "Yield(tonnes_per_acre)"
+        },
+        "yield_to_t_ha_factor": 2.47105,
+        "excluded_districts": ["Islamabad"],
+        "boundary_mismatch_flagged_districts": ["Jhang", "Sheikhupura"],
+        "require_non_null_columns": [
+          "Area('000 acres)",
+          "Production('000 tonns)"
+        ],
+        "district_aliases": {
+          "Attock District": "Attock",
+          "Bahawalnagar District": "Bahawalnagar",
+          "Bahawalpur District": "Bahawalpur",
+          "Bhakkar District": "Bhakkar",
+          "Chakwal District": "Chakwal",
+          "Dera Ghazi Khan District": "Dera Ghazi Khan",
+          "Faisalabad District": "Faisalabad",
+          "Gujranwala District": "Gujranwala",
+          "Gujrat District": "Gujrat",
+          "Hafizabad District": "Hafizabad",
+          "Jhang District": "Jhang",
+          "Jhelum District": "Jhelum",
+          "Kasur District": "Kasur",
+          "Khanewal District": "Khanewal",
+          "Khushab District": "Khushab",
+          "Lahore District": "Lahore",
+          "Layyah District": "Layyah",
+          "Lodhran District": "Lodhran",
+          "Mandi Bahauddin District": "Mandi Bahauddin",
+          "Mianwali District": "Mianwali",
+          "Multan District": "Multan",
+          "Muzaffargarh District": "Muzaffargarh",
+          "Narowal District": "Narowal",
+          "Okara District": "Okara",
+          "Pakpattan District": "Pakpattan",
+          "Rahim Yar Khan District": "Rahim Yar Khan",
+          "Rajanpur District": "Rajanpur",
+          "Rawalpindi District": "Rawalpindi",
+          "Sahiwal District": "Sahiwal",
+          "Sargodha District": "Sargodha",
+          "Sheikhupura District": "Sheikhupura",
+          "Sialkot District": "Sialkot",
+          "Toba Tek Singh District": "Toba Tek Singh",
+          "Vehari District": "Vehari"
+        }
+      }
+    }
+  }
+}

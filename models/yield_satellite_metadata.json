@@ -1,0 +1,1079 @@
+{
+  "module": "satellite_yield_prediction",
+  "region_id": "punjab_pakistan_wheat",
+  "crop": "wheat",
+  "trained_at_utc": "2026-12-09T15:24:07.484845+00:00",
+  "is_synthetic": false,
+  "data_sources": {
+    "ndvi": "MODIS/061/MOD13Q1 (250 m, SummaryQA <= 1, masked to ESA/WorldCover/v200 cropland class 40)",
+    "rainfall": "UCSB-CHG/CHIRPS/DAILY (monthly sum, mm)",
+    "temperature": "ECMWF/ERA5_LAND/MONTHLY_AGGR (tmean_c, tmax_c converted from Kelvin)",
+    "yield_csv": "A:\\Ai\\data\\raw\\yield_data\\yield dataset.csv",
+    "boundaries": "FAO/GAUL/2015/level2 (34 Punjab districts matched)",
+    "duplicate_1_files_used": false
+  },
+  "seasons_used": {
+    "raw_seasons": [
+      "2000-01",
+      "2001-02",
+      "2002-03",
+      "2003-04",
+      "2004-05",
+      "2005-06",
+      "2006-07",
+      "2007-08",
+      "2008-09",
+      "2009-10",
+      "2010-11",
+      "2011-12",
+      "2012-13",
+      "2013-14",
+      "2014-15",
+      "2015-16",
+      "2016-17",
+      "2017-18",
+      "2018-19",
+      "2019-20",
+      "2020-21",
+      "2021-22",
+      "2022-23",
+      "2023-24",
+      "2024-25"
+    ],
+    "modeling_start_year": 2002,
+    "modeling_end_year": 2024,
+    "val_years": "2017\u20132019",
+    "test_years": "2020\u20132024"
+  },
+  "districts": {
+    "matched_count": 34,
+    "matched_districts": [
+      "Attock",
+      "Bahawalnagar",
+      "Bahawalpur",
+      "Bhakkar",
+      "Chakwal",
+      "Dera Ghazi Khan",
+      "Faisalabad",
+      "Gujranwala",
+      "Gujrat",
+      "Hafizabad",
+      "Jhang",
+      "Jhelum",
+      "Kasur",
+      "Khanewal",
+      "Khushab",
+      "Lahore",
+      "Layyah",
+      "Lodhran",
+      "Mandi Bahauddin",
+      "Mianwali",
+      "Multan",
+      "Muzaffargarh",
+      "Narowal",
+      "Okara",
+      "Pakpattan",
+      "Rahim Yar Khan",
+      "Rajanpur",
+      "Rawalpindi",
+      "Sahiwal",
+      "Sargodha",
+      "Sheikhupura",
+      "Sialkot",
+      "Toba Tek Singh",
+      "Vehari"
+    ],
+    "excluded_no_satellite": [
+      "Chiniot",
+      "Nankana Sahib"
+    ],
+    "excluded_territory": [
+      "Islamabad"
+    ],
+    "boundary_mismatch_flagged_districts": [
+      "Jhang",
+      "Sheikhupura"
+    ],
+    "boundary_mismatch_note": "Chiniot (carved out of Jhang in 2009) and Nankana Sahib (carved out of Sheikhupura in 2005) are absent from the 2015 boundary polygons, so Jhang and Sheikhupura polygons still include those areas while post-2005/2009 yield records reflect the smaller split districts."
+  },
+  "baselines_34_districts": {
+    "previous_year_district_yield": {
+      "rmse_t_ha": 0.2562,
+      "mae_t_ha": 0.1978,
+      "rmse_maunds_acre": 2.5924,
+      "mae_maunds_acre": 2.0007,
+      "r2": 0.8506
+    },
+    "historical_mean_up_to_prior_year": {
+      "rmse_t_ha": 0.5807,
+      "mae_t_ha": 0.5336,
+      "rmse_maunds_acre": 5.875,
+      "mae_maunds_acre": 5.3984,
+      "r2": 0.2327
+    }
+  },
+  "baselines_32_no_jhang_sheikhupura": {
+    "previous_year_district_yield": {
+      "rmse_t_ha": 0.2585,
+      "mae_t_ha": 0.1986,
+      "rmse_maunds_acre": 2.6153,
+      "mae_maunds_acre": 2.0096,
+      "r2": 0.8548
+    },
+    "historical_mean_up_to_prior_year": {
+      "rmse_t_ha": 0.5833,
+      "mae_t_ha": 0.536,
+      "rmse_maunds_acre": 5.9014,
+      "mae_maunds_acre": 5.4231,
+      "r2": 0.2608
+    }
+  },
+  "non_satellite_ml_34_districts": {
+    "selected_family_by_val": "ridge",
+    "val_metrics": {
+      "rmse_t_ha": 0.2536,
+      "mae_t_ha": 0.1994,
+      "rmse_maunds_acre": 2.5657,
+      "mae_maunds_acre": 2.0168,
+      "r2": 0.8504
+    },
+    "test_metrics_34": {
+      "ridge": {
+        "rmse_t_ha": 0.276,
+        "mae_t_ha": 0.2335,
+        "rmse_maunds_acre": 2.7924,
+        "mae_maunds_acre": 2.3619,
+        "r2": 0.8267
+      },
+      "random_forest": {
+        "rmse_t_ha": 0.2282,
+        "mae_t_ha": 0.1787,
+        "rmse_maunds_acre": 2.3091,
+        "mae_maunds_acre": 1.8082,
+        "r2": 0.8815
+      },
+      "xgboost": {
+        "rmse_t_ha": 0.2274,
+        "mae_t_ha": 0.1765,
+        "rmse_maunds_acre": 2.3006,
+        "mae_maunds_acre": 1.7855,
+        "r2": 0.8823
+      }
+    },
+    "test_metrics_32": {
+      "ridge": {
+        "rmse_t_ha": 0.2779,
+        "mae_t_ha": 0.2343,
+        "rmse_maunds_acre": 2.8119,
+        "mae_maunds_acre": 2.3704,
+        "r2": 0.8322
+      },
+      "random_forest": {
+        "rmse_t_ha": 0.2303,
+        "mae_t_ha": 0.1802,
+        "rmse_maunds_acre": 2.3297,
+        "mae_maunds_acre": 1.8236,
+        "r2": 0.8848
+      },
+      "xgboost": {
+        "rmse_t_ha": 0.2294,
+        "mae_t_ha": 0.1781,
+        "rmse_maunds_acre": 2.3207,
+        "mae_maunds_acre": 1.8021,
+        "r2": 0.8857
+      }
+    }
+  },
+  "lead_time_results": {
+    "lead_m1": {
+      "cutoff_month_count": 1,
+      "active_months": [
+        11
+      ],
+      "interpolated_ndvi_total": 0,
+      "interpolated_ndvi_per_season": {},
+      "split_counts": {
+        "sub_train": 510,
+        "val": 102,
+        "full_train": 612,
+        "test_34": 170,
+        "test_32": 160
+      },
+      "validation_tuning": {
+        "ridge": {
+          "params": {
+            "alpha": 10.0
+          },
+          "scale_numeric": true,
+          "val_metrics": {
+            "rmse_t_ha": 0.2444,
+            "mae_t_ha": 0.1922,
+            "rmse_maunds_acre": 2.4729,
+            "mae_maunds_acre": 1.9442,
+            "r2": 0.861
+          }
+        },
+        "random_forest": {
+          "params": {
+            "n_estimators": 250,
+            "max_depth": 8,
+            "min_samples_leaf": 3
+          },
+          "scale_numeric": false,
+          "val_metrics": {
+            "rmse_t_ha": 0.2492,
+            "mae_t_ha": 0.196,
+            "rmse_maunds_acre": 2.521,
+            "mae_maunds_acre": 1.983,
+            "r2": 0.8555
+          }
+        },
+        "xgboost": {
+          "params": {
+            "n_estimators": 250,
+            "max_depth": 4,
+            "learning_rate": 0.05,
+            "reg_lambda": 1.0
+          },
+          "scale_numeric": false,
+          "val_metrics": {
+            "rmse_t_ha": 0.2467,
+            "mae_t_ha": 0.1963,
+            "rmse_maunds_acre": 2.4962,
+            "mae_maunds_acre": 1.9863,
+            "r2": 0.8584
+          }
+        }
+      },
+      "selected_family_by_val": "ridge",
+      "selected_val_metrics": {
+        "rmse_t_ha": 0.2444,
+        "mae_t_ha": 0.1922,
+        "rmse_maunds_acre": 2.4729,
+        "mae_maunds_acre": 1.9442,
+        "r2": 0.861
+      },
+      "test_metrics_34_districts": {
+        "ridge": {
+          "rmse_t_ha": 0.2594,
+          "mae_t_ha": 0.2143,
+          "rmse_maunds_acre": 2.624,
+          "mae_maunds_acre": 2.1682,
+          "r2": 0.8469
+        },
+        "random_forest": {
+          "rmse_t_ha": 0.2479,
+          "mae_t_ha": 0.1924,
+          "rmse_maunds_acre": 2.5084,
+          "mae_maunds_acre": 1.9464,
+          "r2": 0.8601
+        },
+        "xgboost": {
+          "rmse_t_ha": 0.2364,
+          "mae_t_ha": 0.1851,
+          "rmse_maunds_acre": 2.3916,
+          "mae_maunds_acre": 1.8728,
+          "r2": 0.8728
+        }
+      },
+      "test_metrics_32_no_jhang_sheikhupura": {
+        "ridge": {
+          "rmse_t_ha": 0.2624,
+          "mae_t_ha": 0.2174,
+          "rmse_maunds_acre": 2.6549,
+          "mae_maunds_acre": 2.1994,
+          "r2": 0.8504
+        },
+        "random_forest": {
+          "rmse_t_ha": 0.2514,
+          "mae_t_ha": 0.1948,
+          "rmse_maunds_acre": 2.5432,
+          "mae_maunds_acre": 1.9707,
+          "r2": 0.8627
+        },
+        "xgboost": {
+          "rmse_t_ha": 0.2382,
+          "mae_t_ha": 0.1869,
+          "rmse_maunds_acre": 2.4101,
+          "mae_maunds_acre": 1.8911,
+          "r2": 0.8767
+        }
+      },
+      "feature_importance": [
+        {
+          "feature": "lag1_yield_t_ha",
+          "importance": 0.3211
+        },
+        {
+          "feature": "district_mean_yield_t_ha",
+          "importance": 0.1873
+        },
+        {
+          "feature": "lag2_yield_t_ha",
+          "importance": 0.1276
+        },
+        {
+          "feature": "district_Sargodha",
+          "importance": 0.0941
+        },
+        {
+          "feature": "rolling3_yield_t_ha",
+          "importance": 0.0937
+        },
+        {
+          "feature": "ndvi_obs_count",
+          "importance": 0.0765
+        },
+        {
+          "feature": "district_Gujrat",
+          "importance": 0.0653
+        },
+        {
+          "feature": "district_Hafizabad",
+          "importance": 0.0632
+        },
+        {
+          "feature": "district_Chakwal",
+          "importance": 0.0609
+        },
+        {
+          "feature": "district_Lodhran",
+          "importance": 0.0562
+        },
+        {
+          "feature": "ndvi_peak_anomaly",
+          "importance": 0.0537
+        },
+        {
+          "feature": "district_Pakpattan",
+          "importance": 0.053
+        }
+      ]
+    },
+    "lead_m2": {
+      "cutoff_month_count": 2,
+      "active_months": [
+        11,
+        12
+      ],
+      "interpolated_ndvi_total": 1,
+      "interpolated_ndvi_per_season": {
+        "2019-20": 1
+      },
+      "split_counts": {
+        "sub_train": 510,
+        "val": 102,
+        "full_train": 612,
+        "test_34": 170,
+        "test_32": 160
+      },
+      "validation_tuning": {
+        "ridge": {
+          "params": {
+            "alpha": 50.0
+          },
+          "scale_numeric": true,
+          "val_metrics": {
+            "rmse_t_ha": 0.2507,
+            "mae_t_ha": 0.1986,
+            "rmse_maunds_acre": 2.5366,
+            "mae_maunds_acre": 2.009,
+            "r2": 0.8537
+          }
+        },
+        "random_forest": {
+          "params": {
+            "n_estimators": 250,
+            "max_depth": 8,
+            "min_samples_leaf": 3
+          },
+          "scale_numeric": false,
+          "val_metrics": {
+            "rmse_t_ha": 0.254,
+            "mae_t_ha": 0.1972,
+            "rmse_maunds_acre": 2.5701,
+            "mae_maunds_acre": 1.9953,
+            "r2": 0.8498
+          }
+        },
+        "xgboost": {
+          "params": {
+            "n_estimators": 180,
+            "max_depth": 3,
+            "learning_rate": 0.05,
+            "reg_lambda": 2.0
+          },
+          "scale_numeric": false,
+          "val_metrics": {
+            "rmse_t_ha": 0.2577,
+            "mae_t_ha": 0.2053,
+            "rmse_maunds_acre": 2.607,
+            "mae_maunds_acre": 2.0767,
+            "r2": 0.8455
+          }
+        }
+      },
+      "selected_family_by_val": "ridge",
+      "selected_val_metrics": {
+        "rmse_t_ha": 0.2507,
+        "mae_t_ha": 0.1986,
+        "rmse_maunds_acre": 2.5366,
+        "mae_maunds_acre": 2.009,
+        "r2": 0.8537
+      },
+      "test_metrics_34_districts": {
+        "ridge": {
+          "rmse_t_ha": 0.2167,
+          "mae_t_ha": 0.1703,
+          "rmse_maunds_acre": 2.1921,
+          "mae_maunds_acre": 1.7226,
+          "r2": 0.8932
+        },
+        "random_forest": {
+          "rmse_t_ha": 0.2455,
+          "mae_t_ha": 0.19,
+          "rmse_maunds_acre": 2.4837,
+          "mae_maunds_acre": 1.9217,
+          "r2": 0.8629
+        },
+        "xgboost": {
+          "rmse_t_ha": 0.2169,
+          "mae_t_ha": 0.1711,
+          "rmse_maunds_acre": 2.194,
+          "mae_maunds_acre": 1.7307,
+          "r2": 0.893
+        }
+      },
+      "test_metrics_32_no_jhang_sheikhupura": {
+        "ridge": {
+          "rmse_t_ha": 0.2184,
+          "mae_t_ha": 0.1711,
+          "rmse_maunds_acre": 2.21,
+          "mae_maunds_acre": 1.7309,
+          "r2": 0.8963
+        },
+        "random_forest": {
+          "rmse_t_ha": 0.2483,
+          "mae_t_ha": 0.1925,
+          "rmse_maunds_acre": 2.5125,
+          "mae_maunds_acre": 1.9473,
+          "r2": 0.866
+        },
+        "xgboost": {
+          "rmse_t_ha": 0.2184,
+          "mae_t_ha": 0.1722,
+          "rmse_maunds_acre": 2.2092,
+          "mae_maunds_acre": 1.7418,
+          "r2": 0.8964
+        }
+      },
+      "feature_importance": [
+        {
+          "feature": "lag1_yield_t_ha",
+          "importance": 0.201
+        },
+        {
+          "feature": "district_mean_yield_t_ha",
+          "importance": 0.0754
+        },
+        {
+          "feature": "ndvi_obs_count",
+          "importance": 0.066
+        },
+        {
+          "feature": "lag2_yield_t_ha",
+          "importance": 0.0637
+        },
+        {
+          "feature": "tmean_avg_c",
+          "importance": 0.056
+        },
+        {
+          "feature": "rolling3_yield_t_ha",
+          "importance": 0.0541
+        },
+        {
+          "feature": "ndvi_mean_valid_frac",
+          "importance": 0.0414
+        },
+        {
+          "feature": "ndvi_auc_anomaly",
+          "importance": 0.0355
+        },
+        {
+          "feature": "area_thousand_acres",
+          "importance": 0.0299
+        },
+        {
+          "feature": "ndvi_peak",
+          "importance": 0.0268
+        },
+        {
+          "feature": "district_Sargodha",
+          "importance": 0.0252
+        },
+        {
+          "feature": "tmax_max_c",
+          "importance": 0.022
+        }
+      ]
+    },
+    "lead_m3": {
+      "cutoff_month_count": 3,
+      "active_months": [
+        11,
+        12,
+        1
+      ],
+      "interpolated_ndvi_total": 24,
+      "interpolated_ndvi_per_season": {
+        "2023-24": 21,
+        "2019-20": 1,
+        "2002-03": 2
+      },
+      "split_counts": {
+        "sub_train": 510,
+        "val": 102,
+        "full_train": 612,
+        "test_34": 170,
+        "test_32": 160
+      },
+      "validation_tuning": {
+        "ridge": {
+          "params": {
+            "alpha": 10.0
+          },
+          "scale_numeric": true,
+          "val_metrics": {
+            "rmse_t_ha": 0.2313,
+            "mae_t_ha": 0.1765,
+            "rmse_maunds_acre": 2.3397,
+            "mae_maunds_acre": 1.7857,
+            "r2": 0.8756
+          }
+        },
+        "random_forest": {
+          "params": {
+            "n_estimators": 200,
+            "max_depth": 5,
+            "min_samples_leaf": 4
+          },
+          "scale_numeric": false,
+          "val_metrics": {
+            "rmse_t_ha": 0.2549,
+            "mae_t_ha": 0.1997,
+            "rmse_maunds_acre": 2.5791,
+            "mae_maunds_acre": 2.02,
+            "r2": 0.8488
+          }
+        },
+        "xgboost": {
+          "params": {
+            "n_estimators": 180,
+            "max_depth": 3,
+            "learning_rate": 0.05,
+            "reg_lambda": 2.0
+          },
+          "scale_numeric": false,
+          "val_metrics": {
+            "rmse_t_ha": 0.2387,
+            "mae_t_ha": 0.1908,
+            "rmse_maunds_acre": 2.4148,
+            "mae_maunds_acre": 1.9303,
+            "r2": 0.8674
+          }
+        }
+      },
+      "selected_family_by_val": "ridge",
+      "selected_val_metrics": {
+        "rmse_t_ha": 0.2313,
+        "mae_t_ha": 0.1765,
+        "rmse_maunds_acre": 2.3397,
+        "mae_maunds_acre": 1.7857,
+        "r2": 0.8756
+      },
+      "test_metrics_34_districts": {
+        "ridge": {
+          "rmse_t_ha": 0.2198,
+          "mae_t_ha": 0.175,
+          "rmse_maunds_acre": 2.2235,
+          "mae_maunds_acre": 1.7703,
+          "r2": 0.8901
+        },
+        "random_forest": {
+          "rmse_t_ha": 0.2464,
+          "mae_t_ha": 0.1979,
+          "rmse_maunds_acre": 2.493,
+          "mae_maunds_acre": 2.0026,
+          "r2": 0.8618
+        },
+        "xgboost": {
+          "rmse_t_ha": 0.2226,
+          "mae_t_ha": 0.1803,
+          "rmse_maunds_acre": 2.2523,
+          "mae_maunds_acre": 1.8237,
+          "r2": 0.8872
+        }
+      },
+      "test_metrics_32_no_jhang_sheikhupura": {
+        "ridge": {
+          "rmse_t_ha": 0.2219,
+          "mae_t_ha": 0.177,
+          "rmse_maunds_acre": 2.2451,
+          "mae_maunds_acre": 1.7907,
+          "r2": 0.893
+        },
+        "random_forest": {
+          "rmse_t_ha": 0.2496,
+          "mae_t_ha": 0.1999,
+          "rmse_maunds_acre": 2.5252,
+          "mae_maunds_acre": 2.0226,
+          "r2": 0.8647
+        },
+        "xgboost": {
+          "rmse_t_ha": 0.2252,
+          "mae_t_ha": 0.1821,
+          "rmse_maunds_acre": 2.2784,
+          "mae_maunds_acre": 1.8424,
+          "r2": 0.8898
+        }
+      },
+      "feature_importance": [
+        {
+          "feature": "lag1_yield_t_ha",
+          "importance": 0.3025
+        },
+        {
+          "feature": "district_mean_yield_t_ha",
+          "importance": 0.1239
+        },
+        {
+          "feature": "rolling3_yield_t_ha",
+          "importance": 0.1197
+        },
+        {
+          "feature": "district_Rajanpur",
+          "importance": 0.102
+        },
+        {
+          "feature": "ndvi_auc_anomaly",
+          "importance": 0.0817
+        },
+        {
+          "feature": "lag2_yield_t_ha",
+          "importance": 0.0762
+        },
+        {
+          "feature": "district_Gujrat",
+          "importance": 0.0736
+        },
+        {
+          "feature": "district_Sargodha",
+          "importance": 0.0707
+        },
+        {
+          "feature": "ndvi_m3",
+          "importance": 0.0673
+        },
+        {
+          "feature": "ndvi_obs_count",
+          "importance": 0.0659
+        },
+        {
+          "feature": "district_Chakwal",
+          "importance": 0.0641
+        },
+        {
+          "feature": "rain_total_mm",
+          "importance": 0.0638
+        }
+      ]
+    },
+    "lead_m4": {
+      "cutoff_month_count": 4,
+      "active_months": [
+        11,
+        12,
+        1,
+        2
+      ],
+      "interpolated_ndvi_total": 24,
+      "interpolated_ndvi_per_season": {
+        "2023-24": 21,
+        "2019-20": 1,
+        "2002-03": 2
+      },
+      "split_counts": {
+        "sub_train": 510,
+        "val": 102,
+        "full_train": 612,
+        "test_34": 170,
+        "test_32": 160
+      },
+      "validation_tuning": {
+        "ridge": {
+          "params": {
+            "alpha": 10.0
+          },
+          "scale_numeric": true,
+          "val_metrics": {
+            "rmse_t_ha": 0.2298,
+            "mae_t_ha": 0.183,
+            "rmse_maunds_acre": 2.3252,
+            "mae_maunds_acre": 1.8515,
+            "r2": 0.8771
+          }
+        },
+        "random_forest": {
+          "params": {
+            "n_estimators": 250,
+            "max_depth": 10,
+            "min_samples_leaf": 2
+          },
+          "scale_numeric": false,
+          "val_metrics": {
+            "rmse_t_ha": 0.2754,
+            "mae_t_ha": 0.2214,
+            "rmse_maunds_acre": 2.7865,
+            "mae_maunds_acre": 2.2399,
+            "r2": 0.8235
+          }
+        },
+        "xgboost": {
+          "params": {
+            "n_estimators": 180,
+            "max_depth": 3,
+            "learning_rate": 0.05,
+            "reg_lambda": 2.0
+          },
+          "scale_numeric": false,
+          "val_metrics": {
+            "rmse_t_ha": 0.2517,
+            "mae_t_ha": 0.1988,
+            "rmse_maunds_acre": 2.5468,
+            "mae_maunds_acre": 2.0111,
+            "r2": 0.8526
+          }
+        }
+      },
+      "selected_family_by_val": "ridge",
+      "selected_val_metrics": {
+        "rmse_t_ha": 0.2298,
+        "mae_t_ha": 0.183,
+        "rmse_maunds_acre": 2.3252,
+        "mae_maunds_acre": 1.8515,
+        "r2": 0.8771
+      },
+      "test_metrics_34_districts": {
+        "ridge": {
+          "rmse_t_ha": 0.217,
+          "mae_t_ha": 0.1744,
+          "rmse_maunds_acre": 2.1957,
+          "mae_maunds_acre": 1.764,
+          "r2": 0.8928
+        },
+        "random_forest": {
+          "rmse_t_ha": 0.2349,
+          "mae_t_ha": 0.1951,
+          "rmse_maunds_acre": 2.3764,
+          "mae_maunds_acre": 1.9738,
+          "r2": 0.8745
+        },
+        "xgboost": {
+          "rmse_t_ha": 0.2123,
+          "mae_t_ha": 0.1751,
+          "rmse_maunds_acre": 2.1477,
+          "mae_maunds_acre": 1.7719,
+          "r2": 0.8975
+        }
+      },
+      "test_metrics_32_no_jhang_sheikhupura": {
+        "ridge": {
+          "rmse_t_ha": 0.2193,
+          "mae_t_ha": 0.1767,
+          "rmse_maunds_acre": 2.2182,
+          "mae_maunds_acre": 1.7874,
+          "r2": 0.8956
+        },
+        "random_forest": {
+          "rmse_t_ha": 0.2375,
+          "mae_t_ha": 0.1968,
+          "rmse_maunds_acre": 2.4027,
+          "mae_maunds_acre": 1.9911,
+          "r2": 0.8775
+        },
+        "xgboost": {
+          "rmse_t_ha": 0.2136,
+          "mae_t_ha": 0.1753,
+          "rmse_maunds_acre": 2.1606,
+          "mae_maunds_acre": 1.7732,
+          "r2": 0.9009
+        }
+      },
+      "feature_importance": [
+        {
+          "feature": "lag1_yield_t_ha",
+          "importance": 0.3135
+        },
+        {
+          "feature": "district_mean_yield_t_ha",
+          "importance": 0.1329
+        },
+        {
+          "feature": "district_Sargodha",
+          "importance": 0.1033
+        },
+        {
+          "feature": "district_Gujrat",
+          "importance": 0.0895
+        },
+        {
+          "feature": "rolling3_yield_t_ha",
+          "importance": 0.0813
+        },
+        {
+          "feature": "rain_total_mm",
+          "importance": 0.0765
+        },
+        {
+          "feature": "district_Pakpattan",
+          "importance": 0.0706
+        },
+        {
+          "feature": "ndvi_peak_anomaly",
+          "importance": 0.0606
+        },
+        {
+          "feature": "ndvi_obs_count",
+          "importance": 0.0576
+        },
+        {
+          "feature": "lag2_yield_t_ha",
+          "importance": 0.0527
+        },
+        {
+          "feature": "district_Rajanpur",
+          "importance": 0.0433
+        },
+        {
+          "feature": "district_Gujranwala",
+          "importance": 0.0431
+        }
+      ]
+    },
+    "lead_full": {
+      "cutoff_month_count": 6,
+      "active_months": [
+        11,
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "interpolated_ndvi_total": 24,
+      "interpolated_ndvi_per_season": {
+        "2023-24": 21,
+        "2019-20": 1,
+        "2002-03": 2
+      },
+      "split_counts": {
+        "sub_train": 510,
+        "val": 102,
+        "full_train": 612,
+        "test_34": 170,
+        "test_32": 160
+      },
+      "validation_tuning": {
+        "ridge": {
+          "params": {
+            "alpha": 10.0
+          },
+          "scale_numeric": true,
+          "val_metrics": {
+            "rmse_t_ha": 0.2125,
+            "mae_t_ha": 0.167,
+            "rmse_maunds_acre": 2.1503,
+            "mae_maunds_acre": 1.6891,
+            "r2": 0.8949
+          }
+        },
+        "random_forest": {
+          "params": {
+            "n_estimators": 200,
+            "max_depth": 5,
+            "min_samples_leaf": 4
+          },
+          "scale_numeric": false,
+          "val_metrics": {
+            "rmse_t_ha": 0.2582,
+            "mae_t_ha": 0.2041,
+            "rmse_maunds_acre": 2.6127,
+            "mae_maunds_acre": 2.0644,
+            "r2": 0.8448
+          }
+        },
+        "xgboost": {
+          "params": {
+            "n_estimators": 250,
+            "max_depth": 4,
+            "learning_rate": 0.05,
+            "reg_lambda": 1.0
+          },
+          "scale_numeric": false,
+          "val_metrics": {
+            "rmse_t_ha": 0.2441,
+            "mae_t_ha": 0.191,
+            "rmse_maunds_acre": 2.4691,
+            "mae_maunds_acre": 1.9328,
+            "r2": 0.8614
+          }
+        }
+      },
+      "selected_family_by_val": "ridge",
+      "selected_val_metrics": {
+        "rmse_t_ha": 0.2125,
+        "mae_t_ha": 0.167,
+        "rmse_maunds_acre": 2.1503,
+        "mae_maunds_acre": 1.6891,
+        "r2": 0.8949
+      },
+      "test_metrics_34_districts": {
+        "ridge": {
+          "rmse_t_ha": 0.2043,
+          "mae_t_ha": 0.1616,
+          "rmse_maunds_acre": 2.0669,
+          "mae_maunds_acre": 1.6354,
+          "r2": 0.905
+        },
+        "random_forest": {
+          "rmse_t_ha": 0.2341,
+          "mae_t_ha": 0.1926,
+          "rmse_maunds_acre": 2.368,
+          "mae_maunds_acre": 1.9482,
+          "r2": 0.8753
+        },
+        "xgboost": {
+          "rmse_t_ha": 0.2137,
+          "mae_t_ha": 0.1705,
+          "rmse_maunds_acre": 2.162,
+          "mae_maunds_acre": 1.7249,
+          "r2": 0.8961
+        }
+      },
+      "test_metrics_32_no_jhang_sheikhupura": {
+        "ridge": {
+          "rmse_t_ha": 0.2064,
+          "mae_t_ha": 0.1639,
+          "rmse_maunds_acre": 2.0883,
+          "mae_maunds_acre": 1.658,
+          "r2": 0.9074
+        },
+        "random_forest": {
+          "rmse_t_ha": 0.2365,
+          "mae_t_ha": 0.194,
+          "rmse_maunds_acre": 2.3923,
+          "mae_maunds_acre": 1.9623,
+          "r2": 0.8785
+        },
+        "xgboost": {
+          "rmse_t_ha": 0.215,
+          "mae_t_ha": 0.1716,
+          "rmse_maunds_acre": 2.1747,
+          "mae_maunds_acre": 1.7364,
+          "r2": 0.8996
+        }
+      },
+      "feature_importance": [
+        {
+          "feature": "lag1_yield_t_ha",
+          "importance": 0.3091
+        },
+        {
+          "feature": "rain_total_mm",
+          "importance": 0.1485
+        },
+        {
+          "feature": "district_mean_yield_t_ha",
+          "importance": 0.1203
+        },
+        {
+          "feature": "district_Gujrat",
+          "importance": 0.0936
+        },
+        {
+          "feature": "ndvi_auc_anomaly",
+          "importance": 0.0928
+        },
+        {
+          "feature": "ndvi_m4",
+          "importance": 0.0719
+        },
+        {
+          "feature": "ndvi_m5",
+          "importance": 0.0706
+        },
+        {
+          "feature": "rolling3_yield_t_ha",
+          "importance": 0.0681
+        },
+        {
+          "feature": "district_Rajanpur",
+          "importance": 0.0646
+        },
+        {
+          "feature": "ndvi_obs_count",
+          "importance": 0.0636
+        },
+        {
+          "feature": "district_Sargodha",
+          "importance": 0.0629
+        },
+        {
+          "feature": "district_Hafizabad",
+          "importance": 0.0471
+        }
+      ]
+    }
+  },
+  "best_overall_by_val": {
+    "lead_time": "lead_full",
+    "model_family": "ridge",
+    "val_metrics": {
+      "rmse_t_ha": 0.2125,
+      "mae_t_ha": 0.167,
+      "rmse_maunds_acre": 2.1503,
+      "mae_maunds_acre": 1.6891,
+      "r2": 0.8949
+    },
+    "test_metrics_34": {
+      "rmse_t_ha": 0.2043,
+      "mae_t_ha": 0.1616,
+      "rmse_maunds_acre": 2.0669,
+      "mae_maunds_acre": 1.6354,
+      "r2": 0.905
+    },
+    "test_metrics_32": {
+      "rmse_t_ha": 0.2064,
+      "mae_t_ha": 0.1639,
+      "rmse_maunds_acre": 2.0883,
+      "mae_maunds_acre": 1.658,
+      "r2": 0.9074
+    },
+    "beats_non_satellite_ml_on_test_34": true,
+    "beats_previous_year_baseline_on_test_34": true
+  },
+  "limitations": [
+    "District-level aggregate yields only (no field-level ground truth).",
+    "Coarse 250 m MODIS pixel resolution mixed across crop calendars.",
+    "Cloud/fog masking causes occasional zero-valid-pixel dates (24 NaNs interpolated within season).",
+    "Covers 34 of 36 Punjab districts (Chiniot and Nankana Sahib lack polygons and fall back to non-satellite model).",
+    "Jhang and Sheikhupura 2015 polygons still span pre-split Chiniot and Nankana Sahib areas.",
+    "Only 5 chronological test seasons (2020-21 to 2024-25).",
+    "Validated only for the pilot region (punjab_pakistan_wheat)."
+  ],
+  "artifacts": {
+    "model_path": "A:\\Ai\\models\\yield_satellite_model.joblib",
+    "feature_importance_chart": "A:\\Ai\\models\\yield_satellite_feature_importance.png"
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "metadata": {
+    "region": "Punjab, Pakistan (Calcareous Alluvial & Barani Soils)",
+    "bag_weight_kg": 50,
+    "hectare_to_acre": 2.47105
+  },
+  "thresholds": {
+    "organic_matter_pct": {
+      "low_max": 0.85,
+      "medium_max": 1.29
+    },
+    "available_n_ppm": {
+      "low_max": 20.0,
+      "medium_max": 40.0
+    },
+    "olsen_p_ppm": {
+      "low_max": 7.0,
+      "medium_max": 14.0
+    },
+    "exchangeable_k_ppm": {
+      "low_max": 80.0,
+      "medium_max": 160.0
+    },
+    "ph": {
+      "acidic_max": 6.4,
+      "optimal_max": 7.8,
+      "high_alkaline_min": 8.3
+    }
+  },
+  "nutrient_targets_kg_per_ha": {
+    "irrigated": {
+      "N": { "low": 145.0, "medium": 120.0, "high": 90.0 },
+      "P2O5": { "low": 115.0, "medium": 85.0, "high": 45.0 },
+      "K2O": { "low": 60.0, "medium": 40.0, "high": 0.0 }
+    },
+    "rainfed": {
+      "N": { "low": 90.0, "medium": 70.0, "high": 50.0 },
+      "P2O5": { "low": 70.0, "medium": 50.0, "high": 25.0 },
+      "K2O": { "low": 40.0, "medium": 25.0, "high": 0.0 }
+    }
+  },
+  "previous_crop_adjustments_kg_per_ha": {
+    "rice": {
+      "N": 12.0,
+      "P2O5": 0.0,
+      "K2O": 0.0,
+      "note": {
+        "en": "Rice-wheat rotation: +12 kg/ha N added to offset straw immobilization and puddled soil demand.",
+        "ur": "دھان-گندم فصل چکر: پرالی اور کدو والی زمین میں نائٹروجن کی اضافی ضرورت کے پیش نظر +12 کلوگرام فی ہیکٹر نائٹروجن شامل کی گئی۔"
+      }
+    },
+    "cotton": {
+      "N": 5.0,
+      "P2O5": 5.0,
+      "K2O": 10.0,
+      "note": {
+        "en": "Cotton-wheat rotation: slight N/P/K replenishment included after deep-rooted cotton.",
+        "ur": "کپاس-گندم فصل چکر: کپاس کے بعد زمین کی غذائیت بحال رکھنے کے لیے ہلکا اضافہ شامل کیا گیا۔"
+      }
+    },
+    "maize": {
+      "N": 10.0,
+      "P2O5": 0.0,
+      "K2O": 10.0,
+      "note": {
+        "en": "Maize-wheat rotation: +10 kg/ha N and K2O added after heavy-feeding maize.",
+        "ur": "مکئی-گندم فصل چکر: مکئی کی کاشت کے بعد نائٹروجن اور پوٹاش میں +10 کلوگرام فی ہیکٹر اضافہ۔"
+      }
+    },
+    "legume": {
+      "N": -15.0,
+      "P2O5": 0.0,
+      "K2O": 0.0,
+      "note": {
+        "en": "Legume credit: -15 kg/ha N reduced due to biological nitrogen fixation by previous legume.",
+        "ur": "پھلی دار فصل کے بعد: زمین میں قدرتی نائٹروجن کی موجودگی کی وجہ سے -15 کلوگرام فی ہیکٹر نائٹروجن کم کی گئی۔"
+      }
+    },
+    "fallow": {
+      "N": 0.0,
+      "P2O5": 0.0,
+      "K2O": 0.0,
+      "note": {
+        "en": "Fallow field: standard baseline nutrient targets applied.",
+        "ur": "خالی پڑے کھیت کے بعد: معیاری بنیادی کھاد کی مقدار تجویز کی گئی۔"
+      }
+    }
+  },
+  "fertilizers": {
+    "DAP": {
+      "name": { "en": "DAP (18-46-0)", "ur": "ڈی اے پی (18-46-0)" },
+      "n_pct": 0.18,
+      "p2o5_pct": 0.46,
+      "k2o_pct": 0.0,
+      "bag_kg": 50.0
+    },
+    "Urea": {
+      "name": { "en": "Urea (46-0-0)", "ur": "یوریا (46-0-0)" },
+      "n_pct": 0.46,
+      "p2o5_pct": 0.0,
+      "k2o_pct": 0.0,
+      "bag_kg": 50.0
+    },
+    "SOP": {
+      "name": { "en": "SOP (0-0-50)", "ur": "ایس او پی / پوٹاش (0-0-50)" },
+      "n_pct": 0.0,
+      "p2o5_pct": 0.0,
+      "k2o_pct": 0.50,
+      "bag_kg": 50.0
+    }
+  },
+  "advisories": {
+    "high_ph_warning": {
+      "en": "High soil pH (> 8.2) detected — common in alkaline Punjab soils. Phosphorus fixation and Zinc deficiency risk are elevated; consider band-placing DAP and applying Zinc Sulfate (33% Zn) if soil test shows Zn deficiency.",
+      "ur": "زمین کی پی ایچ زیادہ (> 8.2) ہے جو پنجاب کی کلراٹھی/الکلین زمینوں میں عام ہے۔ اس سے فاسفورس اور زنک کی دستیابی کم ہو جاتی ہے؛ ڈی اے پی کو بیج کے قریب ڈالیں اور زنک کی کمی کی صورت میں زنک سلفیٹ استعمال کریں۔"
+    },
+    "acidic_ph_warning": {
+      "en": "Unusually acidic soil pH (< 6.5) for Punjab. Re-verify soil lab report and consider organic matter/lime management.",
+      "ur": "پنجاب کے لحاظ سے زمین کی پی ایچ غیر معمولی طور پر تیزابی (< 6.5) ہے۔ لیب رپورٹ کی دوبارہ تصدیق کروائیں۔"
+    },
+    "split_schedule": {
+      "irrigated": {
+        "en": [
+          "At Sowing (Basal): Apply 100% of DAP and SOP, plus ~1/3 of Urea incorporated into soil.",
+          "1st Irrigation (CRI, ~21 DAS): Top-dress ~1/3 of Urea.",
+          "2nd Irrigation (Tillering/Jointing, ~45–55 DAS): Top-dress remaining ~1/3 of Urea."
+        ],
+        "ur": [
+          "بوائی کے وقت: پوری ڈی اے پی، پوری پوٹاش (ایس او پی) اور یوریا کا ایک تہائی (1/3) حصہ زمین میں ملائیں۔",
+          "پہلا پانی (21 دن، تاجی جڑ کے وقت): یوریا کا دوسرا تہائی (1/3) حصہ چھٹہ کریں۔",
+          "دوسرا پانی (45 تا 55 دن، شگوفوں کے وقت): باقی ماندہ یوریا کا تہائی (1/3) حصہ استعمال کریں۔"
+        ]
+      },
+      "rainfed": {
+        "en": [
+          "At Sowing (Basal): Apply 100% of DAP, SOP, and 50–100% of Urea into moist seedbed.",
+          "Post-Winter Rain (if split): Apply remaining Urea only before light rainfall so fertilizer dissolves into root zone."
+        ],
+        "ur": [
+          "بوائی کے وقت (بارانی): پوری ڈی اے پی، پوٹاش اور یوریا کا 50 تا 100 فیصد وتر زمین میں ملائیں۔",
+          "سردیوں کی بارش کے ساتھ: اگر یوریا تقسیم کی ہو تو باقی حصہ ہلکی بارش سے پہلے ڈالیں۔"
+        ]
+      }
+    }
+  }
+}

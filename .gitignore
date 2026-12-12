@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Environment & keys
+.env
+.cache/
+*.pem
+*.ppk
+
+# Large raw datasets (keep trained models/ tracked for deployment)
+data/raw/disease_images/*
+!data/raw/disease_images/.gitkeep
+data/raw/yield_data/*
+!data/raw/yield_data/.gitkeep
+data/raw/satellite/*
+!data/raw/satellite/.gitkeep
+data/sample/*
+!data/sample/.gitkeep
+# models/*.pt
+# models/*.pth
+# models/*.joblib
+# models/*.json
+!models/.gitkeep
+
+# IDE
+.vscode/
+.idea/

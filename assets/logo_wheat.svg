@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Smart Farm Advisor Wheat Logo">
+  <rect width="64" height="64" rx="12" fill="#1F5130"/>
+  <path d="M32 54V14" stroke="#FAF7F0" stroke-width="2.5" stroke-linecap="round"/>
+  <ellipse cx="25" cy="40" rx="4.5" ry="7.5" transform="rotate(-32 25 40)" fill="#C9A227"/>
+  <ellipse cx="39" cy="40" rx="4.5" ry="7.5" transform="rotate(32 39 40)" fill="#C9A227"/>
+  <ellipse cx="25" cy="30" rx="4.2" ry="7.2" transform="rotate(-32 25 30)" fill="#C9A227"/>
+  <ellipse cx="39" cy="30" rx="4.2" ry="7.2" transform="rotate(32 39 30)" fill="#C9A227"/>
+  <ellipse cx="26" cy="20" rx="3.8" ry="6.2" transform="rotate(-28 26 20)" fill="#C9A227"/>
+  <ellipse cx="38" cy="20" rx="3.8" ry="6.2" transform="rotate(28 38 20)" fill="#C9A227"/>
+  <ellipse cx="32" cy="12" rx="3.2" ry="5.5" fill="#C9A227"/>
+</svg>

@@ -1,0 +1,550 @@
+{
+  "module": "disease_detection",
+  "architecture": "MobileNetV2 (transfer learning)",
+  "trained_at_utc": "2026-12-05T21:36:22.573208+00:00",
+  "device": "cpu",
+  "is_synthetic": false,
+  "source_type": "real",
+  "dataset_description_en": "Real leaf image dataset (15 classes, 14154 images) at A:\\Ai\\data\\raw\\disease_images",
+  "dataset_description_ur": "\u062d\u0642\u06cc\u0642\u06cc \u067e\u062a\u0648\u06ba \u06a9\u06cc \u062a\u0635\u0627\u0648\u06cc\u0631 \u06a9\u0627 \u0688\u06cc\u0679\u0627 \u0633\u06cc\u0679 (15 \u0627\u0642\u0633\u0627\u0645\u060c 14154 \u062a\u0635\u0627\u0648\u06cc\u0631)",
+  "synthetic_warning_en": null,
+  "synthetic_warning_ur": null,
+  "class_names": [
+    "Aphid",
+    "Black Rust",
+    "Blast",
+    "Brown Rust",
+    "Common Root Rot",
+    "Fusarium Head Blight",
+    "Healthy",
+    "Leaf Blight",
+    "Mildew",
+    "Mite",
+    "Septoria",
+    "Smut",
+    "Stem fly",
+    "Tan spot",
+    "Yellow Rust"
+  ],
+  "image_size": 160,
+  "epochs": 6,
+  "batch_size": 16,
+  "learning_rate": 0.0015,
+  "freeze_backbone": true,
+  "pretrained_backbone": true,
+  "deduplication": {
+    "method": "SHA-256 + 128-bit dihedral HV-dHash",
+    "hamming_threshold": 4,
+    "total_scanned_images": 14154,
+    "total_unique_groups": 9715,
+    "conflict_group_count": 321,
+    "conflict_image_count": 911
+  },
+  "split_counts": {
+    "train": 4183,
+    "val": 862,
+    "test": 862,
+    "total_used": 5907
+  },
+  "per_class_split_counts": {
+    "Aphid": {
+      "clean_groups": 778,
+      "train": 300,
+      "valid": 64,
+      "test": 64
+    },
+    "Black Rust": {
+      "clean_groups": 297,
+      "train": 220,
+      "valid": 45,
+      "test": 45
+    },
+    "Blast": {
+      "clean_groups": 485,
+      "train": 300,
+      "valid": 64,
+      "test": 64
+    },
+    "Brown Rust": {
+      "clean_groups": 1139,
+      "train": 300,
+      "valid": 64,
+      "test": 64
+    },
+    "Common Root Rot": {
+      "clean_groups": 510,
+      "train": 300,
+      "valid": 64,
+      "test": 64
+    },
+    "Fusarium Head Blight": {
+      "clean_groups": 563,
+      "train": 300,
+      "valid": 64,
+      "test": 64
+    },
+    "Healthy": {
+      "clean_groups": 1030,
+      "train": 300,
+      "valid": 64,
+      "test": 64
+    },
+    "Leaf Blight": {
+      "clean_groups": 488,
+      "train": 300,
+      "valid": 64,
+      "test": 64
+    },
+    "Mildew": {
+      "clean_groups": 726,
+      "train": 300,
+      "valid": 64,
+      "test": 64
+    },
+    "Mite": {
+      "clean_groups": 704,
+      "train": 300,
+      "valid": 64,
+      "test": 64
+    },
+    "Septoria": {
+      "clean_groups": 348,
+      "train": 244,
+      "valid": 52,
+      "test": 52
+    },
+    "Smut": {
+      "clean_groups": 251,
+      "train": 300,
+      "valid": 38,
+      "test": 38
+    },
+    "Stem fly": {
+      "clean_groups": 151,
+      "train": 119,
+      "valid": 23,
+      "test": 23
+    },
+    "Tan spot": {
+      "clean_groups": 573,
+      "train": 300,
+      "valid": 64,
+      "test": 64
+    },
+    "Yellow Rust": {
+      "clean_groups": 1351,
+      "train": 300,
+      "valid": 64,
+      "test": 64
+    }
+  },
+  "low_test_support_threshold": 25,
+  "low_test_support_classes": [
+    "Stem fly"
+  ],
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.7885,
+      "train_accuracy": 0.4628,
+      "val_loss": 1.4267,
+      "val_accuracy": 0.587
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.3428,
+      "train_accuracy": 0.5934,
+      "val_loss": 1.242,
+      "val_accuracy": 0.6102
+    },
+    {
+      "epoch": 3,
+      "train_loss": 1.2418,
+      "train_accuracy": 0.6132,
+      "val_loss": 1.2365,
+      "val_accuracy": 0.6195
+    },
+    {
+      "epoch": 4,
+      "train_loss": 1.1784,
+      "train_accuracy": 0.6333,
+      "val_loss": 1.1652,
+      "val_accuracy": 0.6381
+    },
+    {
+      "epoch": 5,
+      "train_loss": 1.1759,
+      "train_accuracy": 0.6333,
+      "val_loss": 1.1712,
+      "val_accuracy": 0.6276
+    },
+    {
+      "epoch": 6,
+      "train_loss": 1.1471,
+      "train_accuracy": 0.6364,
+      "val_loss": 1.1779,
+      "val_accuracy": 0.6311
+    }
+  ],
+  "evaluation": {
+    "total_samples": 862,
+    "accuracy": 0.6659,
+    "per_class": {
+      "Aphid": {
+        "precision": 0.7027,
+        "recall": 0.4062,
+        "f1_score": 0.5149,
+        "support": 64
+      },
+      "Black Rust": {
+        "precision": 0.4894,
+        "recall": 0.5111,
+        "f1_score": 0.5,
+        "support": 45
+      },
+      "Blast": {
+        "precision": 0.7,
+        "recall": 0.875,
+        "f1_score": 0.7778,
+        "support": 64
+      },
+      "Brown Rust": {
+        "precision": 0.8364,
+        "recall": 0.7188,
+        "f1_score": 0.7731,
+        "support": 64
+      },
+      "Common Root Rot": {
+        "precision": 0.6901,
+        "recall": 0.7656,
+        "f1_score": 0.7259,
+        "support": 64
+      },
+      "Fusarium Head Blight": {
+        "precision": 0.8592,
+        "recall": 0.9531,
+        "f1_score": 0.9037,
+        "support": 64
+      },
+      "Healthy": {
+        "precision": 0.6556,
+        "recall": 0.9219,
+        "f1_score": 0.7662,
+        "support": 64
+      },
+      "Leaf Blight": {
+        "precision": 0.6129,
+        "recall": 0.2969,
+        "f1_score": 0.4,
+        "support": 64
+      },
+      "Mildew": {
+        "precision": 0.7143,
+        "recall": 0.7812,
+        "f1_score": 0.7463,
+        "support": 64
+      },
+      "Mite": {
+        "precision": 0.7021,
+        "recall": 0.5156,
+        "f1_score": 0.5946,
+        "support": 64
+      },
+      "Septoria": {
+        "precision": 0.7759,
+        "recall": 0.8654,
+        "f1_score": 0.8182,
+        "support": 52
+      },
+      "Smut": {
+        "precision": 0.4048,
+        "recall": 0.4474,
+        "f1_score": 0.425,
+        "support": 38
+      },
+      "Stem fly": {
+        "precision": 0.5909,
+        "recall": 0.5652,
+        "f1_score": 0.5778,
+        "support": 23
+      },
+      "Tan spot": {
+        "precision": 0.3012,
+        "recall": 0.3906,
+        "f1_score": 0.3401,
+        "support": 64
+      },
+      "Yellow Rust": {
+        "precision": 0.8966,
+        "recall": 0.8125,
+        "f1_score": 0.8525,
+        "support": 64
+      }
+    },
+    "confusion_matrix": [
+      [
+        26,
+        1,
+        0,
+        0,
+        2,
+        3,
+        1,
+        2,
+        3,
+        8,
+        0,
+        4,
+        6,
+        7,
+        1
+      ],
+      [
+        0,
+        23,
+        3,
+        0,
+        2,
+        0,
+        3,
+        2,
+        1,
+        0,
+        3,
+        0,
+        0,
+        8,
+        0
+      ],
+      [
+        0,
+        0,
+        56,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        3,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        46,
+        0,
+        0,
+        6,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        8,
+        0
+      ],
+      [
+        0,
+        1,
+        4,
+        2,
+        49,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        3,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        0,
+        0,
+        61,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        0,
+        1,
+        0,
+        59,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        3,
+        1,
+        1,
+        4,
+        1,
+        6,
+        19,
+        5,
+        0,
+        0,
+        3,
+        0,
+        19,
+        1
+      ],
+      [
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        50,
+        0,
+        3,
+        3,
+        0,
+        1,
+        0
+      ],
+      [
+        8,
+        0,
+        0,
+        1,
+        4,
+        1,
+        1,
+        0,
+        3,
+        33,
+        0,
+        1,
+        1,
+        9,
+        2
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        3,
+        0,
+        0,
+        0,
+        45,
+        0,
+        0,
+        1,
+        1
+      ],
+      [
+        0,
+        2,
+        7,
+        0,
+        4,
+        2,
+        1,
+        3,
+        1,
+        1,
+        0,
+        17,
+        0,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        1,
+        1,
+        1,
+        13,
+        3,
+        0
+      ],
+      [
+        1,
+        7,
+        6,
+        4,
+        3,
+        1,
+        3,
+        2,
+        3,
+        2,
+        2,
+        5,
+        0,
+        25,
+        0
+      ],
+      [
+        0,
+        3,
+        0,
+        1,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        4,
+        0,
+        0,
+        1,
+        52
+      ]
+    ],
+    "is_synthetic": false,
+    "confusion_matrix_image": "A:\\Ai\\models\\disease_confusion_matrix.png"
+  },
+  "artifacts": {
+    "model_path": "A:\\Ai\\models\\disease_cnn.pt",
+    "classes_path": "A:\\Ai\\models\\disease_classes.json",
+    "manifest_path": "A:\\Ai\\models\\disease_split_manifest.json",
+    "confusion_matrix_path": "A:\\Ai\\models\\disease_confusion_matrix.png"
+  }
+}

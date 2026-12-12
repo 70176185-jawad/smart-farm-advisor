@@ -1,0 +1,37 @@
+{
+  "class_names": [
+    "Aphid",
+    "Black Rust",
+    "Blast",
+    "Brown Rust",
+    "Common Root Rot",
+    "Fusarium Head Blight",
+    "Healthy",
+    "Leaf Blight",
+    "Mildew",
+    "Mite",
+    "Septoria",
+    "Smut",
+    "Stem fly",
+    "Tan spot",
+    "Yellow Rust"
+  ],
+  "index_to_class": {
+    "0": "Aphid",
+    "1": "Black Rust",
+    "2": "Blast",
+    "3": "Brown Rust",
+    "4": "Common Root Rot",
+    "5": "Fusarium Head Blight",
+    "6": "Healthy",
+    "7": "Leaf Blight",
+    "8": "Mildew",
+    "9": "Mite",
+    "10": "Septoria",
+    "11": "Smut",
+    "12": "Stem fly",
+    "13": "Tan spot",
+    "14": "Yellow Rust"
+  },
+  "is_synthetic": false
+}
