@@ -9,113 +9,115 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="sfa-mobile-bar">
-    <div class="sfa-sidebar-brand">
-      <span>Smart Farm Advisor</span>
-    </div>
-    <button id="btn-mobile-menu" class="sfa-menu-btn" type="button">Menu</button>
+  <!-- Architectural Arc Background -->
+  <div class="sfa-arc-bg" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+      <circle cx="920" cy="180" r="680" fill="none" stroke="rgba(15, 23, 42, 0.06)" stroke-width="1" />
+    </svg>
   </div>
 
   <div class="sfa-shell">
-    <!-- Left Sidebar (Clean White Professional Layout) -->
-    <aside id="sfa-sidebar" class="sfa-sidebar">
-      <div class="sfa-sidebar-brand">
-        <span>Smart Farm Advisor</span>
-      </div>
+    <!-- Minimalist Architectural Top Header -->
+    <header class="sfa-topbar">
+      <div class="sfa-topbar-inner">
+        <button class="sfa-brand-link" type="button" data-jump="home">
+          <svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
+            <circle cx="18" cy="18" r="16.5" fill="none" stroke="#0F172A" stroke-width="1.2" />
+            <path d="M18 26V10M14 20l4-4 4 4M14 15l4-4 4 4" fill="none" stroke="#0F172A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="sfa-brand-mono">SMART FARM ADVISOR</span>
+        </button>
 
-      <div>
-        <span class="sfa-sidebar-label">Language / زبان</span>
-        <div class="sfa-lang-group">
-          <button id="lang-en" class="sfa-lang-opt active" type="button">English</button>
-          <button id="lang-ur" class="sfa-lang-opt" type="button">اردو (Urdu)</button>
+        <button id="btn-mobile-menu" class="sfa-menu-btn" type="button">Menu</button>
+
+        <div id="sfa-sidebar" class="sfa-nav-collapse">
+          <nav class="sfa-nav-list" aria-label="Primary Navigation">
+            <button class="sfa-nav-btn active" data-tab="home" data-i18n="nav_home">Home</button>
+            <button class="sfa-nav-btn" data-tab="disease" data-i18n="nav_disease">Disease</button>
+            <button class="sfa-nav-btn" data-tab="yield" data-i18n="nav_yield">Yield Map</button>
+            <button class="sfa-nav-btn" data-tab="irrigation" data-i18n="nav_irrigation">Irrigation</button>
+            <button class="sfa-nav-btn" data-tab="fertilizer" data-i18n="nav_fertilizer">Fertilizer</button>
+          </nav>
+
+          <div class="sfa-top-controls">
+            <select id="sidebar-district" class="sfa-top-select" aria-label="District"></select>
+            <div class="sfa-lang-group">
+              <button id="lang-en" class="sfa-lang-opt active" type="button">EN</button>
+              <button id="lang-ur" class="sfa-lang-opt" type="button">اردو</button>
+            </div>
+            <span class="sfa-api-pill"><span id="backend-status" class="sfa-status-ok">Checking...</span></span>
+          </div>
         </div>
       </div>
+    </header>
 
-      <nav class="sfa-nav-list" aria-label="Primary Navigation">
-        <button class="sfa-nav-btn active" data-tab="home" data-i18n="nav_home">Home Dashboard</button>
-        <button class="sfa-nav-btn" data-tab="disease" data-i18n="nav_disease">Leaf Disease Detection</button>
-        <button class="sfa-nav-btn" data-tab="yield" data-i18n="nav_yield">Wheat Yield Prediction</button>
-        <button class="sfa-nav-btn" data-tab="irrigation" data-i18n="nav_irrigation">Irrigation Advisor</button>
-        <button class="sfa-nav-btn" data-tab="fertilizer" data-i18n="nav_fertilizer">Soil-Test Fertilizer Plan</button>
-      </nav>
-
-      <div>
-        <label for="sidebar-district" class="sfa-sidebar-label" data-i18n="lbl_district">District</label>
-        <select id="sidebar-district"></select>
-      </div>
-
-      <div class="sfa-sidebar-meta">
-        <div><span data-i18n="lbl_pilot">Pilot Crop</span>: <strong data-i18n="val_pilot">Wheat (Rabi)</strong></div>
-        <div><span data-i18n="lbl_api">Backend API</span>: <span id="backend-status" class="sfa-status-ok">Checking...</span></div>
-      </div>
-    </aside>
-
-    <!-- Main Dashboard Area -->
+    <!-- Main Workspace -->
     <main class="sfa-main">
       <div class="sfa-container">
-        <header class="sfa-header">
-          <div>
-            <h1 class="sfa-header-title" id="brand-title">Smart Farm Advisor</h1>
-            <p class="sfa-header-sub" id="brand-sub">Wheat Decision Support System — Punjab, Pakistan</p>
-          </div>
-        </header>
-
         <!-- HOME DASHBOARD -->
         <section id="panel-home" class="sfa-panel active">
-          <h2 data-i18n="home_title">Farm Advisory Overview</h2>
-          <p class="sfa-lead" data-i18n="home_desc">
-            Plain, practical guidance for Punjab wheat growers: check leaf health, estimate satellite yield, schedule irrigation with FAO-56 water balance, and calculate soil-test fertilizer bags.
-          </p>
+          <div class="sfa-hero">
+            <h1 class="sfa-hero-title" id="brand-title">Smart Farm Advisor</h1>
+            <div class="sfa-hero-role" data-i18n="home_title">Punjab Wheat Intelligence</div>
+            <p class="sfa-hero-sub" id="brand-sub">Building Production-Ready Agricultural AI Systems</p>
+            <p class="sfa-hero-tagline" data-i18n="home_desc">
+              Satellite 10 m yield forecasting, wheat leaf diagnostics, FAO-56 irrigation scheduling, and soil-test nutrient planning — built beyond prototypes.
+            </p>
+            <div class="sfa-hero-actions">
+              <button class="sfa-pill-cta" type="button" data-jump="yield" data-i18n="hero_cta_yield">Explore Yield Map</button>
+              <button class="sfa-pill-cta" type="button" data-jump="disease" data-i18n="hero_cta_dis">Scan Wheat Leaf</button>
+            </div>
+          </div>
 
           <div id="home-context-banner" class="hidden sfa-info-box"></div>
 
           <div class="sfa-grid-2">
             <div class="sfa-card-accent">
               <div>
-                <div class="sfa-card-title" data-i18n="card_1_t">1. Leaf Disease Detection</div>
+                <div class="sfa-card-title" data-i18n="card_1_t">01 / Leaf Disease Detection</div>
                 <p class="sfa-card-desc" data-i18n="card_1_d">Upload a wheat leaf photo to see top-3 disease matches and care guidance.</p>
               </div>
               <div>
                 <div class="sfa-card-status" id="card-1-status">Status: Loading...</div>
-                <button class="sfa-btn sfa-btn-primary" style="margin-top:0.6rem;" data-jump="disease" data-i18n="open_btn">Open Module</button>
+                <button class="sfa-btn" style="margin-top:0.75rem;" data-jump="disease" data-i18n="open_btn">Open Module</button>
               </div>
             </div>
 
             <div class="sfa-card-accent">
               <div>
-                <div class="sfa-card-title" data-i18n="card_2_t">2. Wheat Yield Prediction</div>
-                <p class="sfa-card-desc" data-i18n="card_2_d">Estimate wheat yield in tonnes/ha and maunds/acre using satellite NDVI, weather, and stress links.</p>
+                <div class="sfa-card-title" data-i18n="card_2_t">02 / Satellite Wheat Yield Map</div>
+                <p class="sfa-card-desc" data-i18n="card_2_d">Outline any field parcel to estimate wheat yield using 10 m Sentinel-2 NDVI and district ML calibration.</p>
               </div>
               <div>
                 <div class="sfa-card-status" id="card-2-status">Status: Loading...</div>
-                <button class="sfa-btn sfa-btn-primary" style="margin-top:0.6rem;" data-jump="yield" data-i18n="open_btn">Open Module</button>
+                <button class="sfa-btn" style="margin-top:0.75rem;" data-jump="yield" data-i18n="open_btn">Open Module</button>
               </div>
             </div>
 
             <div class="sfa-card-accent">
               <div>
-                <div class="sfa-card-title" data-i18n="card_3_t">3. FAO-56 Irrigation Advisor</div>
-                <p class="sfa-card-desc" data-i18n="card_3_d">Plan watering from wheat growth stage, soil type, and live or manual 7-day weather.</p>
+                <div class="sfa-card-title" data-i18n="card_3_t">03 / FAO-56 Irrigation Advisor</div>
+                <p class="sfa-card-desc" data-i18n="card_3_d">Calculate exact inches, tubewell runtime hours, and water balance from live Open-Meteo history + forecast.</p>
               </div>
               <div>
-                <div class="sfa-card-status" id="card-3-status">Status: Ready (Live Open-Meteo &amp; offline manual forecast)</div>
-                <button class="sfa-btn sfa-btn-primary" style="margin-top:0.6rem;" data-jump="irrigation" data-i18n="open_btn">Open Module</button>
+                <div class="sfa-card-status" id="card-3-status">Status: Ready (Open-Meteo Past 14d + 7d Forecast)</div>
+                <button class="sfa-btn" style="margin-top:0.75rem;" data-jump="irrigation" data-i18n="open_btn">Open Module</button>
               </div>
             </div>
 
             <div class="sfa-card-accent">
               <div>
-                <div class="sfa-card-title" data-i18n="card_4_t">4. Soil-Test Fertilizer Plan</div>
-                <p class="sfa-card-desc" data-i18n="card_4_d">Convert N, P, K, and soil pH lab results into 50 kg DAP, Urea, and SOP bags.</p>
+                <div class="sfa-card-title" data-i18n="card_4_t">04 / Soil-Test Fertilizer Plan</div>
+                <p class="sfa-card-desc" data-i18n="card_4_d">Convert lab tests or Punjab soil profiles into stage-by-stage DAP, Urea, and SOP bags plus PKR budget.</p>
               </div>
               <div>
                 <div class="sfa-card-status" id="card-4-status">Status: Ready (Punjab calcareous soil rules)</div>
-                <button class="sfa-btn sfa-btn-primary" style="margin-top:0.6rem;" data-jump="fertilizer" data-i18n="open_btn">Open Module</button>
+                <button class="sfa-btn" style="margin-top:0.75rem;" data-jump="fertilizer" data-i18n="open_btn">Open Module</button>
               </div>
             </div>
           </div>
 
-          <h3 data-i18n="data_sources_h">Data Sources</h3>
+          <h3 data-i18n="data_sources_h">Verified Data Sources</h3>
           <ul id="home-data-sources" class="sfa-card" style="padding-inline-start:2rem;">
             <li>Loading verified model &amp; satellite data sources...</li>
           </ul>
