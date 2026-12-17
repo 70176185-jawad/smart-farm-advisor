@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Farm Advisor — Punjab Wheat</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge">🌾</div>
+        <div>
+          <h1 id="brand-title">Smart Farm Advisor</h1>
+          <p id="brand-sub">Wheat Decision Support System — Punjab, Pakistan</p>
+        </div>
+      </div>
+      <div class="header-controls">
+        <span id="backend-status" class="status-pill">Checking API...</span>
+        <button id="btn-lang" class="lang-btn" type="button">اردو</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-tabs" id="nav-tabs">
+    <button class="tab-btn active" data-tab="home" data-i18n="tab_home">Home</button>
+    <button class="tab-btn" data-tab="yield" data-i18n="tab_yield">Satellite Yield Map</button>
+    <button class="tab-btn" data-tab="disease" data-i18n="tab_disease">Disease Detection</button>
+    <button class="tab-btn" data-tab="irrigation" data-i18n="tab_irrigation">Irrigation Advisor</button>
+    <button class="tab-btn" data-tab="fertilizer" data-i18n="tab_fertilizer">Fertilizer Plan</button>
+  </nav>
+
+  <main class="container">
+    <!-- HOME PANEL -->
+    <section id="panel-home" class="panel active">
+      <div class="card">
+        <h2 data-i18n="home_welcome">Welcome to Smart Farm Advisor</h2>
+        <p data-i18n="home_desc">
+          Select a module below for Punjab wheat farmers: 10 m Sentinel-2 field yield estimation, leaf disease detection, FAO-56 irrigation scheduling, and soil-test fertilizer planning.
+        </p>
+        <div id="home-status-summary" class="info-box">Loading live backend status...</div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3 data-i18n="card_yield_t">Satellite Wheat Yield Map</h3>
+          <p data-i18n="card_yield_d">Outline any field parcel with your cursor over hybrid satellite imagery to fetch 10 m Sentinel-2 NDVI and district-calibrated yield.</p>
+          <button class="btn btn-primary" data-jump="yield" data-i18n="open_btn">Open Module</button>
+        </div>
+        <div class="card">
+          <h3 data-i18n="card_dis_t">Leaf Disease Detection</h3>
+          <p data-i18n="card_dis_d">Upload a wheat leaf photo for MobileNetV2 classification, top-3 confidence scores, and treatment guidance.</p>
+          <button class="btn btn-primary" data-jump="disease" data-i18n="open_btn">Open Module</button>
+        </div>
+        <div class="card">
+          <h3 data-i18n="card_irr_t">FAO-56 Irrigation Advisor</h3>
+          <p data-i18n="card_irr_d">Compute 7-day crop water balance using live Open-Meteo forecasts or offline manual weather inputs.</p>
+          <button class="btn btn-primary" data-jump="irrigation" data-i18n="open_btn">Open Module</button>
+        </div>
+        <div class="card">
+          <h3 data-i18n="card_fert_t">Soil-Test Fertilizer Planner</h3>
+          <p data-i18n="card_fert_d">Calculate N-P2O5-K2O and practical 50 kg bags of DAP, Urea, and SOP from soil lab results.</p>
+          <button class="btn btn-primary" data-jump="fertilizer" data-i18n="open_btn">Open Module</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SATELLITE YIELD PANEL -->
+    <section id="panel-yield" class="panel">
+      <div class="card">
+        <h2 data-i18n="yield_title">Satellite Wheat Yield Prediction</h2>
+        <p data-i18n="yield_instr">
+          Click the green <strong>Freehand Draw (Move Cursor)</strong> button on the top-left of the map, then hold & drag around any wheat field boundary (or use the Polygon/Rectangle tools).
+        </p>
+
+        <div class="form-row">
+          <div>
+            <label for="map-district" data-i18n="lbl_center_dist">Center District</label>
+            <select id="map-district"></select>
+          </div>
+          <div>
+            <label for="map-search" data-i18n="lbl_search_place">Search Village, Chak, or Town</label>
+            <input id="map-search" type="text" placeholder="e.g. Shahkot, Kabirwala, Burewala" />
+          </div>
+          <div style="display:flex;align-items:flex-end;">
+            <button id="btn-find-place" class="btn btn-secondary" style="width:100%;" data-i18n="btn_find">Find</button>
+          </div>
+        </div>
+        <div id="map-place-status" class="hidden info-box"></div>
+
+        <div id="field-map"></div>
+
+        <details>
+          <summary data-i18n="opt_settings">Optional Settings (District, Imagery Window & Stress Links)</summary>
+          <div class="form-row" style="margin-top:10px;">
+            <div>
+              <label for="yield-dist-override" data-i18n="lbl_dist_confirm">Confirm Calibration District</label>
+              <select id="yield-dist-override"></select>
+            </div>
+            <div>
+              <label for="yield-window" data-i18n="lbl_img_window">Sentinel-2 Imagery Window</label>
+              <select id="yield-window">
+                <option value="peak_rabi">Latest Peak Rabi (Jan–Mar — best for wheat canopy)</option>
+                <option value="recent_live">Most Recent Live Scene (Last 90 days)</option>
+              </select>
+            </div>
+            <div>
+              <label for="yield-disease" data-i18n="lbl_det_disease">Detected Leaf Disease</label>
+              <select id="yield-disease">
+                <option value="">None</option>
+                <option value="Healthy">Healthy</option>
+                <option value="Yellow Rust">Yellow Rust</option>
+                <option value="Brown Rust">Brown Rust</option>
+                <option value="Black Rust">Black Rust</option>
+                <option value="Blast">Blast</option>
+                <option value="Fusarium Head Blight">Fusarium Head Blight</option>
+                <option value="Septoria">Septoria</option>
+                <option value="Mildew">Mildew</option>
+                <option value="Leaf Blight">Leaf Blight</option>
+                <option value="Tan spot">Tan spot</option>
+                <option value="Aphid">Aphid</option>
+              </select>
+            </div>
+            <div>
+              <label for="yield-stress" data-i18n="lbl_water_stress">Water Stress Level</label>
+              <select id="yield-stress">
+                <option value="none">none</option>
+                <option value="moderate">moderate</option>
+                <option value="high">high</option>
+                <option value="severe">severe</option>
+              </select>
+            </div>
+          </div>
+          <button id="btn-refresh-yield" class="btn btn-primary" type="button" data-i18n="btn_refresh_yield">Refresh Satellite Yield Forecast</button>
+        </details>
+
+        <div id="yield-loading" class="hidden info-box">Fetching 10 m Sentinel-2 imagery & predicting yield...</div>
+        <div id="yield-error" class="hidden err-box"></div>
+        <div id="yield-results" class="hidden"></div>
+      </div>
+    </section>
+
+    <!-- DISEASE PANEL -->
+    <section id="panel-disease" class="panel">
+      <div class="card">
+        <h2 data-i18n="dis_title">Leaf Disease Detection</h2>
+        <p data-i18n="dis_desc">Upload a clear close-up photo of a wheat leaf. The MobileNetV2 classifier returns the top 3 matches and treatment guidance.</p>
+        <div class="form-row">
+          <div>
+            <label for="disease-file" data-i18n="lbl_upload_leaf">Upload wheat leaf photo</label>
+            <input id="disease-file" type="file" accept="image/*" />
+          </div>
+          <div style="display:flex;align-items:flex-end;">
+            <button id="btn-analyze-leaf" class="btn btn-primary" type="button" data-i18n="btn_analyze_leaf">Analyze Leaf</button>
+          </div>
+        </div>
+        <div id="disease-error" class="hidden err-box"></div>
+        <div id="disease-loading" class="hidden info-box">Analyzing leaf photo...</div>
+        <div id="disease-results" class="hidden grid-2" style="margin-top:12px;">
+          <div>
+            <img id="disease-preview" class="preview-img" alt="Leaf preview" />
+          </div>
+          <div id="disease-output"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- IRRIGATION PANEL -->
+    <section id="panel-irrigation" class="panel">
+      <div class="card">
+        <h2 data-i18n="irr_title">FAO-56 Irrigation Advisor</h2>
+        <p data-i18n="irr_desc">Calculate wheat water balance (ET0 × Kc) using live Open-Meteo 7-day weather forecasts or manual inputs.</p>
+        <div class="form-row">
+          <div>
+            <label for="irr-district" data-i18n="lbl_district">District</label>
+            <select id="irr-district"></select>
+          </div>
+          <div>
+            <label for="irr-das" data-i18n="lbl_das">Days After Sowing (DAS)</label>
+            <input id="irr-das" type="number" min="0" max="170" value="45" />
+          </div>
+          <div>
+            <label for="irr-soil" data-i18n="lbl_soil_tex">Soil Texture</label>
+            <select id="irr-soil">
+              <option value="sandy_loam">Sandy Loam</option>
+              <option value="loam" selected>Loam</option>
+              <option value="clay_loam">Clay Loam</option>
+            </select>
+          </div>
+          <div>
+            <label for="irr-days-since" data-i18n="lbl_days_since">Days Since Last Irrigation</label>
+            <input id="irr-days-since" type="number" min="0" max="120" value="18" />
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+          <button id="btn-fetch-weather" class="btn btn-secondary" type="button" data-i18n="btn_fetch_wx">Fetch Live 7-Day Open-Meteo Forecast</button>
+          <button id="btn-run-irr" class="btn btn-primary" type="button" data-i18n="btn_run_irr">Get Irrigation Advice</button>
+        </div>
+        <div id="irr-forecast-wrap"></div>
+        <div id="irr-error" class="hidden err-box"></div>
+        <div id="irr-results" class="hidden"></div>
+      </div>
+    </section>
+
+    <!-- FERTILIZER PANEL -->
+    <section id="panel-fertilizer" class="panel">
+      <div class="card">
+        <h2 data-i18n="fert_title">Soil-Test Fertilizer Recommender</h2>
+        <p data-i18n="fert_desc">Enter soil lab values to calculate wheat nutrient targets and practical 50 kg bags of DAP, Urea, and SOP.</p>
+        <div class="form-row">
+          <div>
+            <label for="fert-om" data-i18n="lbl_om">Organic Matter (%)</label>
+            <input id="fert-om" type="number" step="0.05" min="0.1" max="5" value="0.75" />
+          </div>
+          <div>
+            <label for="fert-p" data-i18n="lbl_p">Olsen Phosphorus (ppm)</label>
+            <input id="fert-p" type="number" step="0.5" min="0.5" max="60" value="6.5" />
+          </div>
+          <div>
+            <label for="fert-k" data-i18n="lbl_k">Exchangeable K (ppm)</label>
+            <input id="fert-k" type="number" step="5" min="10" max="500" value="110" />
+          </div>
+          <div>
+            <label for="fert-ph" data-i18n="lbl_ph">Soil pH</label>
+            <input id="fert-ph" type="number" step="0.1" min="4.5" max="10" value="8.1" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="fert-sys" data-i18n="lbl_system">Farming System</label>
+            <select id="fert-sys">
+              <option value="irrigated">Irrigated</option>
+              <option value="rainfed">Rainfed</option>
+            </select>
+          </div>
+          <div>
+            <label for="fert-prev" data-i18n="lbl_prev">Previous Crop</label>
+            <select id="fert-prev">
+              <option value="fallow">Fallow</option>
+              <option value="rice">Rice</option>
+              <option value="cotton">Cotton</option>
+              <option value="maize">Maize</option>
+              <option value="legume">Legume</option>
+            </select>
+          </div>
+          <div>
+            <label for="fert-area" data-i18n="lbl_area">Field Area</label>
+            <input id="fert-area" type="number" step="0.5" min="0.25" max="5000" value="5" />
+          </div>
+          <div>
+            <label for="fert-unit" data-i18n="lbl_unit">Area Unit</label>
+            <select id="fert-unit">
+              <option value="acres">Acres</option>
+              <option value="hectares">Hectares</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-bottom:12px;">
+          <label style="display:flex;align-items:center;gap:8px;font-weight:500;">
+            <input id="fert-apply-disease" type="checkbox" style="width:auto;" />
+            <span id="fert-disease-lbl">Include active detected disease feedback (None)</span>
+          </label>
+        </div>
+        <button id="btn-run-fert" class="btn btn-primary" type="button" data-i18n="btn_run_fert">Generate Fertilizer Plan</button>
+        <div id="fert-error" class="hidden err-box"></div>
+        <div id="fert-results" class="hidden"></div>
+      </div>
+    </section>
+
+    <p class="disclaimer" id="disclaimer-text">
+      Advisory guidance only — verify chemical dosages and field interventions with your local Punjab Agriculture Extension officer.
+    </p>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
