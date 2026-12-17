@@ -38,51 +38,122 @@
     "Vehari": [30.0442, 72.3441],
   };
 
+  // Smaller Punjab agricultural towns, tehsils & rural belts for quick field zoom
+  const PUNJAB_SUBAREAS = [
+    { name: "Shujabad (Multan)", lat: 29.8786, lon: 71.2944 },
+    { name: "Jalalpur Pirwala (Multan)", lat: 29.5067, lon: 71.2219 },
+    { name: "Makhdoom Rasheed (Multan)", lat: 30.0886, lon: 71.6820 },
+    { name: "Kabirwala (Khanewal)", lat: 30.4067, lon: 71.8667 },
+    { name: "Mian Channu (Khanewal)", lat: 30.4397, lon: 72.3544 },
+    { name: "Jahanian (Khanewal)", lat: 30.0369, lon: 71.8153 },
+    { name: "Dunyapur (Lodhran)", lat: 29.8000, lon: 71.7417 },
+    { name: "Kahror Pacca (Lodhran)", lat: 29.6244, lon: 71.9167 },
+    { name: "Burewala (Vehari)", lat: 30.1667, lon: 72.6500 },
+    { name: "Mailsi (Vehari)", lat: 29.8003, lon: 72.1756 },
+    { name: "Arifwala (Pakpattan)", lat: 30.2906, lon: 73.0653 },
+    { name: "Chichawatni (Sahiwal)", lat: 30.5333, lon: 72.6950 },
+    { name: "Depalpur (Okara)", lat: 30.6700, lon: 73.6533 },
+    { name: "Renala Khurd (Okara)", lat: 30.8789, lon: 73.5986 },
+    { name: "Pattoki (Kasur)", lat: 31.0214, lon: 73.8528 },
+    { name: "Chunian (Kasur)", lat: 30.9667, lon: 73.9833 },
+    { name: "Jaranwala (Faisalabad)", lat: 31.3342, lon: 73.4194 },
+    { name: "Samundri (Faisalabad)", lat: 31.0639, lon: 72.9611 },
+    { name: "Tandlianwala (Faisalabad)", lat: 31.0333, lon: 73.1333 },
+    { name: "Chak Jhumra (Faisalabad)", lat: 31.5681, lon: 73.1831 },
+    { name: "Gojra (Toba Tek Singh)", lat: 31.1489, lon: 72.6836 },
+    { name: "Kamalia (Toba Tek Singh)", lat: 30.7258, lon: 72.6447 },
+    { name: "Pir Mahal (Toba Tek Singh)", lat: 30.7667, lon: 72.4333 },
+    { name: "Shahkot (Nankana Sahib)", lat: 31.5709, lon: 73.4853 },
+    { name: "Sangla Hill (Nankana Sahib)", lat: 31.7167, lon: 73.3833 },
+    { name: "Muridke (Sheikhupura)", lat: 31.8025, lon: 74.2550 },
+    { name: "Ferozewala (Sheikhupura)", lat: 31.7667, lon: 74.2833 },
+    { name: "Shorkot (Jhang)", lat: 30.8261, lon: 72.0781 },
+    { name: "Ahmedpur Sial (Jhang)", lat: 30.6778, lon: 71.7436 },
+    { name: "Lalian (Chiniot)", lat: 31.8256, lon: 72.8011 },
+    { name: "Bhalwal (Sargodha)", lat: 32.2653, lon: 72.9028 },
+    { name: "Sillanwali (Sargodha)", lat: 31.8261, lon: 72.5403 },
+    { name: "Kot Momin (Sargodha)", lat: 32.1892, lon: 73.0258 },
+    { name: "Pindi Bhattian (Hafizabad)", lat: 31.8981, lon: 73.2719 },
+    { name: "Phalia (Mandi Bahauddin)", lat: 32.4314, lon: 73.5794 },
+    { name: "Malakwal (Mandi Bahauddin)", lat: 32.5544, lon: 73.2128 },
+    { name: "Kamoke (Gujranwala)", lat: 31.9744, lon: 74.2236 },
+    { name: "Wazirabad (Gujranwala)", lat: 32.4433, lon: 74.1200 },
+    { name: "Daska (Sialkot)", lat: 32.3242, lon: 74.3500 },
+    { name: "Pasrur (Sialkot)", lat: 32.2681, lon: 74.6636 },
+    { name: "Sambrial (Sialkot)", lat: 32.4783, lon: 74.3533 },
+    { name: "Shakargarh (Narowal)", lat: 32.2636, lon: 75.1583 },
+    { name: "Kharian (Gujrat)", lat: 32.8117, lon: 73.8650 },
+    { name: "Ahmedpur East (Bahawalpur)", lat: 29.1436, lon: 71.2611 },
+    { name: "Hasilpur (Bahawalpur)", lat: 29.6922, lon: 72.5483 },
+    { name: "Yazman (Bahawalpur)", lat: 29.1211, lon: 71.7444 },
+    { name: "Chishtian (Bahawalnagar)", lat: 29.7958, lon: 72.8578 },
+    { name: "Haroonabad (Bahawalnagar)", lat: 29.6100, lon: 73.1361 },
+    { name: "Khanpur (Rahim Yar Khan)", lat: 28.6453, lon: 70.6567 },
+    { name: "Sadiqabad (Rahim Yar Khan)", lat: 28.3089, lon: 70.1261 },
+    { name: "Liaquatpur (Rahim Yar Khan)", lat: 28.9325, lon: 70.9522 },
+    { name: "Kot Addu (Muzaffargarh)", lat: 30.4694, lon: 70.9672 },
+    { name: "Alipur (Muzaffargarh)", lat: 29.3833, lon: 70.9117 },
+    { name: "Jatoi (Muzaffargarh)", lat: 29.5186, lon: 70.8442 },
+    { name: "Karor Lal Esan (Layyah)", lat: 31.2244, lon: 70.9506 },
+    { name: "Taunsa Sharif (Dera Ghazi Khan)", lat: 30.7033, lon: 70.6506 },
+    { name: "Jampur (Rajanpur)", lat: 29.6422, lon: 70.5950 },
+    { name: "Darya Khan (Bhakkar)", lat: 31.7897, lon: 71.1019 },
+    { name: "Jauharabad (Khushab)", lat: 32.2903, lon: 72.2819 },
+    { name: "Piplan (Mianwali)", lat: 32.2669, lon: 71.3636 },
+  ];
+
   const I18N = {
     en: {
       brand_title: "Smart Farm Advisor",
       brand_sub: "Wheat Decision Support System — Punjab, Pakistan",
-      tab_home: "Home",
-      tab_yield: "Satellite Yield Map",
-      tab_disease: "Disease Detection",
-      tab_irrigation: "Irrigation Advisor",
-      tab_fertilizer: "Fertilizer Plan",
-      home_welcome: "Welcome to Smart Farm Advisor",
-      home_desc: "Select a module below for Punjab wheat farmers: 10 m Sentinel-2 field yield estimation, leaf disease detection, FAO-56 irrigation scheduling, and soil-test fertilizer planning.",
-      card_yield_t: "Satellite Wheat Yield Map",
-      card_yield_d: "Outline any field parcel with your cursor over hybrid satellite imagery to fetch 10 m Sentinel-2 NDVI and district-calibrated yield.",
-      card_dis_t: "Leaf Disease Detection",
-      card_dis_d: "Upload a wheat leaf photo for MobileNetV2 classification, top-3 confidence scores, and treatment guidance.",
-      card_irr_t: "FAO-56 Irrigation Advisor",
-      card_irr_d: "Compute 7-day crop water balance using live Open-Meteo forecasts or offline manual weather inputs.",
-      card_fert_t: "Soil-Test Fertilizer Planner",
-      card_fert_d: "Calculate N-P2O5-K2O and practical 50 kg bags of DAP, Urea, and SOP from soil lab results.",
+      nav_home: "Home Dashboard",
+      nav_disease: "Leaf Disease Detection",
+      nav_yield: "Wheat Yield Prediction",
+      nav_irrigation: "Irrigation Advisor",
+      nav_fertilizer: "Soil-Test Fertilizer Plan",
+      lbl_district: "District",
+      lbl_pilot: "Pilot Crop",
+      val_pilot: "Wheat (Rabi)",
+      lbl_api: "Backend API",
+      home_title: "Farm Advisory Overview",
+      home_desc: "Plain, practical guidance for Punjab wheat growers: check leaf health, estimate satellite yield, schedule irrigation with FAO-56 water balance, and calculate soil-test fertilizer bags.",
+      card_1_t: "1. Leaf Disease Detection",
+      card_1_d: "Upload a wheat leaf photo to see top-3 disease matches and care guidance.",
+      card_2_t: "2. Wheat Yield Prediction",
+      card_2_d: "Estimate wheat yield in tonnes/ha and maunds/acre using satellite NDVI, weather, and stress links.",
+      card_3_t: "3. FAO-56 Irrigation Advisor",
+      card_3_d: "Plan watering from wheat growth stage, soil type, and live or manual 7-day weather.",
+      card_4_t: "4. Soil-Test Fertilizer Plan",
+      card_4_d: "Convert N, P, K, and soil pH lab results into 50 kg DAP, Urea, and SOP bags.",
       open_btn: "Open Module",
+      data_sources_h: "Data Sources",
+      dis_title: "Leaf Disease Detection",
+      dis_desc: "Upload a clear, well-lit close-up photo of a wheat leaf. The advisor shows the top 3 matches and treatment guidance.",
+      lbl_upload_leaf: "Upload wheat leaf photo",
+      btn_analyze_leaf: "Analyze Leaf",
       yield_title: "Satellite Wheat Yield Prediction",
-      yield_instr: "Click the green Freehand Draw (Move Cursor) button on the top-left of the map, then hold & drag around any wheat field boundary (or use the Polygon/Rectangle tools).",
-      lbl_center_dist: "Center District",
-      lbl_search_place: "Search Village, Chak, or Town",
+      yield_instr: "Search any small town, chak, or village (or click My GPS) to zoom onto your fields, then click Freehand Draw (Move Cursor) and drag around the field boundary.",
+      lbl_center_dist: "District",
+      lbl_subarea: "Small Area / Tehsil / Town",
+      lbl_search_place: "Search Village, Chak, or Location (Google Maps style)",
       btn_find: "Find",
+      btn_gps: "My GPS",
       opt_settings: "Optional Settings (District, Imagery Window & Stress Links)",
       lbl_dist_confirm: "Confirm Calibration District",
       lbl_img_window: "Sentinel-2 Imagery Window",
       lbl_det_disease: "Detected Leaf Disease",
       lbl_water_stress: "Water Stress Level",
       btn_refresh_yield: "Refresh Satellite Yield Forecast",
-      dis_title: "Leaf Disease Detection",
-      dis_desc: "Upload a clear close-up photo of a wheat leaf. The MobileNetV2 classifier returns the top 3 matches and treatment guidance.",
-      lbl_upload_leaf: "Upload wheat leaf photo",
-      btn_analyze_leaf: "Analyze Leaf",
+      yield_empty: "No field drawn yet. Search your village/tehsil above or zoom in on Google Hybrid imagery, then click Freehand Draw (Move Cursor) and trace your field boundary.",
       irr_title: "FAO-56 Irrigation Advisor",
-      irr_desc: "Calculate wheat water balance (ET0 × Kc) using live Open-Meteo 7-day weather forecasts or manual inputs.",
-      lbl_district: "District",
+      irr_desc: "Calculate wheat crop water use (ET0 × Kc) and soil moisture balance using either live Open-Meteo or offline manual 7-day forecasts.",
       lbl_das: "Days After Sowing (DAS)",
       lbl_soil_tex: "Soil Texture",
       lbl_days_since: "Days Since Last Irrigation",
-      btn_fetch_wx: "Fetch Live 7-Day Open-Meteo Forecast",
+      btn_fetch_wx: "Fetch Live 7-Day Forecast (Open-Meteo)",
       btn_run_irr: "Get Irrigation Advice",
       fert_title: "Soil-Test Fertilizer Recommender",
-      fert_desc: "Enter soil lab values to calculate wheat nutrient targets and practical 50 kg bags of DAP, Urea, and SOP.",
+      fert_desc: "Enter soil lab test values to calculate wheat nutrient targets and practical 50 kg bags of DAP, Urea, and SOP.",
       lbl_om: "Organic Matter (%)",
       lbl_p: "Olsen Phosphorus (ppm)",
       lbl_k: "Exchangeable K (ppm)",
@@ -96,49 +167,56 @@
     ur: {
       brand_title: "اسمارٹ فارم ایڈوائزر",
       brand_sub: "پنجاب گندم زرعی مشاورتی نظام",
-      tab_home: "ہوم",
-      tab_yield: "سیٹلائٹ پیداوار نقشہ",
-      tab_disease: "پتوں کی بیماری",
-      tab_irrigation: "آبپاشی مشیر",
-      tab_fertilizer: "کھاد کا منصوبہ",
-      home_welcome: "اسمارٹ فارم ایڈوائزر میں خوش آمدید",
-      home_desc: "پنجاب کے گندم کے کاشتکاروں کے لیے سیٹلائٹ پیداوار کا اندازہ، بیماری کی تشخیص، آبپاشی اور کھاد کا نظام۔",
-      card_yield_t: "گندم کی سیٹلائٹ پیداوار کا نقشہ",
-      card_yield_d: "سیٹلائٹ نقشے پر ماؤس گھما کر اپنا کھیت منتخب کریں اور 10 میٹر Sentinel-2 پیداوار حاصل کریں۔",
-      card_dis_t: "پتوں کی بیماری کی تشخیص",
-      card_dis_d: "گندم کے پتے کی تصویر اپ لوڈ کریں اور سرفہرست 3 ممکنہ بیماریوں اور علاج کی رہنمائی دیکھیں۔",
-      card_irr_t: "آبپاشی کی رہنمائی (FAO-56)",
-      card_irr_d: "لائیو موسمی پیشگوئی یا دستی اندراج سے 7 دن کا زمینی نمی کا حساب لگائیں۔",
-      card_fert_t: "زمین کے ٹیسٹ کے مطابق کھاد",
-      card_fert_d: "مٹی کی رپورٹ سے ڈی اے پی، یوریا اور پوٹاش کے 50 کلو تھیلوں کی درست تعداد نکالیں۔",
+      nav_home: "ڈیش بورڈ (ہوم)",
+      nav_disease: "پتوں کی بیماری کی تشخیص",
+      nav_yield: "گندم کی پیداوار کا اندازہ",
+      nav_irrigation: "آبپاشی کا مشورہ",
+      nav_fertilizer: "کھاد کا منصوبہ",
+      lbl_district: "ضلع",
+      lbl_pilot: "فصل",
+      val_pilot: "گندم (Wheat)",
+      lbl_api: "API حالت",
+      home_title: "کھیت کی رہنمائی کا خلاصہ",
+      home_desc: "یہ نظام پنجاب کے گندم کے کاشتکاروں کو پتوں کی بیماری، پیداوار کے اندازے، آبپاشی کے وقت اور کھاد کی منصوبہ بندی میں سادہ رہنمائی فراہم کرتا ہے۔",
+      card_1_t: "1. پتوں کی بیماری کی تشخیص",
+      card_1_d: "گندم کے پتے کی تصویر سے بیماری پہچانیں اور علاج کی رہنمائی دیکھیں۔",
+      card_2_t: "2. گندم کی پیداوار کا اندازہ",
+      card_2_d: "سیٹلائٹ (NDVI، بارش، درجہ حرارت) اور ضلعی ریکارڈ کے مطابق فی ایکڑ من پیداوار کا اندازہ لگائیں۔",
+      card_3_t: "3. آبپاشی کا مشورہ (FAO-56)",
+      card_3_d: "فصل کے مرحلے، زمین کی قسم اور 7 دن کے موسم کے مطابق پانی لگانے کا وقت جانیں۔",
+      card_4_t: "4. کھاد کی سفارش",
+      card_4_d: "مٹی کے ٹیسٹ کے مطابق ڈی اے پی، یوریا اور پوٹاش کے تھیلوں کا حساب لگائیں۔",
       open_btn: "ماڈیول کھولیں",
+      data_sources_h: "ڈیٹا کے ذرائع",
+      dis_title: "پتوں کی بیماری کی تشخیص",
+      dis_desc: "گندم کے پتے کی واضح تصویر اپ لوڈ کریں۔ سسٹم تین ممکنہ نتائج اور رہنمائی دکھائے گا۔",
+      lbl_upload_leaf: "گندم کے پتے کی تصویر منتخب کریں",
+      btn_analyze_leaf: "تجزیہ کریں",
       yield_title: "گندم کی سیٹلائٹ پیداوار کا اندازہ",
-      yield_instr: "نقشے پر آزاد لکیر (Freehand Draw) بٹن دبا کر ماؤس گھمائیں اور اپنے کھیت کی حد بنائیں۔",
+      yield_instr: "اوپر کسی بھی چھوٹے شہر، چک یا گاؤں کو منتخب کریں، پھر نقشے پر آزاد لکیر (Freehand Draw) دبا کر اپنے کھیت کی حد بنائیں۔",
       lbl_center_dist: "ضلع",
-      lbl_search_place: "گاؤں / علاقہ / تحصیل تلاش کریں",
+      lbl_subarea: "چھوٹا علاقہ / تحصیل / قصبہ",
+      lbl_search_place: "گاؤں، چک یا علاقہ تلاش کریں",
       btn_find: "تلاش",
+      btn_gps: "میری لوکیشن",
       opt_settings: "اختیاری ترتیبات (ضلع، سیٹلائٹ وقت اور کھیت کے دباؤ کے لنکس)",
       lbl_dist_confirm: "ضلعی بنیاد کی تصدیق",
       lbl_img_window: "سیٹلائٹ تصویر کا وقت",
       lbl_det_disease: "پتوں کی بیماری کی کیفیت",
       lbl_water_stress: "پانی کے دباؤ کی کیفیت",
       btn_refresh_yield: "تازہ ترین سیٹلائٹ پیشگوئی حاصل کریں",
-      dis_title: "پتوں کی بیماری کی تشخیص",
-      dis_desc: "گندم کے پتے کی واضح تصویر اپ لوڈ کریں۔ سسٹم تین ممکنہ نتائج اور رہنمائی دکھائے گا۔",
-      lbl_upload_leaf: "گندم کے پتے کی تصویر منتخب کریں",
-      btn_analyze_leaf: "تجزیہ کریں",
+      yield_empty: "ابھی کوئی کھیت منتخب نہیں ہوا۔ اوپر گاؤں یا تحصیل تلاش کریں، پھر آزاد لکیر بٹن سے کھیت کی حد بنائیں۔",
       irr_title: "آبپاشی کی رہنمائی (FAO-56)",
       irr_desc: "گندم کی عمر، زمین کی قسم اور 7 دن کے موسم سے پانی کی ضرورت کا حساب لگائیں۔",
-      lbl_district: "ضلع",
       lbl_das: "بوائی کے بعد دن (DAS)",
       lbl_soil_tex: "زمین کی قسم",
       lbl_days_since: "آخری پانی کے بعد دن",
       btn_fetch_wx: "لائیو 7 دن کی پیشگوئی حاصل کریں",
       btn_run_irr: "آبپاشی کا مشورہ حاصل کریں",
       fert_title: "زمین کے ٹیسٹ کے مطابق کھاد کا منصوبہ",
-      fert_desc: "مٹی کی رپورٹ درج کریں تاکہ ڈی اے پی، یوریا اور پوٹاش کے تھیلوں کی تعداد معلوم ہو سکے۔",
+      fert_desc: "مٹی کی رپورٹ درج کریں تاکہ ڈی اے پی، یوریا اور پوٹاش کے تھیلوں کی درست تعداد معلوم ہو سکے۔",
       lbl_om: "نامیاتی مادہ (%)",
-      lbl_p: "فاسفورس P (ppm)",
+      lbl_p: "فاسفورس — اولسن P (ppm)",
       lbl_k: "پوٹاشیم K (ppm)",
       lbl_ph: "زمین کی پی ایچ (pH)",
       lbl_system: "نظامِ آبپاشی",
@@ -154,12 +232,14 @@
     detectedDisease: null,
     diseaseConfidence: null,
     waterStress: "none",
+    humidityWarning: null,
     activeRing: null,
     forecastDays: buildDefaultForecast(),
     map: null,
     drawnItems: null,
     freehandBtn: null,
     districts: [],
+    charts: {},
   };
 
   function buildDefaultForecast() {
@@ -186,12 +266,20 @@
       .replace(/"/g, "&quot;");
   }
 
+  function destroyChart(id) {
+    if (state.charts[id]) {
+      state.charts[id].destroy();
+      delete state.charts[id];
+    }
+  }
+
   function applyLanguage() {
     const dict = I18N[state.lang];
     document.body.classList.toggle("rtl", state.lang === "ur");
+    document.getElementById("lang-en").classList.toggle("active", state.lang === "en");
+    document.getElementById("lang-ur").classList.toggle("active", state.lang === "ur");
     document.getElementById("brand-title").textContent = dict.brand_title;
     document.getElementById("brand-sub").textContent = dict.brand_sub;
-    document.getElementById("btn-lang").textContent = state.lang === "en" ? "اردو" : "English";
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
       if (dict[key]) el.textContent = dict[key];
@@ -201,13 +289,35 @@
     }
   }
 
+  function updateContextBanner() {
+    const banner = document.getElementById("home-context-banner");
+    const isUr = state.lang === "ur";
+    const lines = [];
+    if (state.detectedDisease) {
+      lines.push(`• ${isUr ? "تشخیص شدہ بیماری" : "Active leaf check"}: <strong>${escapeHtml(state.detectedDisease)}</strong>`);
+    }
+    if (state.waterStress && state.waterStress !== "none") {
+      lines.push(`• ${isUr ? "پانی کا دباؤ" : "Water stress"}: <strong>${escapeHtml(state.waterStress)}</strong>`);
+    }
+    if (state.humidityWarning) {
+      lines.push(`• ${escapeHtml(state.humidityWarning)}`);
+    }
+    if (lines.length) {
+      banner.innerHTML = `<strong>${isUr ? "مربوط کھیت کی صورتحال" : "Linked Farm Context (Active Across Modules)"}</strong><br/>${lines.join("<br/>")}`;
+      banner.classList.remove("hidden");
+    } else {
+      banner.classList.add("hidden");
+    }
+  }
+
   function switchTab(tabId) {
-    document.querySelectorAll(".tab-btn").forEach((b) => {
+    document.querySelectorAll(".sfa-nav-btn").forEach((b) => {
       b.classList.toggle("active", b.dataset.tab === tabId);
     });
-    document.querySelectorAll(".panel").forEach((p) => {
+    document.querySelectorAll(".sfa-panel").forEach((p) => {
       p.classList.toggle("active", p.id === `panel-${tabId}`);
     });
+    document.getElementById("sfa-sidebar").classList.remove("open");
     if (tabId === "yield") {
       initMapOnce();
       setTimeout(() => state.map && state.map.invalidateSize(), 120);
@@ -231,38 +341,58 @@
 
   async function loadSystemInfo() {
     const badge = document.getElementById("backend-status");
-    const summary = document.getElementById("home-status-summary");
+    const isUr = state.lang === "ur";
     try {
       const [status, districts] = await Promise.all([
         apiFetch(`/api/v1/system/status?lang=${state.lang}`),
         apiFetch(`/api/v1/system/districts?lang=${state.lang}`),
       ]);
-      badge.textContent = "API Connected ✓";
-      const yld = status.modules?.yield_prediction || {};
-      const dis = status.modules?.disease_detection || {};
-      summary.innerHTML =
-        `<strong>Pilot Crop:</strong> ${escapeHtml(status.pilot_crop || "wheat").toUpperCase()} &nbsp;|&nbsp; ` +
-        `<strong>Disease CNN:</strong> ${dis.ready ? "Ready" : "Unavailable"} &nbsp;|&nbsp; ` +
-        `<strong>Satellite Yield Model:</strong> ${yld.ready ? escapeHtml(yld.model_name || "Ready") : "Unavailable"}`;
+      badge.className = "sfa-status-ok";
+      badge.textContent = isUr ? "فعال (FastAPI) ✓" : "Connected (FastAPI) ✓";
+
+      const mods = status.modules || {};
+      const dis = mods.disease_detection || {};
+      const yld = mods.yield_prediction || {};
+
+      const accTxt = dis.test_accuracy != null
+        ? `${(dis.test_accuracy * 100).toFixed(1)}% test acc (${dis.num_classes || 0} classes)`
+        : "Ready";
+      document.getElementById("card-1-status").textContent =
+        `${isUr ? "حالت" : "Status"}: ${!dis.is_synthetic ? (isUr ? "حقیقی ڈیٹا ماڈل" : "Real dataset model") : "Demo"} — ${accTxt}`;
+
+      const ym = yld.metrics || {};
+      const yldTxt = ym.r2 != null
+        ? `${yld.best_model || "satellite"} — R² ${Number(ym.r2).toFixed(3)}, RMSE ${Number(ym.rmse_t_ha).toFixed(3)} t/ha`
+        : "Ready";
+      document.getElementById("card-2-status").textContent =
+        `${isUr ? "حالت" : "Status"}: ${yld.satellite_enabled ? (isUr ? "حقیقی ضلعی اور سیٹلائٹ ڈیٹا" : "Real satellite + district model") : "District model"} — ${yldTxt}`;
+
+      const srcUl = document.getElementById("home-data-sources");
+      const srcs = status.data_sources || [];
+      srcUl.innerHTML = srcs.length
+        ? srcs.map((s) => `<li><strong>${escapeHtml(s.module)}</strong> (<code>${s.is_real ? "Real data" : "Fallback"}</code>): ${escapeHtml(s.source)}</li>`).join("")
+        : "<li>Verified backend models active.</li>";
 
       state.districts = Array.isArray(districts) ? districts : [];
-      const irrSelect = document.getElementById("irr-district");
-      irrSelect.innerHTML = "";
-      state.districts.forEach((d) => {
-        const opt = document.createElement("option");
-        opt.value = d.id;
-        opt.textContent = d.name || d.name_en || d.id;
-        if (d.id === "multan") opt.selected = true;
-        irrSelect.appendChild(opt);
+      ["sidebar-district", "irr-district"].forEach((id) => {
+        const sel = document.getElementById(id);
+        const prev = sel.value || "multan";
+        sel.innerHTML = "";
+        state.districts.forEach((d) => {
+          const opt = document.createElement("option");
+          opt.value = d.id;
+          opt.textContent = d.name || d.name_en || d.id;
+          if (d.id === prev) opt.selected = true;
+          sel.appendChild(opt);
+        });
       });
     } catch (err) {
-      badge.textContent = "API Offline";
-      summary.className = "err-box";
-      summary.textContent = `Could not reach backend API: ${err.message}`;
+      badge.className = "sfa-status-err";
+      badge.textContent = `Offline (${err.message})`;
     }
   }
 
-  function populate36Districts() {
+  function populateMapLocations() {
     const names = Object.keys(PUNJAB_36_COORDS).sort();
     ["map-district", "yield-dist-override"].forEach((id) => {
       const sel = document.getElementById(id);
@@ -281,18 +411,36 @@
         sel.appendChild(opt);
       });
     });
+
+    const subSel = document.getElementById("map-subarea");
+    subSel.innerHTML = `<option value="">-- Select small town / tehsil --</option>`;
+    PUNJAB_SUBAREAS.slice()
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .forEach((item, idx) => {
+        const opt = document.createElement("option");
+        opt.value = `${item.lat},${item.lon}`;
+        opt.textContent = item.name;
+        subSel.appendChild(opt);
+      });
   }
 
   function initMapOnce() {
     if (state.map) return;
-    const [lat, lon] = PUNJAB_36_COORDS["Multan"];
-    const map = L.map("field-map", { center: [lat, lon], zoom: 12 });
+    const initDist = document.getElementById("map-district").value || "Multan";
+    const [lat, lon] = PUNJAB_36_COORDS[initDist] || PUNJAB_36_COORDS["Multan"];
+    const map = L.map("field-map", { center: [lat, lon], zoom: 13, maxZoom: 20 });
     state.map = map;
+
+    // Google Hybrid gives crisp rural roads, chak names, and farm parcels up to zoom 20
+    const googleHybrid = L.tileLayer("https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}", {
+      attribution: "Google Hybrid Imagery",
+      maxZoom: 20,
+    }).addTo(map);
 
     const esriSat = L.tileLayer(
       "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
       { attribution: "Esri World Imagery", maxZoom: 19 }
-    ).addTo(map);
+    );
 
     const osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: "OpenStreetMap",
@@ -302,16 +450,23 @@
     const places = L.tileLayer(
       "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
       { attribution: "Esri Places", maxZoom: 19 }
-    ).addTo(map);
+    );
 
     const roads = L.tileLayer(
       "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}",
       { attribution: "Esri Transportation", maxZoom: 19 }
-    ).addTo(map);
+    );
 
     L.control.layers(
-      { "Satellite Imagery": esriSat, "Street Map": osm },
-      { "Area & Village Names": places, "Roads & Canals": roads }
+      {
+        "Google Hybrid (Satellite + Villages)": googleHybrid,
+        "Esri Satellite Imagery": esriSat,
+        "Street Map (OSM)": osm,
+      },
+      {
+        "Esri Area Names Overlay": places,
+        "Esri Roads Overlay": roads,
+      }
     ).addTo(map);
 
     const drawnItems = new L.FeatureGroup().addTo(map);
@@ -355,7 +510,7 @@
         const div = L.DomUtil.create("div", "leaflet-bar leaflet-control");
         const a = L.DomUtil.create("a", "freehand-btn", div);
         a.href = "#";
-        a.textContent = "Freehand Draw (Move Cursor)";
+        a.textContent = state.lang === "ur" ? "آزاد لکیر (ماؤس گھمائیں)" : "Freehand Draw (Move Cursor)";
         state.freehandBtn = a;
         L.DomEvent.disableClickPropagation(div);
         L.DomEvent.on(a, "click", (ev) => {
@@ -439,11 +594,44 @@
     window.addEventListener("touchend", end, { passive: false });
   }
 
+  function classifyWheatParcelCrop(res, snap) {
+    const isUr = state.lang === "ur";
+    const ndvi = snap.plot_ndvi_mean;
+    const vegFrac = snap.plot_vegetated_fraction ?? 0;
+    const reliable = Boolean(res.field_ndvi_reliable);
+
+    if (!reliable || ndvi == null || ndvi < 0.20 || vegFrac < 0.25) {
+      return {
+        cropTitle: isUr ? "کم ہریالی / خالی زمین" : "Low / Non-Crop Cover",
+        cropSub: isUr
+          ? "گندم کی فعال فصل کی تصدیق نہیں ہوئی (خالی زمین یا عمارت)"
+          : "NDVI too low for active wheat (likely bare soil, fallow, or urban)",
+        summaryText: isUr
+          ? `منتخب رقبے پر ہریالی بہت کم ہے (NDVI ${ndvi != null ? Number(ndvi).toFixed(2) : "N/A"}) — ممکن ہے یہ خالی زمین ہو؛ ضلعی گندم کا اوسط: ${Number(res.field_yield_maunds_acre).toFixed(1)} من/ایکڑ۔`
+          : `Low vegetation cover detected (NDVI ${ndvi != null ? Number(ndvi).toFixed(2) : "N/A"}) — cannot confirm active wheat; showing district baseline wheat estimate: ${Number(res.field_yield_maunds_acre).toFixed(1)} md/ac.`,
+      };
+    }
+
+    const density = ndvi >= 0.45
+      ? (isUr ? "گھنی فعال ربیع گندم کی فصل" : "Dense active Rabi wheat canopy")
+      : (isUr ? "ابتدائی / درمیانی گندم کی فصل" : "Moderate / early Rabi wheat canopy");
+
+    return {
+      cropTitle: isUr ? "گندم (Wheat)" : "Wheat (گندم)",
+      cropSub: `${density} · NDVI ${Number(ndvi).toFixed(2)}`,
+      summaryText: isUr
+        ? `فصل: گندم (پائلٹ ماڈل دائرہ) — متوقع پیداوار: ${Number(res.field_yield_maunds_acre).toFixed(1)} من/ایکڑ (${Number(res.field_yield_t_ha).toFixed(2)} ٹن/ہیکٹر)۔`
+        : `Parcel Crop Scope: Wheat (Rabi Pilot Crop, ${density}) — Expected Yield: ${Number(res.field_yield_maunds_acre).toFixed(1)} md/ac (${Number(res.field_yield_t_ha).toFixed(2)} t/ha).`,
+    };
+  }
+
   async function runFieldPrediction() {
     if (!state.activeRing) return;
+    const emptyBox = document.getElementById("yield-empty");
     const loading = document.getElementById("yield-loading");
     const errBox = document.getElementById("yield-error");
     const resBox = document.getElementById("yield-results");
+    emptyBox.classList.add("hidden");
     loading.classList.remove("hidden");
     errBox.classList.add("hidden");
 
@@ -479,10 +667,17 @@
 
   function renderYieldResults(res) {
     const resBox = document.getElementById("yield-results");
+    const isUr = state.lang === "ur";
+    const geom = res.field_geometry || {};
+    const areaAc = Number(geom.area_acres ?? res.field_area_acres ?? 0);
+    const areaHa = Number(geom.area_ha ?? res.field_area_ha ?? 0);
+    const distName = res.district_used || res.district || "Punjab";
     const snap = res.sentinel2_snapshot || {};
+    const cropInfo = classifyWheatParcelCrop(res, snap);
+
     const imgHtml = snap.ndvi_preview_png_b64
       ? `<img class="preview-img" src="data:image/png;base64,${snap.ndvi_preview_png_b64}" alt="Sentinel-2 NDVI Heatmap" />
-         <div class="metric-sub">${escapeHtml(snap.scene_id)} | ${escapeHtml(snap.scene_date)} | Cloud: ${snap.scene_cloud_cover_pct}%</div>`
+         <div class="sfa-metric-sub" style="color:var(--sfa-muted);font-weight:400;">${escapeHtml(snap.scene_id)} | Date: ${escapeHtml(snap.scene_date)} | Cloud: ${snap.scene_cloud_cover_pct}%</div>`
       : "";
 
     const warns = (res.field_warnings || []).concat(
@@ -491,74 +686,162 @@
     const stressMsgs = (res.stress_adjustments || []).map((a) => a.message);
 
     resBox.innerHTML = `
-      <div class="info-box">${escapeHtml(res.calibration_note)}</div>
-      ${warns.map((w) => `<div class="warn-box">${escapeHtml(w)}</div>`).join("")}
-      <div class="grid-4" style="margin:12px 0;">
-        <div class="metric-card">
-          <div class="metric-label">Field Area & District</div>
-          <div class="metric-value">${Number(res.field_area_acres).toFixed(2)} ac</div>
-          <div class="metric-sub">${escapeHtml(res.district)} (${Number(res.field_area_ha).toFixed(2)} ha)</div>
+      <div class="sfa-info-box"><strong>${escapeHtml(cropInfo.summaryText)}</strong></div>
+      <div class="sfa-info-box">${escapeHtml(res.calibration_note)}</div>
+      ${warns.map((w) => `<div class="sfa-warning-box">${escapeHtml(w)}</div>`).join("")}
+
+      <div class="sfa-grid-4" style="margin:0.85rem 0;">
+        <div class="sfa-metric">
+          <div class="sfa-metric-label">${isUr ? "شناخت شدہ فصل" : "Parcel Crop Scope"}</div>
+          <div class="sfa-metric-val">${escapeHtml(cropInfo.cropTitle)}</div>
+          <div class="sfa-metric-sub">${escapeHtml(cropInfo.cropSub)}</div>
         </div>
-        <div class="metric-card">
-          <div class="metric-label">Field Yield (maunds/acre)</div>
-          <div class="metric-value">${Number(res.field_yield_maunds_acre).toFixed(1)} md/ac</div>
-          <div class="metric-sub">${Number(res.vigor_adjustment_applied_pct) >= 0 ? "+" : ""}${Number(res.vigor_adjustment_applied_pct).toFixed(1)}% NDVI adj</div>
+        <div class="sfa-metric">
+          <div class="sfa-metric-label">${isUr ? "منتخب رقبہ اور ضلع" : "Field Area & District"}</div>
+          <div class="sfa-metric-val">${areaAc.toFixed(2)} ac</div>
+          <div class="sfa-metric-sub">${escapeHtml(distName)} (${areaHa.toFixed(2)} ha)</div>
         </div>
-        <div class="metric-card">
-          <div class="metric-label">Field Yield (t/ha)</div>
-          <div class="metric-value">${Number(res.field_yield_t_ha).toFixed(2)} t/ha</div>
-          <div class="metric-sub">Baseline: ${Number(res.district_baseline_t_ha).toFixed(2)} t/ha</div>
+        <div class="sfa-metric">
+          <div class="sfa-metric-label">${isUr ? "متوقع پیداوار (من/ایکڑ)" : "Field Yield (maunds/acre)"}</div>
+          <div class="sfa-metric-val">${Number(res.field_yield_maunds_acre).toFixed(1)} md/ac</div>
+          <div class="sfa-metric-sub">${Number(res.vigor_adjustment_applied_pct) >= 0 ? "+" : ""}${Number(res.vigor_adjustment_applied_pct).toFixed(1)}% NDVI adj</div>
         </div>
-        <div class="metric-card">
-          <div class="metric-label">Total Expected Harvest</div>
-          <div class="metric-value">${Number(res.total_expected_maunds).toFixed(0)} md</div>
-          <div class="metric-sub">${Number(res.total_expected_tonnes).toFixed(2)} tonnes</div>
+        <div class="sfa-metric">
+          <div class="sfa-metric-label">${isUr ? "کل متوقع پیداوار" : "Total Expected Harvest"}</div>
+          <div class="sfa-metric-val">${Number(res.total_expected_maunds).toFixed(0)} md</div>
+          <div class="sfa-metric-sub">${Number(res.total_expected_tonnes).toFixed(2)} t (${Number(res.field_yield_t_ha).toFixed(2)} t/ha)</div>
         </div>
       </div>
-      <div class="grid-2" style="margin-top:10px;">
+
+      <div class="sfa-grid-2" style="margin-top:0.75rem;">
         <div>${imgHtml}</div>
         <div>
-          <div class="metric-card" style="margin-bottom:10px;">
-            <div class="metric-label">10 m Sentinel-2 NDVI Comparison</div>
-            <div class="metric-sub"><strong>Plot Mean NDVI:</strong> ${snap.plot_ndvi_mean != null ? Number(snap.plot_ndvi_mean).toFixed(3) : "N/A"}</div>
-            <div class="metric-sub"><strong>Surrounding Cropland NDVI:</strong> ${snap.surrounding_cropland_ndvi_mean != null ? Number(snap.surrounding_cropland_ndvi_mean).toFixed(3) : "N/A"}</div>
-            <div class="metric-sub" style="margin-top:6px;">
-              <strong>Range:</strong> ${Number(res.field_range_t_ha[0]).toFixed(2)}–${Number(res.field_range_t_ha[1]).toFixed(2)} t/ha
-              (${Number(res.field_range_maunds_acre[0]).toFixed(1)}–${Number(res.field_range_maunds_acre[1]).toFixed(1)} md/ac)
+          <div class="sfa-grid-2" style="margin-bottom:0.65rem;">
+            <div class="sfa-metric">
+              <div class="sfa-metric-label">${isUr ? "منتخب کھیت NDVI" : "Plot Mean NDVI"}</div>
+              <div class="sfa-metric-val">${snap.plot_ndvi_mean != null ? Number(snap.plot_ndvi_mean).toFixed(3) : "N/A"}</div>
+            </div>
+            <div class="sfa-metric">
+              <div class="sfa-metric-label">${isUr ? "قریبی کھیت NDVI" : "Surrounding Cropland NDVI"}</div>
+              <div class="sfa-metric-val">${snap.surrounding_cropland_ndvi_mean != null ? Number(snap.surrounding_cropland_ndvi_mean).toFixed(3) : "N/A"}</div>
             </div>
           </div>
-          ${stressMsgs.map((m) => `<div class="warn-box">${escapeHtml(m)}</div>`).join("")}
+          <div class="chart-box">
+            <canvas id="chart-yield" height="170"></canvas>
+          </div>
+          <div class="sfa-metric-sub" style="color:var(--sfa-muted);margin-top:0.4rem;">
+            ${isUr ? "ممکنہ حد" : "Uncertainty range"}: ${Number(res.field_range_t_ha[0]).toFixed(2)}–${Number(res.field_range_t_ha[1]).toFixed(2)} t/ha
+            (${Number(res.field_range_maunds_acre[0]).toFixed(1)}–${Number(res.field_range_maunds_acre[1]).toFixed(1)} md/ac)
+          </div>
+          ${stressMsgs.map((m) => `<div class="sfa-warning-box">${escapeHtml(m)}</div>`).join("")}
         </div>
       </div>
     `;
+
+    destroyChart("yield");
+    const ctx = document.getElementById("chart-yield");
+    if (ctx && window.Chart) {
+      state.charts["yield"] = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: [
+            isUr ? "ضلعی بنیادی اندازہ" : "District Baseline (t/ha)",
+            isUr ? "منتخب زمین کا اندازہ" : "Calibrated Field (t/ha)",
+          ],
+          datasets: [{
+            data: [Number(res.district_baseline_t_ha), Number(res.field_yield_t_ha)],
+            backgroundColor: ["#6E7B71", "#1F5130"],
+            borderRadius: 4,
+          }],
+        },
+        options: {
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true } },
+        },
+      });
+    }
   }
 
   async function searchPlace() {
     const q = document.getElementById("map-search").value.trim();
+    const listBox = document.getElementById("map-search-results");
     const status = document.getElementById("map-place-status");
+    listBox.classList.add("hidden");
+    listBox.innerHTML = "";
     if (!q) return;
-    status.className = "info-box";
-    status.textContent = "Searching...";
+
+    status.className = "sfa-info-box";
+    status.textContent = state.lang === "ur" ? "تلاش جاری ہے..." : "Searching Punjab places...";
     status.classList.remove("hidden");
+
     try {
-      for (const query of [`${q}, Punjab, Pakistan`, `${q}, Pakistan`]) {
-        const resp = await fetch(
-          `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query)}&format=json&limit=1`
+      const resp = await fetch(
+        `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(q + ", Punjab, Pakistan")}&countrycodes=pk&format=json&limit=6`
+      );
+      let hits = await resp.json();
+      if (!hits || !hits.length) {
+        const resp2 = await fetch(
+          `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(q + ", Pakistan")}&countrycodes=pk&format=json&limit=6`
         );
-        const hits = await resp.json();
-        if (hits && hits.length > 0) {
-          const hit = hits[0];
-          state.map.setView([parseFloat(hit.lat), parseFloat(hit.lon)], 14);
-          status.textContent = `Centered on: ${hit.display_name}`;
-          return;
-        }
+        hits = await resp2.json();
       }
-      status.className = "warn-box";
-      status.textContent = "Location not found. Try a nearby town or tehsil name.";
+      if (!hits || !hits.length) {
+        status.className = "sfa-warning-box";
+        status.textContent = "Location not found. Try a nearby village, chak number, or tehsil name.";
+        return;
+      }
+
+      const first = hits[0];
+      state.map.setView([parseFloat(first.lat), parseFloat(first.lon)], 16);
+      status.textContent = `Centered on: ${first.display_name}`;
+
+      if (hits.length > 1) {
+        listBox.innerHTML = hits
+          .map(
+            (h) =>
+              `<button class="sfa-search-item" type="button" data-lat="${h.lat}" data-lon="${h.lon}" data-name="${escapeHtml(h.display_name)}">${escapeHtml(h.display_name)}</button>`
+          )
+          .join("");
+        listBox.querySelectorAll(".sfa-search-item").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const lat = parseFloat(btn.dataset.lat);
+            const lon = parseFloat(btn.dataset.lon);
+            state.map.setView([lat, lon], 16);
+            status.textContent = `Centered on: ${btn.dataset.name}`;
+            listBox.classList.add("hidden");
+          });
+        });
+        listBox.classList.remove("hidden");
+      }
     } catch (err) {
-      status.className = "err-box";
+      status.className = "sfa-warning-box";
       status.textContent = `Search error: ${err.message}`;
     }
+  }
+
+  function locateUserGps() {
+    const status = document.getElementById("map-place-status");
+    if (!navigator.geolocation) {
+      status.className = "sfa-warning-box";
+      status.textContent = "GPS geolocation is not supported in this browser.";
+      status.classList.remove("hidden");
+      return;
+    }
+    status.className = "sfa-info-box";
+    status.textContent = "Detecting your GPS location...";
+    status.classList.remove("hidden");
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const { latitude, longitude } = pos.coords;
+        state.map.setView([latitude, longitude], 17);
+        status.textContent = `Centered on your GPS (${latitude.toFixed(5)}, ${longitude.toFixed(5)}).`;
+      },
+      (err) => {
+        status.className = "sfa-warning-box";
+        status.textContent = `Could not get GPS (${err.message}). Use Search or Small Area dropdown instead.`;
+      },
+      { enableHighAccuracy: true, timeout: 10000 }
+    );
   }
 
   async function analyzeDisease() {
@@ -591,31 +874,49 @@
         state.detectedDisease = null;
         state.diseaseConfidence = null;
       }
+      updateContextBanner();
       document.getElementById("fert-disease-lbl").textContent =
         `Include active detected disease feedback (${state.detectedDisease || "None"})`;
-
-      const top3 = (res.top_predictions || [])
-        .map(
-          (item) => `
-          <div class="bar-row">
-            <div class="bar-label"><span>${escapeHtml(item.display_name)}</span><span>${(item.confidence * 100).toFixed(1)}%</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:${(item.confidence * 100).toFixed(1)}%"></div></div>
-          </div>`
-        )
-        .join("");
 
       const tr = res.treatment || {};
       const prevList = (tr.cultural_and_preventive || []).map((p) => `<li>${escapeHtml(p)}</li>`).join("");
 
       out.innerHTML = res.is_uncertain
-        ? `<div class="warn-box"><strong>Low Confidence</strong><br/>${escapeHtml(res.fallback_message)}</div>${top3}`
-        : `<div class="info-box"><strong>${escapeHtml(tr.display_name)}</strong> (${(res.confidence * 100).toFixed(1)}%)<br/><small>Agent: ${escapeHtml(tr.pathogen || "-")}</small></div>
-           ${res.healthy_caution_note ? `<div class="warn-box">${escapeHtml(res.healthy_caution_note)}</div>` : ""}
-           ${top3}
-           <p><strong>Symptoms:</strong> ${escapeHtml(tr.symptoms || "")}</p>
-           <p><strong>Guidance:</strong> ${escapeHtml(tr.treatment_guidance || "")}</p>
+        ? `<div class="sfa-warning-box"><strong>Low Confidence — Consult an Expert</strong><br/>${escapeHtml(res.fallback_message)}</div>
+           <div class="chart-box"><canvas id="chart-disease" height="160"></canvas></div>`
+        : `<div class="sfa-card" style="margin-bottom:0.65rem;">
+             <div class="sfa-card-title">${escapeHtml(tr.display_name)} (${(res.confidence * 100).toFixed(1)}%)</div>
+             <div class="sfa-metric-sub" style="color:var(--sfa-muted);font-weight:400;">Agent: ${escapeHtml(tr.pathogen || "-")}</div>
+           </div>
+           ${res.healthy_caution_note ? `<div class="sfa-info-box">${escapeHtml(res.healthy_caution_note)}</div>` : ""}
+           <div class="chart-box"><canvas id="chart-disease" height="160"></canvas></div>
+           <p style="margin-top:0.75rem;"><strong>Symptoms:</strong> ${escapeHtml(tr.symptoms || "")}</p>
+           <p><strong>Management Guidance:</strong> ${escapeHtml(tr.treatment_guidance || "")}</p>
            ${prevList ? `<ul>${prevList}</ul>` : ""}`;
+
       resWrap.classList.remove("hidden");
+
+      const top3 = res.top_predictions || [];
+      destroyChart("disease");
+      const ctx = document.getElementById("chart-disease");
+      if (ctx && top3.length && window.Chart) {
+        state.charts["disease"] = new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels: top3.map((i) => i.display_name),
+            datasets: [{
+              data: top3.map((i) => Number((i.confidence * 100).toFixed(1))),
+              backgroundColor: ["#1F5130", "#C9A227", "#6E7B71"],
+              borderRadius: 4,
+            }],
+          },
+          options: {
+            indexAxis: "y",
+            plugins: { legend: { display: false } },
+            scales: { x: { min: 0, max: 100 } },
+          },
+        });
+      }
     } catch (err) {
       errBox.textContent = err.message;
       errBox.classList.remove("hidden");
@@ -641,9 +942,7 @@
     wrap.innerHTML = `<table><thead><tr><th>Date</th><th>Tmin (°C)</th><th>Tmax (°C)</th><th>Rain (mm)</th><th>Humidity (%)</th></tr></thead><tbody>${rows}</tbody></table>`;
     wrap.querySelectorAll("input").forEach((inp) => {
       inp.addEventListener("change", () => {
-        const i = Number(inp.dataset.f);
-        const k = inp.dataset.k;
-        state.forecastDays[i][k] = Number(inp.value);
+        state.forecastDays[Number(inp.dataset.f)][inp.dataset.k] = Number(inp.value);
       });
     });
   }
@@ -685,24 +984,61 @@
         }),
       });
       state.waterStress = res.water_stress_level || "none";
-      const balRows = (res.daily_balance || [])
-        .map(
-          (b) => `<tr><td>${escapeHtml(b.date)}</td><td>${Number(b.et0_mm).toFixed(1)}</td><td>${Number(b.etc_mm).toFixed(1)}</td><td>${Number(b.rainfall_mm).toFixed(1)}</td><td>${Number(b.depletion_mm).toFixed(1)}</td><td>${Number(b.raw_threshold_mm).toFixed(1)}</td></tr>`
-        )
-        .join("");
+      state.humidityWarning = res.disease_risk_warning || null;
+      updateContextBanner();
+
+      const bal = res.daily_balance || [];
       resBox.innerHTML = `
-        <div class="info-box"><strong>${escapeHtml(res.headline)}</strong><br/>${escapeHtml(res.explanation)}</div>
-        <div class="grid-4">
-          <div class="metric-card"><div class="metric-label">Recommended Depth</div><div class="metric-value">${Number(res.recommended_depth_mm).toFixed(0)} mm</div></div>
-          <div class="metric-card"><div class="metric-label">Current Depletion</div><div class="metric-value">${Number(res.starting_depletion_mm).toFixed(1)} mm</div></div>
-          <div class="metric-card"><div class="metric-label">RAW Threshold</div><div class="metric-value">${Number(res.raw_threshold_mm).toFixed(1)} mm</div></div>
-          <div class="metric-card"><div class="metric-label">7-Day Rain</div><div class="metric-value">${Number(res.forecast_total_rain_mm).toFixed(1)} mm</div></div>
+        <div class="sfa-card" style="margin-top:0.85rem;">
+          <div class="sfa-card-title">${escapeHtml(res.headline)}</div>
+          <p class="sfa-card-desc">${escapeHtml(res.explanation)}</p>
+          <div class="sfa-card-status">Stage: ${escapeHtml(res.growth_stage?.stage_name)} (Kc = ${res.growth_stage?.kc}) | Water Stress: ${escapeHtml(res.water_stress_level)}</div>
         </div>
-        ${res.critical_stage_alert ? `<div class="info-box">${escapeHtml(res.critical_stage_alert)}</div>` : ""}
-        ${res.disease_risk_warning ? `<div class="warn-box">${escapeHtml(res.disease_risk_warning)}</div>` : ""}
-        <table><thead><tr><th>Date</th><th>ET0</th><th>ETc</th><th>Rain</th><th>Depletion</th><th>RAW</th></tr></thead><tbody>${balRows}</tbody></table>
+        <div class="sfa-grid-4">
+          <div class="sfa-metric"><div class="sfa-metric-label">Recommended Depth</div><div class="sfa-metric-val">${Number(res.recommended_depth_mm).toFixed(0)} mm</div></div>
+          <div class="sfa-metric"><div class="sfa-metric-label">Current Depletion</div><div class="sfa-metric-val">${Number(res.starting_depletion_mm).toFixed(1)} mm</div></div>
+          <div class="sfa-metric"><div class="sfa-metric-label">RAW Threshold</div><div class="sfa-metric-val">${Number(res.raw_threshold_mm).toFixed(1)} mm</div></div>
+          <div class="sfa-metric"><div class="sfa-metric-label">7-Day Rain</div><div class="sfa-metric-val">${Number(res.forecast_total_rain_mm).toFixed(1)} mm</div></div>
+        </div>
+        ${res.critical_stage_alert ? `<div class="sfa-info-box">${escapeHtml(res.critical_stage_alert)}</div>` : ""}
+        ${res.disease_risk_warning ? `<div class="sfa-warning-box">${escapeHtml(res.disease_risk_warning)}</div>` : ""}
+        <div class="chart-box"><canvas id="chart-irrigation" height="140"></canvas></div>
       `;
       resBox.classList.remove("hidden");
+
+      destroyChart("irrigation");
+      const ctx = document.getElementById("chart-irrigation");
+      if (ctx && bal.length && window.Chart) {
+        state.charts["irrigation"] = new Chart(ctx, {
+          type: "line",
+          data: {
+            labels: bal.map((b) => b.date),
+            datasets: [
+              {
+                label: "Soil Depletion (mm)",
+                data: bal.map((b) => Number(b.depletion_mm)),
+                borderColor: "#1F5130",
+                backgroundColor: "rgba(31,81,48,0.08)",
+                tension: 0.25,
+              },
+              {
+                label: "RAW Trigger (mm)",
+                data: bal.map((b) => Number(b.raw_threshold_mm)),
+                borderColor: "#A63A3A",
+                borderDash: [5, 4],
+                pointRadius: 0,
+              },
+              {
+                type: "bar",
+                label: "Rainfall (mm)",
+                data: bal.map((b) => Number(b.rainfall_mm)),
+                backgroundColor: "rgba(201,162,39,0.65)",
+              },
+            ],
+          },
+          options: { scales: { y: { beginAtZero: true } } },
+        });
+      }
     } catch (err) {
       errBox.textContent = err.message;
       errBox.classList.remove("hidden");
@@ -735,17 +1071,37 @@
       const p = res.fertilizer_products;
       const sched = (res.split_application_schedule || []).map((s) => `<li>${escapeHtml(s)}</li>`).join("");
       resBox.innerHTML = `
-        ${res.disease_nitrogen_note ? `<div class="warn-box">${escapeHtml(res.disease_nitrogen_note)}</div>` : ""}
-        ${(res.ph_warnings || []).map((w) => `<div class="warn-box">${escapeHtml(w)}</div>`).join("")}
-        <div class="info-box">${escapeHtml(res.previous_crop_note)}</div>
-        <div class="grid-3">
-          <div class="metric-card"><div class="metric-label">${escapeHtml(p.DAP.name)}</div><div class="metric-value">${Number(p.DAP.total_bags).toFixed(1)} bags</div><div class="metric-sub">${Number(p.DAP.kg_per_acre).toFixed(1)} kg/acre</div></div>
-          <div class="metric-card"><div class="metric-label">${escapeHtml(p.Urea.name)}</div><div class="metric-value">${Number(p.Urea.total_bags).toFixed(1)} bags</div><div class="metric-sub">${Number(p.Urea.kg_per_acre).toFixed(1)} kg/acre</div></div>
-          <div class="metric-card"><div class="metric-label">${escapeHtml(p.SOP.name)}</div><div class="metric-value">${Number(p.SOP.total_bags).toFixed(1)} bags</div><div class="metric-sub">${Number(p.SOP.kg_per_acre).toFixed(1)} kg/acre</div></div>
+        ${res.disease_nitrogen_note ? `<div class="sfa-warning-box">${escapeHtml(res.disease_nitrogen_note)}</div>` : ""}
+        ${(res.ph_warnings || []).map((w) => `<div class="sfa-warning-box">${escapeHtml(w)}</div>`).join("")}
+        <div class="sfa-info-box">${escapeHtml(res.previous_crop_note)}</div>
+        <div class="sfa-grid-3">
+          <div class="sfa-metric"><div class="sfa-metric-label">${escapeHtml(p.DAP.name)}</div><div class="sfa-metric-val">${Number(p.DAP.total_bags).toFixed(1)} bags</div><div class="sfa-metric-sub">${Number(p.DAP.kg_per_acre).toFixed(1)} kg/acre</div></div>
+          <div class="sfa-metric"><div class="sfa-metric-label">${escapeHtml(p.Urea.name)}</div><div class="sfa-metric-val">${Number(p.Urea.total_bags).toFixed(1)} bags</div><div class="sfa-metric-sub">${Number(p.Urea.kg_per_acre).toFixed(1)} kg/acre</div></div>
+          <div class="sfa-metric"><div class="sfa-metric-label">${escapeHtml(p.SOP.name)}</div><div class="sfa-metric-val">${Number(p.SOP.total_bags).toFixed(1)} bags</div><div class="sfa-metric-sub">${Number(p.SOP.kg_per_acre).toFixed(1)} kg/acre</div></div>
         </div>
+        <div class="chart-box"><canvas id="chart-fertilizer" height="130"></canvas></div>
+        <h3>Split Application Schedule</h3>
         <ul>${sched}</ul>
       `;
       resBox.classList.remove("hidden");
+
+      destroyChart("fertilizer");
+      const ctx = document.getElementById("chart-fertilizer");
+      if (ctx && window.Chart) {
+        state.charts["fertilizer"] = new Chart(ctx, {
+          type: "bar",
+          data: {
+            labels: [p.DAP.name, p.Urea.name, p.SOP.name],
+            datasets: [{
+              label: `50 kg Bags (${res.area_acres} acres)`,
+              data: [Number(p.DAP.total_bags), Number(p.Urea.total_bags), Number(p.SOP.total_bags)],
+              backgroundColor: ["#1F5130", "#C9A227", "#6E7B71"],
+              borderRadius: 4,
+            }],
+          },
+          options: { scales: { y: { beginAtZero: true } } },
+        });
+      }
     } catch (err) {
       errBox.textContent = err.message;
       errBox.classList.remove("hidden");
@@ -753,26 +1109,60 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    populate36Districts();
+    populateMapLocations();
     renderForecastTable();
     loadSystemInfo();
 
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
+    document.getElementById("btn-mobile-menu").addEventListener("click", () => {
+      document.getElementById("sfa-sidebar").classList.toggle("open");
+    });
+    document.querySelectorAll(".sfa-nav-btn").forEach((btn) => {
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
     document.querySelectorAll("[data-jump]").forEach((btn) => {
       btn.addEventListener("click", () => switchTab(btn.dataset.jump));
     });
-    document.getElementById("btn-lang").addEventListener("click", () => {
-      state.lang = state.lang === "en" ? "ur" : "en";
+    document.getElementById("lang-en").addEventListener("click", () => {
+      state.lang = "en";
       applyLanguage();
       loadSystemInfo();
     });
+    document.getElementById("lang-ur").addEventListener("click", () => {
+      state.lang = "ur";
+      applyLanguage();
+      loadSystemInfo();
+    });
+    document.getElementById("sidebar-district").addEventListener("change", (e) => {
+      const hit = state.districts.find((d) => d.id === e.target.value);
+      if (hit) {
+        document.getElementById("irr-district").value = hit.id;
+        if (PUNJAB_36_COORDS[hit.name_en]) {
+          document.getElementById("map-district").value = hit.name_en;
+          if (state.map) state.map.setView(PUNJAB_36_COORDS[hit.name_en], 13);
+        }
+      }
+    });
     document.getElementById("map-district").addEventListener("change", (e) => {
       const coords = PUNJAB_36_COORDS[e.target.value];
-      if (coords && state.map) state.map.setView(coords, 12);
+      if (coords && state.map) state.map.setView(coords, 13);
+    });
+    document.getElementById("map-subarea").addEventListener("change", (e) => {
+      if (!e.target.value || !state.map) return;
+      const [lat, lon] = e.target.value.split(",").map(Number);
+      state.map.setView([lat, lon], 15);
+      const status = document.getElementById("map-place-status");
+      status.className = "sfa-info-box";
+      status.textContent = `Zoomed into ${e.target.options[e.target.selectedIndex].text}. Zoom in closer or click Freehand Draw to trace your field.`;
+      status.classList.remove("hidden");
+    });
+    document.getElementById("map-search").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        searchPlace();
+      }
     });
     document.getElementById("btn-find-place").addEventListener("click", searchPlace);
+    document.getElementById("btn-gps-locate").addEventListener("click", locateUserGps);
     document.getElementById("btn-refresh-yield").addEventListener("click", runFieldPrediction);
     document.getElementById("btn-analyze-leaf").addEventListener("click", analyzeDisease);
     document.getElementById("btn-fetch-weather").addEventListener("click", fetchLiveWeather);
