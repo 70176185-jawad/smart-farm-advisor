@@ -479,8 +479,8 @@
         circle: false,
         circlemarker: false,
         marker: false,
-        polygon: { allowIntersection: false, shapeOptions: { color: "#1F5130" } },
-        rectangle: { shapeOptions: { color: "#1F5130" } },
+        polygon: { allowIntersection: false, shapeOptions: { color: "#111827" } },
+        rectangle: { shapeOptions: { color: "#111827" } },
       },
     });
     map.addControl(drawControl);
@@ -557,7 +557,7 @@
       const rect = map.getContainer().getBoundingClientRect();
       lastPx = L.point(p.clientX - rect.left, p.clientY - rect.top);
       latlngs = [map.containerPointToLatLng(lastPx)];
-      preview = L.polyline(latlngs, { color: "#C9A227", weight: 3, dashArray: "6,4" }).addTo(map);
+      preview = L.polyline(latlngs, { color: "#111827", weight: 3, dashArray: "6,4" }).addTo(map);
     }
 
     function move(ev) {
@@ -578,7 +578,7 @@
       const pts = latlngs.slice();
       setMode(false);
       if (pts.length < 3) return;
-      const poly = L.polygon(pts, { color: "#1F5130", weight: 3, fillColor: "#C9A227", fillOpacity: 0.25 });
+      const poly = L.polygon(pts, { color: "#111827", weight: 3, fillColor: "#FFFFFF", fillOpacity: 0.2 });
       drawnItems.clearLayers();
       drawnItems.addLayer(poly);
       state.activeRing = pts.map((ll) => [ll.lng, ll.lat]);
@@ -750,8 +750,8 @@
           ],
           datasets: [{
             data: [Number(res.district_baseline_t_ha), Number(res.field_yield_t_ha)],
-            backgroundColor: ["#6E7B71", "#1F5130"],
-            borderRadius: 4,
+            backgroundColor: ["#9CA3AF", "#111827"],
+            borderRadius: 2,
           }],
         },
         options: {
@@ -906,8 +906,8 @@
             labels: top3.map((i) => i.display_name),
             datasets: [{
               data: top3.map((i) => Number((i.confidence * 100).toFixed(1))),
-              backgroundColor: ["#1F5130", "#C9A227", "#6E7B71"],
-              borderRadius: 4,
+              backgroundColor: ["#111827", "#4B5563", "#9CA3AF"],
+              borderRadius: 2,
             }],
           },
           options: {
@@ -1017,14 +1017,14 @@
               {
                 label: "Soil Depletion (mm)",
                 data: bal.map((b) => Number(b.depletion_mm)),
-                borderColor: "#1F5130",
-                backgroundColor: "rgba(31,81,48,0.08)",
-                tension: 0.25,
+                borderColor: "#111827",
+                backgroundColor: "rgba(17,24,39,0.06)",
+                tension: 0.15,
               },
               {
                 label: "RAW Trigger (mm)",
                 data: bal.map((b) => Number(b.raw_threshold_mm)),
-                borderColor: "#A63A3A",
+                borderColor: "#6B7280",
                 borderDash: [5, 4],
                 pointRadius: 0,
               },
@@ -1032,7 +1032,7 @@
                 type: "bar",
                 label: "Rainfall (mm)",
                 data: bal.map((b) => Number(b.rainfall_mm)),
-                backgroundColor: "rgba(201,162,39,0.65)",
+                backgroundColor: "#D1D5DB",
               },
             ],
           },
@@ -1095,8 +1095,8 @@
             datasets: [{
               label: `50 kg Bags (${res.area_acres} acres)`,
               data: [Number(p.DAP.total_bags), Number(p.Urea.total_bags), Number(p.SOP.total_bags)],
-              backgroundColor: ["#1F5130", "#C9A227", "#6E7B71"],
-              borderRadius: 4,
+              backgroundColor: ["#111827", "#4B5563", "#9CA3AF"],
+              borderRadius: 2,
             }],
           },
           options: { scales: { y: { beginAtZero: true } } },
