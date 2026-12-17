@@ -159,7 +159,10 @@
       btn_fetch_wx: "Preview 7-Day Weather Table",
       btn_run_irr: "Get Irrigation Plan",
       fert_title: "Soil-Test Fertilizer Recommender",
-      fert_desc: "Enter soil lab test values to calculate wheat nutrient targets and practical 50 kg bags of DAP, Urea, and SOP.",
+      fert_desc: "Enter your soil lab report OR pick a Punjab soil type to get exact DAP, Urea, and SOP bags per stage and cost estimate.",
+      lbl_fert_preset: "Soil Profile (Lab or Preset)",
+      lbl_fert_sowing: "Wheat Sowing Timing",
+      fert_prices_sum: "Optional: Local Bag Prices (PKR per 50 kg bag)",
       lbl_om: "Organic Matter (%)",
       lbl_p: "Olsen Phosphorus (ppm)",
       lbl_k: "Exchangeable K (ppm)",
@@ -226,7 +229,10 @@
       btn_fetch_wx: "7 دن کا موسم دیکھیں",
       btn_run_irr: "آبپاشی کا منصوبہ بنائیں",
       fert_title: "زمین کے ٹیسٹ کے مطابق کھاد کا منصوبہ",
-      fert_desc: "مٹی کی رپورٹ درج کریں تاکہ ڈی اے پی، یوریا اور پوٹاش کے تھیلوں کی درست تعداد معلوم ہو سکے۔",
+      fert_desc: "مٹی کی لیب رپورٹ درج کریں یا پنجاب کی زمین کی قسم منتخب کریں تاکہ ہر مرحلے کے تھیلے اور خرچ کا تخمینہ ملے۔",
+      lbl_fert_preset: "زمین کی قسم (لیب رپورٹ یا اندازہ)",
+      lbl_fert_sowing: "گندم کی کاشت کا وقت",
+      fert_prices_sum: "اختیاری: مقامی کھاد کی قیمت (روپے فی 50 کلو تھیلا)",
       lbl_om: "نامیاتی مادہ (%)",
       lbl_p: "فاسفورس — اولسن P (ppm)",
       lbl_k: "پوٹاشیم K (ppm)",
@@ -1221,11 +1227,20 @@
     }
   }
 
+  const SOIL_PRESETS_VALUES = {
+    weak_sandy: { om: 0.55, p: 4.5, k: 70, ph: 8.0 },
+    medium_loam: { om: 0.75, p: 6.5, k: 110, ph: 8.1 },
+    fertile_clay: { om: 1.15, p: 11.0, k: 170, ph: 7.8 },
+    kallar_alkaline: { om: 0.50, p: 4.0, k: 95, ph: 8.6 },
+  };
+
   async function runFertilizer() {
     const errBox = document.getElementById("fert-error");
     const resBox = document.getElementById("fert-results");
+    const isUr = state.lang === "ur";
     errBox.classList.add("hidden");
     const applyDis = document.getElementById("fert-apply-disease").checked;
+    const presetVal = document.getElementById("fert-preset").value || null;
     try {
       const res = await apiFetch("/api/v1/fertilizer/recommend", {
         method: "POST",
@@ -1235,6 +1250,11 @@
           olsen_p_ppm: Number(document.getElementById("fert-p").value),
           exchangeable_k_ppm: Number(document.getElementById("fert-k").value),
           soil_ph: Number(document.getElementById("fert-ph").value),
+          soil_preset: presetVal,
+          sowing_timing: document.getElementById("fert-sowing").value || "timely",
+          dap_price_pkr: Number(document.getElementById("fert-price-dap").value || 12200),
+          urea_price_pkr: Number(document.getElementById("fert-price-urea").value || 4600),
+          sop_price_pkr: Number(document.getElementById("fert-price-sop").value || 11500),
           farming_system: document.getElementById("fert-sys").value,
           previous_crop: document.getElementById("fert-prev").value,
           area_value: Number(document.getElementById("fert-area").value),
@@ -1245,19 +1265,77 @@
         }),
       });
       const p = res.fertilizer_products;
-      const sched = (res.split_application_schedule || []).map((s) => `<li>${escapeHtml(s)}</li>`).join("");
+      const ss = res.soil_status || {};
+      const cost = res.cost_estimate_pkr || {};
+      const stages = res.stage_bag_plan || [];
+      const checklist = (res.farmer_checklist || []).map((c) => `<li>${escapeHtml(c)}</li>`).join("");
+      const stageRows = stages
+        .map(
+          (st) => `
+          <tr>
+            <td style="text-align:start;font-weight:600;">${escapeHtml(st.stage)}</td>
+            <td>${Number(st.dap_bags).toFixed(1)} (${Number(st.dap_kg).toFixed(0)} kg)</td>
+            <td>${Number(st.urea_bags).toFixed(1)} (${Number(st.urea_kg).toFixed(0)} kg)</td>
+            <td>${Number(st.sop_bags).toFixed(1)} (${Number(st.sop_kg).toFixed(0)} kg)</td>
+            <td style="text-align:start;">${escapeHtml(st.note)}</td>
+          </tr>`
+        )
+        .join("");
+
+      const bagLbl = isUr ? "تھیلے" : "bags";
+      const buyLbl = isUr ? "خریدیں" : "Buy";
+
       resBox.innerHTML = `
+        <div class="sfa-info-box" style="margin-top:0.85rem;">
+          <strong>${isUr ? "زمین کی غذائی حالت" : "Soil Nutrient Status"}:</strong>
+          N: <strong>${escapeHtml(ss.nitrogen_label || ss.nitrogen)}</strong> &nbsp;|&nbsp;
+          P: <strong>${escapeHtml(ss.phosphorus_label || ss.phosphorus)}</strong> &nbsp;|&nbsp;
+          K: <strong>${escapeHtml(ss.potassium_label || ss.potassium)}</strong> &nbsp;|&nbsp;
+          pH: <strong>${Number(ss.ph).toFixed(1)}</strong>
+          &nbsp;|&nbsp; <strong>${isUr ? "تخمینہ خرچ" : "Est. Cost"}:</strong> Rs ${Number(cost.total_pkr || 0).toLocaleString()}
+          (Rs ${Number(cost.per_acre_pkr || 0).toLocaleString()} / ${isUr ? "ایکڑ" : "acre"})
+        </div>
+        ${res.sowing_note ? `<div class="sfa-info-box">${escapeHtml(res.sowing_note)}</div>` : ""}
         ${res.disease_nitrogen_note ? `<div class="sfa-warning-box">${escapeHtml(res.disease_nitrogen_note)}</div>` : ""}
         ${(res.ph_warnings || []).map((w) => `<div class="sfa-warning-box">${escapeHtml(w)}</div>`).join("")}
+        ${res.micronutrient_note ? `<div class="sfa-info-box">${escapeHtml(res.micronutrient_note)}</div>` : ""}
         <div class="sfa-info-box">${escapeHtml(res.previous_crop_note)}</div>
-        <div class="sfa-grid-3">
-          <div class="sfa-metric"><div class="sfa-metric-label">${escapeHtml(p.DAP.name)}</div><div class="sfa-metric-val">${Number(p.DAP.total_bags).toFixed(1)} bags</div><div class="sfa-metric-sub">${Number(p.DAP.kg_per_acre).toFixed(1)} kg/acre</div></div>
-          <div class="sfa-metric"><div class="sfa-metric-label">${escapeHtml(p.Urea.name)}</div><div class="sfa-metric-val">${Number(p.Urea.total_bags).toFixed(1)} bags</div><div class="sfa-metric-sub">${Number(p.Urea.kg_per_acre).toFixed(1)} kg/acre</div></div>
-          <div class="sfa-metric"><div class="sfa-metric-label">${escapeHtml(p.SOP.name)}</div><div class="sfa-metric-val">${Number(p.SOP.total_bags).toFixed(1)} bags</div><div class="sfa-metric-sub">${Number(p.SOP.kg_per_acre).toFixed(1)} kg/acre</div></div>
+
+        <div class="sfa-grid-3" style="margin:0.75rem 0;">
+          <div class="sfa-metric">
+            <div class="sfa-metric-label">${escapeHtml(p.DAP.name)}</div>
+            <div class="sfa-metric-val">${buyLbl}: ${Number(p.DAP.rounded_bags_to_buy).toFixed(1)} ${bagLbl}</div>
+            <div class="sfa-metric-sub">${Number(p.DAP.kg_per_acre).toFixed(1)} kg/ac · Rs ${Number(p.DAP.estimated_cost_pkr || 0).toLocaleString()}</div>
+          </div>
+          <div class="sfa-metric">
+            <div class="sfa-metric-label">${escapeHtml(p.Urea.name)}</div>
+            <div class="sfa-metric-val">${buyLbl}: ${Number(p.Urea.rounded_bags_to_buy).toFixed(1)} ${bagLbl}</div>
+            <div class="sfa-metric-sub">${Number(p.Urea.kg_per_acre).toFixed(1)} kg/ac · Rs ${Number(p.Urea.estimated_cost_pkr || 0).toLocaleString()}</div>
+          </div>
+          <div class="sfa-metric">
+            <div class="sfa-metric-label">${escapeHtml(p.SOP.name)}</div>
+            <div class="sfa-metric-val">${buyLbl}: ${Number(p.SOP.rounded_bags_to_buy).toFixed(1)} ${bagLbl}</div>
+            <div class="sfa-metric-sub">${Number(p.SOP.kg_per_acre).toFixed(1)} kg/ac · Rs ${Number(p.SOP.estimated_cost_pkr || 0).toLocaleString()}</div>
+          </div>
         </div>
-        <div class="chart-box"><canvas id="chart-fertilizer" height="130"></canvas></div>
-        <h3>Split Application Schedule</h3>
-        <ul>${sched}</ul>
+
+        ${checklist ? `<div class="sfa-card"><div class="sfa-card-title">${isUr ? "کاشتکار کے لیے عملی ہدایات" : "Farmer Action Plan"}</div><ul style="margin:0.4rem 0 0;padding-inline-start:1.25rem;">${checklist}</ul></div>` : ""}
+
+        <h3>${isUr ? "مرحلہ وار کھاد کے تھیلے" : "Stage-by-Stage Bag Plan"} (${res.area_acres} ${isUr ? "ایکڑ" : "acres"})</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>${isUr ? "مرحلہ" : "Stage"}</th>
+              <th>DAP</th>
+              <th>${isUr ? "یوریا" : "Urea"}</th>
+              <th>SOP</th>
+              <th>${isUr ? "طریقہ" : "Application"}</th>
+            </tr>
+          </thead>
+          <tbody>${stageRows}</tbody>
+        </table>
+
+        <div class="chart-box"><canvas id="chart-fertilizer" height="125"></canvas></div>
       `;
       resBox.classList.remove("hidden");
 
@@ -1269,8 +1347,8 @@
           data: {
             labels: [p.DAP.name, p.Urea.name, p.SOP.name],
             datasets: [{
-              label: `50 kg Bags (${res.area_acres} acres)`,
-              data: [Number(p.DAP.total_bags), Number(p.Urea.total_bags), Number(p.SOP.total_bags)],
+              label: `${isUr ? "50 کلو تھیلے" : "50 kg Bags"} (${res.area_acres} ${isUr ? "ایکڑ" : "acres"})`,
+              data: [Number(p.DAP.rounded_bags_to_buy), Number(p.Urea.rounded_bags_to_buy), Number(p.SOP.rounded_bags_to_buy)],
               backgroundColor: ["#111827", "#4B5563", "#9CA3AF"],
               borderRadius: 2,
             }],
@@ -1362,6 +1440,19 @@
     });
     document.getElementById("btn-fetch-weather").addEventListener("click", fetchLiveWeather);
     document.getElementById("btn-run-irr").addEventListener("click", runIrrigation);
+    document.getElementById("fert-preset").addEventListener("change", (e) => {
+      const vals = SOIL_PRESETS_VALUES[e.target.value];
+      if (!vals) return;
+      document.getElementById("fert-om").value = vals.om;
+      document.getElementById("fert-p").value = vals.p;
+      document.getElementById("fert-k").value = vals.k;
+      document.getElementById("fert-ph").value = vals.ph;
+    });
+    ["fert-om", "fert-p", "fert-k", "fert-ph"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", () => {
+        document.getElementById("fert-preset").value = "";
+      });
+    });
     document.getElementById("btn-run-fert").addEventListener("click", runFertilizer);
   });
 })();
