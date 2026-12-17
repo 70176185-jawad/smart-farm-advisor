@@ -144,6 +144,7 @@
       lbl_det_disease: "Detected Leaf Disease",
       lbl_water_stress: "Water Stress Level",
       btn_refresh_yield: "Refresh Satellite Yield Forecast",
+      btn_predict_enter: "Predict Field Yield (Enter)",
       yield_empty: "No field drawn yet. Search your village/tehsil above or zoom in on Google Hybrid imagery, then click Freehand Draw (Move Cursor) and trace your field boundary.",
       irr_title: "FAO-56 Irrigation Advisor",
       irr_desc: "Calculate wheat crop water use (ET0 × Kc) and soil moisture balance using either live Open-Meteo or offline manual 7-day forecasts.",
@@ -205,6 +206,7 @@
       lbl_det_disease: "پتوں کی بیماری کی کیفیت",
       lbl_water_stress: "پانی کے دباؤ کی کیفیت",
       btn_refresh_yield: "تازہ ترین سیٹلائٹ پیشگوئی حاصل کریں",
+      btn_predict_enter: "پیداوار معلوم کریں (Enter)",
       yield_empty: "ابھی کوئی کھیت منتخب نہیں ہوا۔ اوپر گاؤں یا تحصیل تلاش کریں، پھر آزاد لکیر بٹن سے کھیت کی حد بنائیں۔",
       irr_title: "آبپاشی کی رہنمائی (FAO-56)",
       irr_desc: "گندم کی عمر، زمین کی قسم اور 7 دن کے موسم سے پانی کی ضرورت کا حساب لگائیں۔",
@@ -492,8 +494,27 @@
       drawnItems.addLayer(e.layer);
       const latlngs = e.layer.getLatLngs()[0] || [];
       if (latlngs.length < 3) return;
-      state.activeRing = latlngs.map((pt) => [pt.lng, pt.lat]);
-      runFieldPrediction();
+      onPolygonSelected(latlngs.map((pt) => [pt.lng, pt.lat]));
+    });
+
+    map.on(L.Draw.Event.EDITED, (e) => {
+      let updatedRing = null;
+      e.layers.eachLayer((layer) => {
+        const latlngs = layer.getLatLngs()[0] || [];
+        if (latlngs.length >= 3) {
+          updatedRing = latlngs.map((pt) => [pt.lng, pt.lat]);
+        }
+      });
+      if (updatedRing) onPolygonSelected(updatedRing);
+    });
+
+    map.on(L.Draw.Event.DELETED, () => {
+      if (drawnItems.getLayers().length === 0) {
+        state.activeRing = null;
+        document.getElementById("yield-ready-bar").classList.add("hidden");
+        document.getElementById("yield-results").classList.add("hidden");
+        document.getElementById("yield-empty").classList.remove("hidden");
+      }
     });
   }
 
@@ -581,8 +602,7 @@
       const poly = L.polygon(pts, { color: "#111827", weight: 3, fillColor: "#FFFFFF", fillOpacity: 0.2 });
       drawnItems.clearLayers();
       drawnItems.addLayer(poly);
-      state.activeRing = pts.map((ll) => [ll.lng, ll.lat]);
-      runFieldPrediction();
+      onPolygonSelected(pts.map((ll) => [ll.lng, ll.lat]));
     }
 
     const el = map.getContainer();
@@ -625,12 +645,30 @@
     };
   }
 
+  function onPolygonSelected(ring) {
+    state.activeRing = ring;
+    const isUr = state.lang === "ur";
+    document.getElementById("yield-empty").classList.add("hidden");
+    document.getElementById("yield-error").classList.add("hidden");
+    document.getElementById("yield-results").classList.add("hidden");
+    const readyText = document.getElementById("yield-ready-text");
+    readyText.innerHTML = isUr
+      ? "کھیت منتخب ہو گیا ہے۔ نتیجہ دیکھنے کے لیے <strong>Enter</strong> دبائیں یا بٹن پر کلک کریں۔"
+      : "Field selected. Press <strong>Enter</strong> or click to get crop &amp; yield result.";
+    const bar = document.getElementById("yield-ready-bar");
+    bar.classList.remove("hidden");
+    const btn = document.getElementById("btn-predict-selected");
+    if (btn) btn.focus({ preventScroll: true });
+  }
+
   async function runFieldPrediction() {
     if (!state.activeRing) return;
+    const readyBar = document.getElementById("yield-ready-bar");
     const emptyBox = document.getElementById("yield-empty");
     const loading = document.getElementById("yield-loading");
     const errBox = document.getElementById("yield-error");
     const resBox = document.getElementById("yield-results");
+    readyBar.classList.add("hidden");
     emptyBox.classList.add("hidden");
     loading.classList.remove("hidden");
     errBox.classList.add("hidden");
@@ -1163,7 +1201,18 @@
     });
     document.getElementById("btn-find-place").addEventListener("click", searchPlace);
     document.getElementById("btn-gps-locate").addEventListener("click", locateUserGps);
+    document.getElementById("btn-predict-selected").addEventListener("click", runFieldPrediction);
     document.getElementById("btn-refresh-yield").addEventListener("click", runFieldPrediction);
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter") return;
+      const yieldPanel = document.getElementById("panel-yield");
+      if (!yieldPanel || !yieldPanel.classList.contains("active") || !state.activeRing) return;
+      const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
+      if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+      if (e.target && e.target.id === "btn-predict-selected") return;
+      e.preventDefault();
+      runFieldPrediction();
+    });
     document.getElementById("btn-analyze-leaf").addEventListener("click", analyzeDisease);
     document.getElementById("btn-fetch-weather").addEventListener("click", fetchLiveWeather);
     document.getElementById("btn-run-irr").addEventListener("click", runIrrigation);
