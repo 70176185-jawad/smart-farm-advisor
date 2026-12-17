@@ -84,6 +84,40 @@ def render_irrigation_page(status: dict[str, Any], lang: str) -> None:
             step=1,
         )
 
+    f1, f2, f3 = st.columns(3)
+    with f1:
+        field_area_acres = st.number_input(
+            "رقبہ (ایکڑ)" if is_ur else "Field Area (Acres)",
+            min_value=0.1,
+            max_value=5000.0,
+            value=5.0,
+            step=0.25,
+        )
+    with f2:
+        method_opts = {
+            ("روایتی کھلا پانی" if is_ur else "Traditional Flood (~65%)"): "flood",
+            ("لیزر لیول کھیت" if is_ur else "Laser-Leveled Flood (~78%)"): "laser_flood",
+            ("کھیلیوں پر کاشت" if is_ur else "Bed / Furrow (~75%)"): "furrow",
+            ("اسپرنکلر" if is_ur else "Sprinkler (~85%)"): "sprinkler",
+        }
+        chosen_method = st.selectbox(
+            "آبپاشی کا طریقہ" if is_ur else "Irrigation Method",
+            list(method_opts.keys()),
+        )
+        irrigation_method = method_opts[chosen_method]
+    with f3:
+        pump_opts = {
+            ("0.5 کیوسک (~14 L/s)" if is_ur else "0.5 Cusec (~14 L/s)"): 14.2,
+            ("1.0 کیوسک (~28 L/s)" if is_ur else "1.0 Cusec (~28 L/s)"): 28.3,
+            ("1.5 کیوسک (~42 L/s)" if is_ur else "1.5 Cusec (~42 L/s)"): 42.5,
+        }
+        chosen_pump = st.selectbox(
+            "ٹیوب ویل کا سائز" if is_ur else "Tubewell Size",
+            list(pump_opts.keys()),
+            index=1,
+        )
+        tubewell_lps = pump_opts[chosen_pump]
+
     mode = st.radio(
         "موسمی پیشگوئی کا ذریعہ" if is_ur else "Weather Forecast Source",
         options=["manual", "live"],
@@ -135,6 +169,9 @@ def render_irrigation_page(status: dict[str, Any], lang: str) -> None:
                 "days_since_last_irrigation": int(days_since),
                 "use_live_weather": mode == "live",
                 "forecast_days": forecast_days,
+                "field_area_acres": float(field_area_acres),
+                "tubewell_lps": float(tubewell_lps),
+                "irrigation_method": irrigation_method,
                 "crop": "wheat",
                 "detected_disease": st.session_state.get("detected_disease"),
                 "lang": lang,
@@ -163,14 +200,39 @@ def render_irrigation_page(status: dict[str, Any], lang: str) -> None:
             unsafe_allow_html=True,
         )
 
+        deliv = res.get("delivery") or {}
         m1, m2, m3, m4 = st.columns(4)
-        m1.metric("تجویز کردہ پانی" if is_ur else "Recommended Depth", f"{res['recommended_depth_mm']:.0f} mm")
-        m2.metric("موجودہ کمی" if is_ur else "Current Depletion", f"{res['starting_depletion_mm']:.1f} mm")
-        m3.metric("RAW حد" if is_ur else "RAW Threshold", f"{res['raw_threshold_mm']:.1f} mm")
-        m4.metric("7 دن متوقع بارش" if is_ur else "7-Day Rain", f"{res['forecast_total_rain_mm']:.1f} mm")
+        depth_lbl = (
+            f"{deliv.get('net_depth_inches', res['recommended_depth_mm']/25.4):.1f} in ({res['recommended_depth_mm']:.0f} mm)"
+            if res["recommended_depth_mm"] > 0
+            else "0 mm"
+        )
+        m1.metric("تجویز کردہ پانی" if is_ur else "Recommended Depth", depth_lbl)
+        m2.metric(
+            "ٹیوب ویل وقت" if is_ur else "Tubewell Time",
+            f"{deliv.get('tubewell_hours_total', 0.0):.1f} hr",
+            delta=f"{deliv.get('tubewell_hours_per_acre', 0.0):.2f} hr/ac" if res["recommended_depth_mm"] > 0 else None,
+            delta_color="off",
+        )
+        m3.metric(
+            "موجودہ کمی / RAW" if is_ur else "Depletion / RAW",
+            f"{res['starting_depletion_mm']:.1f} / {res['raw_threshold_mm']:.1f} mm",
+        )
+        m4.metric(
+            "بارش (گزشتہ + 7 دن)" if is_ur else "Rain (Past + 7d)",
+            f"{res.get('past_rain_mm', 0.0):.1f} + {res['forecast_total_rain_mm']:.1f} mm",
+        )
+
+        checklist = res.get("farmer_checklist") or []
+        if checklist:
+            st.markdown(f"### {'کاشتکار کے لیے عملی ہدایات' if is_ur else 'Farmer Action Plan'}")
+            for item in checklist:
+                st.markdown(f"- {item}")
 
         if res.get("critical_stage_alert"):
             st.markdown(f'<div class="sfa-info-box">{res["critical_stage_alert"]}</div>', unsafe_allow_html=True)
+        if res.get("lodging_warning"):
+            st.markdown(f'<div class="sfa-warning-box">{res["lodging_warning"]}</div>', unsafe_allow_html=True)
         if res.get("disease_risk_warning"):
             st.markdown(f'<div class="sfa-warning-box">{res["disease_risk_warning"]}</div>', unsafe_allow_html=True)
         if res.get("disease_irrigation_note"):

@@ -152,21 +152,49 @@ def run_irrigation_advisory(
     use_live_weather: bool = False,
     days_since_last_irrigation: int = 14,
     initial_depletion_mm: float | None = None,
+    field_area_acres: float = 1.0,
+    tubewell_lps: float = 28.3,
+    irrigation_method: str = "flood",
+    latitude: float | None = None,
+    longitude: float | None = None,
     crop: str = DEFAULT_CROP,
     detected_disease: str | None = None,
     lang: str = "en",
 ) -> dict[str, Any]:
-    """Run FAO-56 irrigation advice from either live Open-Meteo or manual forecast."""
+    """Run FAO-56 irrigation advice from either live Open-Meteo (with recent history) or manual forecast."""
     source_label = "manual"
+    past_days: list[dict[str, Any]] | None = None
+    past_window = min(14, max(1, int(days_since_last_irrigation))) if days_since_last_irrigation > 0 else 0
+
     if use_live_weather and not forecast_days:
-        live = fetch_open_meteo_forecast(district_id=district_id, days=7)
+        live = fetch_open_meteo_forecast(
+            district_id=district_id,
+            days=7,
+            past_days=past_window,
+            latitude=latitude,
+            longitude=longitude,
+        )
         cleaned_days = live["days"]
+        past_days = live.get("past_days") or None
         source_label = "open-meteo"
     else:
         if not forecast_days:
             raise ValueError("Provide manual forecast_days or set use_live_weather=True.")
         cleaned_days = normalize_manual_forecast(forecast_days)
-        source_label = "open-meteo" if use_live_weather else "manual"
+        if use_live_weather:
+            source_label = "open-meteo"
+            if past_window > 0:
+                try:
+                    live_hist = fetch_open_meteo_forecast(
+                        district_id=district_id,
+                        days=1,
+                        past_days=past_window,
+                        latitude=latitude,
+                        longitude=longitude,
+                    )
+                    past_days = live_hist.get("past_days") or None
+                except Exception:
+                    past_days = None
 
     return advise_irrigation(
         district_id=district_id,
@@ -179,6 +207,11 @@ def run_irrigation_advisory(
         detected_disease=detected_disease,
         forecast_source=source_label,
         lang=lang,
+        field_area_acres=field_area_acres,
+        tubewell_lps=tubewell_lps,
+        irrigation_method=irrigation_method,
+        past_days=past_days,
+        latitude_override=latitude,
     )
 
 

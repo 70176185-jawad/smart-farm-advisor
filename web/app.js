@@ -147,12 +147,17 @@
       btn_predict_enter: "Predict Field Yield (Enter)",
       yield_empty: "No field drawn yet. Search your village/tehsil above or zoom in on Google Hybrid imagery, then click Freehand Draw (Move Cursor) and trace your field boundary.",
       irr_title: "FAO-56 Irrigation Advisor",
-      irr_desc: "Calculate wheat crop water use (ET0 × Kc) and soil moisture balance using either live Open-Meteo or offline manual 7-day forecasts.",
+      irr_desc: "Calculate exact watering timing, depth in inches, and tubewell runtime hours using live Open-Meteo history + 7-day forecast (or offline manual entry).",
+      lbl_sowing_date: "Sowing Date (auto-sets DAS)",
       lbl_das: "Days After Sowing (DAS)",
       lbl_soil_tex: "Soil Texture",
       lbl_days_since: "Days Since Last Irrigation",
-      btn_fetch_wx: "Fetch Live 7-Day Forecast (Open-Meteo)",
-      btn_run_irr: "Get Irrigation Advice",
+      lbl_irr_area: "Field Area (Acres)",
+      lbl_irr_method: "Irrigation Method",
+      lbl_tubewell: "Tubewell Delivery Size",
+      lbl_wx_mode: "Weather Data Source",
+      btn_fetch_wx: "Preview 7-Day Weather Table",
+      btn_run_irr: "Get Irrigation Plan",
       fert_title: "Soil-Test Fertilizer Recommender",
       fert_desc: "Enter soil lab test values to calculate wheat nutrient targets and practical 50 kg bags of DAP, Urea, and SOP.",
       lbl_om: "Organic Matter (%)",
@@ -209,12 +214,17 @@
       btn_predict_enter: "پیداوار معلوم کریں (Enter)",
       yield_empty: "ابھی کوئی کھیت منتخب نہیں ہوا۔ اوپر گاؤں یا تحصیل تلاش کریں، پھر آزاد لکیر بٹن سے کھیت کی حد بنائیں۔",
       irr_title: "آبپاشی کی رہنمائی (FAO-56)",
-      irr_desc: "گندم کی عمر، زمین کی قسم اور 7 دن کے موسم سے پانی کی ضرورت کا حساب لگائیں۔",
+      irr_desc: "لائیو موسمی ریکارڈ اور 7 دن کی پیشگوئی سے پانی کا درست وقت، انچ اور ٹیوب ویل چلانے کے گھنٹے معلوم کریں۔",
+      lbl_sowing_date: "بوائی کی تاریخ",
       lbl_das: "بوائی کے بعد دن (DAS)",
       lbl_soil_tex: "زمین کی قسم",
       lbl_days_since: "آخری پانی کے بعد دن",
-      btn_fetch_wx: "لائیو 7 دن کی پیشگوئی حاصل کریں",
-      btn_run_irr: "آبپاشی کا مشورہ حاصل کریں",
+      lbl_irr_area: "رقبہ (ایکڑ)",
+      lbl_irr_method: "آبپاشی کا طریقہ",
+      lbl_tubewell: "ٹیوب ویل کا سائز",
+      lbl_wx_mode: "موسمی ڈیٹا کا ذریعہ",
+      btn_fetch_wx: "7 دن کا موسم دیکھیں",
+      btn_run_irr: "آبپاشی کا منصوبہ بنائیں",
       fert_title: "زمین کے ٹیسٹ کے مطابق کھاد کا منصوبہ",
       fert_desc: "مٹی کی رپورٹ درج کریں تاکہ ڈی اے پی، یوریا اور پوٹاش کے تھیلوں کی درست تعداد معلوم ہو سکے۔",
       lbl_om: "نامیاتی مادہ (%)",
@@ -236,6 +246,8 @@
     waterStress: "none",
     humidityWarning: null,
     activeRing: null,
+    fieldCentroid: null,
+    fieldAreaAcres: null,
     forecastDays: buildDefaultForecast(),
     map: null,
     drawnItems: null,
@@ -710,6 +722,16 @@
     const areaAc = Number(geom.area_acres ?? res.field_area_acres ?? 0);
     const areaHa = Number(geom.area_ha ?? res.field_area_ha ?? 0);
     const distName = res.district_used || res.district || "Punjab";
+    if (areaAc > 0) {
+      state.fieldAreaAcres = Number(areaAc.toFixed(2));
+      const irrArea = document.getElementById("irr-area");
+      const fertArea = document.getElementById("fert-area");
+      if (irrArea) irrArea.value = state.fieldAreaAcres;
+      if (fertArea) fertArea.value = state.fieldAreaAcres;
+    }
+    if (geom.centroid_lat != null && geom.centroid_lon != null) {
+      state.fieldCentroid = { lat: Number(geom.centroid_lat), lon: Number(geom.centroid_lon) };
+    }
     const snap = res.sentinel2_snapshot || {};
     const cropInfo = classifyWheatParcelCrop(res, snap);
 
@@ -985,15 +1007,47 @@
     });
   }
 
+  function formatHoursHm(hoursVal, isUr) {
+    const minsTotal = Math.max(0, Math.round(Number(hoursVal || 0) * 60));
+    const hrs = Math.floor(minsTotal / 60);
+    const mins = minsTotal % 60;
+    if (isUr) return hrs > 0 ? `${hrs} گھنٹے ${mins} منٹ` : `${mins} منٹ`;
+    return hrs > 0 ? `${hrs} hr ${mins} min` : `${mins} min`;
+  }
+
+  function syncSowingDateFromDas() {
+    const dasEl = document.getElementById("irr-das");
+    const dateEl = document.getElementById("irr-sowing-date");
+    if (!dasEl || !dateEl) return;
+    const das = Math.max(0, Math.min(160, Number(dasEl.value || 45)));
+    const d = new Date(Date.now() - das * 86400000);
+    dateEl.value = d.toISOString().slice(0, 10);
+  }
+
+  function syncDasFromSowingDate() {
+    const dasEl = document.getElementById("irr-das");
+    const dateEl = document.getElementById("irr-sowing-date");
+    if (!dasEl || !dateEl || !dateEl.value) return;
+    const diffDays = Math.round((Date.now() - new Date(dateEl.value).getTime()) / 86400000);
+    dasEl.value = Math.max(0, Math.min(160, diffDays));
+  }
+
   async function fetchLiveWeather() {
     const errBox = document.getElementById("irr-error");
+    const wrap = document.getElementById("irr-forecast-wrap");
     errBox.classList.add("hidden");
     const distId = document.getElementById("irr-district").value || "multan";
+    const coords = state.fieldCentroid
+      ? `&latitude=${state.fieldCentroid.lat}&longitude=${state.fieldCentroid.lon}`
+      : "";
     try {
-      const data = await apiFetch(`/api/v1/irrigation/forecast?district_id=${encodeURIComponent(distId)}&days=7`);
+      const data = await apiFetch(
+        `/api/v1/irrigation/forecast?district_id=${encodeURIComponent(distId)}&days=7${coords}`
+      );
       if (Array.isArray(data.days) && data.days.length) {
         state.forecastDays = data.days;
         renderForecastTable();
+        wrap.classList.remove("hidden");
       }
     } catch (err) {
       errBox.textContent = `Live weather unavailable: ${err.message}`;
@@ -1003,43 +1057,125 @@
 
   async function runIrrigation() {
     const errBox = document.getElementById("irr-error");
+    const loading = document.getElementById("irr-loading");
     const resBox = document.getElementById("irr-results");
+    const isUr = state.lang === "ur";
     errBox.classList.add("hidden");
+    loading.classList.remove("hidden");
+
+    const mode = document.getElementById("irr-wx-mode").value;
+    const isLive = mode === "live";
+    const payload = {
+      district_id: document.getElementById("irr-district").value || "multan",
+      days_after_sowing: Number(document.getElementById("irr-das").value),
+      soil_texture: document.getElementById("irr-soil").value,
+      days_since_last_irrigation: Number(document.getElementById("irr-days-since").value),
+      use_live_weather: isLive,
+      forecast_days: isLive ? null : state.forecastDays,
+      field_area_acres: Number(document.getElementById("irr-area").value || 1),
+      tubewell_lps: Number(document.getElementById("irr-tubewell").value || 28.3),
+      irrigation_method: document.getElementById("irr-method").value || "flood",
+      latitude: state.fieldCentroid ? state.fieldCentroid.lat : null,
+      longitude: state.fieldCentroid ? state.fieldCentroid.lon : null,
+      crop: "wheat",
+      detected_disease: state.detectedDisease,
+      lang: state.lang,
+    };
+
     try {
-      const res = await apiFetch("/api/v1/irrigation/advise", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          district_id: document.getElementById("irr-district").value || "multan",
-          days_after_sowing: Number(document.getElementById("irr-das").value),
-          soil_texture: document.getElementById("irr-soil").value,
-          days_since_last_irrigation: Number(document.getElementById("irr-days-since").value),
-          use_live_weather: false,
-          forecast_days: state.forecastDays,
-          crop: "wheat",
-          detected_disease: state.detectedDisease,
-          lang: state.lang,
-        }),
-      });
+      let res;
+      try {
+        res = await apiFetch("/api/v1/irrigation/advise", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+      } catch (liveErr) {
+        if (isLive) {
+          payload.use_live_weather = false;
+          payload.forecast_days = state.forecastDays;
+          res = await apiFetch("/api/v1/irrigation/advise", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          errBox.textContent = isUr
+            ? "لائیو موسم دستیاب نہیں؛ دستی موسمی جدول استعمال کیا گیا۔"
+            : `Live weather unavailable (${liveErr.message}); used manual forecast table.`;
+          errBox.classList.remove("hidden");
+        } else {
+          throw liveErr;
+        }
+      }
+
       state.waterStress = res.water_stress_level || "none";
       state.humidityWarning = res.disease_risk_warning || null;
       updateContextBanner();
 
+      const del = res.delivery || {};
+      const checklist = (res.farmer_checklist || []).map((c) => `<li>${escapeHtml(c)}</li>`).join("");
       const bal = res.daily_balance || [];
+      if (isLive && bal.length) {
+        state.forecastDays = bal.map((b) => ({
+          date: b.date,
+          t_min_c: 10,
+          t_max_c: 24,
+          rainfall_mm: b.rainfall_mm,
+          humidity_pct: b.humidity_pct,
+          wind_speed_kmh: b.wind_speed_kmh,
+          et0_fao_mm: b.et0_mm,
+        }));
+      }
+
+      const depthVal = res.recommended_depth_mm > 0
+        ? `${Number(del.net_depth_inches ?? (res.recommended_depth_mm / 25.4)).toFixed(1)} in (${Number(res.recommended_depth_mm).toFixed(0)} mm)`
+        : "0 mm";
+      const pumpTime = res.recommended_depth_mm > 0
+        ? formatHoursHm(del.tubewell_hours_total, isUr)
+        : (isUr ? "0 منٹ" : "0 min");
+      const pumpSub = res.recommended_depth_mm > 0
+        ? `${formatHoursHm(del.tubewell_hours_per_acre, isUr)} / ${isUr ? "ایکڑ" : "acre"} (${del.tubewell_cusec || 1} cusec)`
+        : (del.best_time_of_day || "");
+
       resBox.innerHTML = `
         <div class="sfa-card" style="margin-top:0.85rem;">
           <div class="sfa-card-title">${escapeHtml(res.headline)}</div>
           <p class="sfa-card-desc">${escapeHtml(res.explanation)}</p>
-          <div class="sfa-card-status">Stage: ${escapeHtml(res.growth_stage?.stage_name)} (Kc = ${res.growth_stage?.kc}) | Water Stress: ${escapeHtml(res.water_stress_level)}</div>
+          <div class="sfa-card-status">
+            ${isUr ? "مرحلہ" : "Stage"}: ${escapeHtml(res.growth_stage?.stage_name)} (Kc = ${res.growth_stage?.kc})
+            &nbsp;|&nbsp; ${isUr ? "پانی کا دباؤ" : "Water Stress"}: ${escapeHtml(res.water_stress_level)}
+            &nbsp;|&nbsp; ET0: ${escapeHtml(res.et0_method || "FAO-56")}
+          </div>
         </div>
+
         <div class="sfa-grid-4">
-          <div class="sfa-metric"><div class="sfa-metric-label">Recommended Depth</div><div class="sfa-metric-val">${Number(res.recommended_depth_mm).toFixed(0)} mm</div></div>
-          <div class="sfa-metric"><div class="sfa-metric-label">Current Depletion</div><div class="sfa-metric-val">${Number(res.starting_depletion_mm).toFixed(1)} mm</div></div>
-          <div class="sfa-metric"><div class="sfa-metric-label">RAW Threshold</div><div class="sfa-metric-val">${Number(res.raw_threshold_mm).toFixed(1)} mm</div></div>
-          <div class="sfa-metric"><div class="sfa-metric-label">7-Day Rain</div><div class="sfa-metric-val">${Number(res.forecast_total_rain_mm).toFixed(1)} mm</div></div>
+          <div class="sfa-metric">
+            <div class="sfa-metric-label">${isUr ? "تجویز کردہ پانی" : "Water Depth"}</div>
+            <div class="sfa-metric-val">${escapeHtml(depthVal)}</div>
+            <div class="sfa-metric-sub">${del.standard_pani_fraction != null ? `${Number(del.standard_pani_fraction).toFixed(2)}x pani` : ""}</div>
+          </div>
+          <div class="sfa-metric">
+            <div class="sfa-metric-label">${isUr ? "ٹیوب ویل چلانے کا وقت" : "Tubewell Runtime"}</div>
+            <div class="sfa-metric-val">${escapeHtml(pumpTime)}</div>
+            <div class="sfa-metric-sub">${escapeHtml(pumpSub)}</div>
+          </div>
+          <div class="sfa-metric">
+            <div class="sfa-metric-label">${isUr ? "موجودہ کمی بمقابلہ حد" : "Depletion / RAW"}</div>
+            <div class="sfa-metric-val">${Number(res.starting_depletion_mm).toFixed(1)} / ${Number(res.raw_threshold_mm).toFixed(1)} mm</div>
+            <div class="sfa-metric-sub">${res.history_mode === "open_meteo_past_weather" ? (isUr ? "حالیہ موسم سے حساب" : "Past weather tracked") : (isUr ? "اندازہ" : "Estimated")}</div>
+          </div>
+          <div class="sfa-metric">
+            <div class="sfa-metric-label">${isUr ? "بارش (گزشتہ + 7 دن)" : "Rain (Past + 7d)"}</div>
+            <div class="sfa-metric-val">${Number(res.past_rain_mm || 0).toFixed(1)} + ${Number(res.forecast_total_rain_mm).toFixed(1)} mm</div>
+            <div class="sfa-metric-sub">${del.field_area_acres ? `${del.field_area_acres} ac` : ""}</div>
+          </div>
         </div>
+
+        ${checklist ? `<div class="sfa-card" style="margin-top:0.75rem;"><div class="sfa-card-title">${isUr ? "کاشتکار کے لیے عملی ہدایات" : "Farmer Action Plan"}</div><ul style="margin:0.4rem 0 0;padding-inline-start:1.25rem;">${checklist}</ul></div>` : ""}
         ${res.critical_stage_alert ? `<div class="sfa-info-box">${escapeHtml(res.critical_stage_alert)}</div>` : ""}
+        ${res.lodging_warning ? `<div class="sfa-warning-box">${escapeHtml(res.lodging_warning)}</div>` : ""}
         ${res.disease_risk_warning ? `<div class="sfa-warning-box">${escapeHtml(res.disease_risk_warning)}</div>` : ""}
+        ${res.disease_irrigation_note ? `<div class="sfa-warning-box">${escapeHtml(res.disease_irrigation_note)}</div>` : ""}
         <div class="chart-box"><canvas id="chart-irrigation" height="140"></canvas></div>
       `;
       resBox.classList.remove("hidden");
@@ -1053,14 +1189,14 @@
             labels: bal.map((b) => b.date),
             datasets: [
               {
-                label: "Soil Depletion (mm)",
+                label: isUr ? "نمی کی کمی (mm)" : "Soil Depletion (mm)",
                 data: bal.map((b) => Number(b.depletion_mm)),
                 borderColor: "#111827",
                 backgroundColor: "rgba(17,24,39,0.06)",
                 tension: 0.15,
               },
               {
-                label: "RAW Trigger (mm)",
+                label: isUr ? "حدِ آبپاشی RAW (mm)" : "RAW Trigger (mm)",
                 data: bal.map((b) => Number(b.raw_threshold_mm)),
                 borderColor: "#6B7280",
                 borderDash: [5, 4],
@@ -1068,7 +1204,7 @@
               },
               {
                 type: "bar",
-                label: "Rainfall (mm)",
+                label: isUr ? "بارش (mm)" : "Rainfall (mm)",
                 data: bal.map((b) => Number(b.rainfall_mm)),
                 backgroundColor: "#D1D5DB",
               },
@@ -1080,6 +1216,8 @@
     } catch (err) {
       errBox.textContent = err.message;
       errBox.classList.remove("hidden");
+    } finally {
+      loading.classList.add("hidden");
     }
   }
 
@@ -1214,6 +1352,14 @@
       runFieldPrediction();
     });
     document.getElementById("btn-analyze-leaf").addEventListener("click", analyzeDisease);
+    syncSowingDateFromDas();
+    document.getElementById("irr-sowing-date").addEventListener("change", syncDasFromSowingDate);
+    document.getElementById("irr-das").addEventListener("change", syncSowingDateFromDas);
+    document.getElementById("irr-wx-mode").addEventListener("change", (e) => {
+      const wrap = document.getElementById("irr-forecast-wrap");
+      if (e.target.value === "manual") wrap.classList.remove("hidden");
+      else wrap.classList.add("hidden");
+    });
     document.getElementById("btn-fetch-weather").addEventListener("click", fetchLiveWeather);
     document.getElementById("btn-run-irr").addEventListener("click", runIrrigation);
     document.getElementById("btn-run-fert").addEventListener("click", runFertilizer);

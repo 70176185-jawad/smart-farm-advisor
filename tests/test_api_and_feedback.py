@@ -43,6 +43,9 @@ class TestFastAPIEndpoints(unittest.TestCase):
             "soil_texture": "loam",
             "days_since_last_irrigation": 18,
             "use_live_weather": False,
+            "field_area_acres": 4.0,
+            "tubewell_lps": 28.3,
+            "irrigation_method": "laser_flood",
             "forecast_days": [
                 {
                     "date": f"2026-12-{6 + i:02d}",
@@ -50,6 +53,7 @@ class TestFastAPIEndpoints(unittest.TestCase):
                     "t_max_c": 24.0,
                     "rainfall_mm": 0.0,
                     "humidity_pct": 80.0,
+                    "wind_speed_kmh": 14.0,
                 }
                 for i in range(7)
             ],
@@ -62,6 +66,9 @@ class TestFastAPIEndpoints(unittest.TestCase):
         irr_data = r_irr.json()
         self.assertTrue(irr_data["high_humidity_disease_risk"])
         self.assertIsNotNone(irr_data["disease_irrigation_note"])
+        self.assertIn("delivery", irr_data)
+        self.assertEqual(irr_data["delivery"]["field_area_acres"], 4.0)
+        self.assertEqual(len(irr_data["farmer_checklist"]), 3)
 
         fert_payload = {
             "organic_matter_pct": 0.7,

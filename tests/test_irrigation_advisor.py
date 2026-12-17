@@ -115,6 +115,77 @@ class TestIrrigationAdvisorModule(unittest.TestCase):
         with self.assertRaises(WeatherFetchError):
             fetch_open_meteo_forecast("multan")
 
+    @patch("modules.irrigation_advisor.weather.requests.get")
+    def test_open_meteo_past_days_split_and_penman_et0(self, mock_get: MagicMock) -> None:
+        mock_resp = MagicMock()
+        mock_resp.raise_for_status.return_value = None
+        mock_resp.json.return_value = {
+            "daily": {
+                "time": ["2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07"],
+                "temperature_2m_min": [8.0, 9.0, 9.5, 10.0],
+                "temperature_2m_max": [21.0, 22.0, 23.0, 23.5],
+                "precipitation_sum": [12.0, 8.0, 0.0, 0.0],
+                "relative_humidity_2m_mean": [75.0, 72.0, 62.0, 60.0],
+                "wind_speed_10m_max": [10.0, 12.0, 15.0, 26.5],
+                "et0_fao_evapotranspiration": [2.1, 2.2, 2.5, 2.6],
+            }
+        }
+        mock_get.return_value = mock_resp
+
+        res = fetch_open_meteo_forecast("multan", days=2, past_days=2)
+        self.assertEqual(len(res["past_days"]), 2)
+        self.assertEqual(len(res["days"]), 2)
+        self.assertEqual(res["past_days"][0]["rainfall_mm"], 12.0)
+        self.assertEqual(res["days"][1]["wind_speed_kmh"], 26.5)
+        self.assertEqual(res["days"][1]["et0_fao_mm"], 2.6)
+
+        adv = advise_irrigation(
+            district_id="multan",
+            days_after_sowing=112,
+            soil_texture="loam",
+            forecast_days=res["days"],
+            past_days=res["past_days"],
+            days_since_last_irrigation=10,
+            field_area_acres=4.0,
+            tubewell_lps=28.3,
+            irrigation_method="laser_flood",
+            lang="en",
+        )
+        self.assertEqual(adv["history_mode"], "open_meteo_past_weather")
+        self.assertEqual(adv["past_rain_mm"], 20.0)
+        self.assertTrue(adv["lodging_risk"])
+        self.assertIsNotNone(adv["lodging_warning"])
+        self.assertEqual(adv["et0_method"], "Open-Meteo FAO-56 Penman-Monteith")
+
+    def test_farmer_delivery_tubewell_hours_and_checklist(self) -> None:
+        flood = advise_irrigation(
+            district_id="multan",
+            days_after_sowing=45,
+            soil_texture="loam",
+            forecast_days=_make_forecast(rain_mm=0.0),
+            initial_depletion_mm=65.0,
+            field_area_acres=5.0,
+            tubewell_lps=28.3,
+            irrigation_method="flood",
+            lang="en",
+        )
+        laser = advise_irrigation(
+            district_id="multan",
+            days_after_sowing=45,
+            soil_texture="loam",
+            forecast_days=_make_forecast(rain_mm=0.0),
+            initial_depletion_mm=65.0,
+            field_area_acres=5.0,
+            tubewell_lps=28.3,
+            irrigation_method="laser_flood",
+            lang="ur",
+        )
+        self.assertEqual(flood["action_code"], "irrigate_now")
+        self.assertGreater(flood["delivery"]["tubewell_hours_total"], laser["delivery"]["tubewell_hours_total"])
+        self.assertAlmostEqual(flood["delivery"]["net_depth_inches"], flood["recommended_depth_mm"] / 25.4, places=1)
+        self.assertEqual(len(flood["farmer_checklist"]), 3)
+        self.assertEqual(len(laser["farmer_checklist"]), 3)
+
 
 if __name__ == "__main__":
     unittest.main()

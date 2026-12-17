@@ -38,6 +38,8 @@ class ForecastDayInput(BaseModel):
     t_max_c: float = Field(..., ge=-10.0, le=55.0)
     rainfall_mm: float = Field(default=0.0, ge=0.0, le=500.0)
     humidity_pct: float = Field(default=60.0, ge=5.0, le=100.0)
+    wind_speed_kmh: float | None = Field(default=None, ge=0.0, le=200.0)
+    et0_fao_mm: float | None = Field(default=None, ge=0.0, le=25.0)
 
 
 class IrrigationAdviceRequest(BaseModel):
@@ -48,6 +50,13 @@ class IrrigationAdviceRequest(BaseModel):
     initial_depletion_mm: float | None = Field(default=None, ge=0.0, le=300.0)
     use_live_weather: bool = Field(default=False)
     forecast_days: list[ForecastDayInput] | None = Field(default=None)
+    field_area_acres: float = Field(default=1.0, gt=0.0, le=10000.0)
+    tubewell_lps: float = Field(default=28.3, gt=1.0, le=200.0)
+    irrigation_method: Literal["flood", "laser_flood", "furrow", "sprinkler"] = Field(
+        default="flood"
+    )
+    latitude: float | None = Field(default=None, ge=24.0, le=37.5)
+    longitude: float | None = Field(default=None, ge=60.0, le=78.0)
     crop: str = Field(default="wheat")
     detected_disease: str | None = Field(default=None)
     lang: Literal["en", "ur"] = Field(default="en")
